@@ -29,6 +29,14 @@ PHOTOS (CC0, domaine public)
 Sols, ciels, écorces et feuillages : Poly Haven, https://polyhaven.com
 
 ======================================================================
+MakeHuman (corps de l'opérateur)
+======================================================================
+
+Maillage de base, morphologies et squelette : MakeHuman, CC0 (domaine
+public), https://www.makehumancommunity.org
+La tenue, les gants et le casque ont été faits pour le jeu.
+
+======================================================================
 ez-tree (génération des arbres)
 ======================================================================
 

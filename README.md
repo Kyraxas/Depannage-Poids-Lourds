@@ -44,7 +44,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Une
 ## Pour modifier le jeu
 
 - `jeu/phys.js` : le moteur physique. `jeu/depanneuse.js` : la dépanneuse et les camions à dépanner. `jeu/monde.js` : le terrain.
-- `jeu/camion.js`, `jeu/modeles.js`, `jeu/telecommande.js` : les camions, l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
+- `jeu/camion.js`, `jeu/equipement.js`, `jeu/modeles.js` : les camions, les stabilisateurs, les vérins et le panier. `jeu/homme.js`, `jeu/telecommande.js` : l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
 - `lanceur.go` et `fenetre_windows.go` : le launcher Windows et ses mises à jour.
 - `python3 outils/publier.py 0.4 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.
 
@@ -52,6 +52,6 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Une
 
 Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « Truck Wheels » par HGowl, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
 
-Photos de sols, de ciels et de feuillages : [Poly Haven](https://polyhaven.com) (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
+Photos de sols, de ciels et de feuillages : [Poly Haven](https://polyhaven.com) (CC0). Corps de l'opérateur : MakeHuman (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
 
 Jeu créé avec Claude. Les licences des composants libres (three.js, Rapier, go-webview2, polices) sont dans `LICENCES.txt`.

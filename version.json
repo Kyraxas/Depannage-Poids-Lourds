@@ -1,9 +1,9 @@
 {
- "numero": 5,
- "version": "0.3.2",
+ "numero": 6,
+ "version": "0.3.3",
  "date": "2026-12-30",
  "notes": [
-  "Prise de force (touche P) ajoutée dans l'aide à gauche."
+  "Stabilisateurs, vérins et panier refaits, opérateur en vrai corps humain, moins de boue."
  ],
  "web": [
   {
@@ -18,8 +18,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "77975de5011236e46338194696a6736a62b141c637b96c74afc29c5fd93685da",
-   "taille": 27318
+   "sha256": "dbdfb196406bf0f93f3184e15dcc9bca1cde7082a87b18c6173d24e95eabd45b",
+   "taille": 26038
   },
   {
    "nom": "cond6.woff2",
@@ -47,19 +47,29 @@
    "taille": 24469
   },
   {
+   "nom": "equipement.js",
+   "sha256": "8544e3837e955297b71371fcd821681e18c4bc72df722ff92752621d83425f53",
+   "taille": 18885
+  },
+  {
    "nom": "foret.js",
    "sha256": "cb349f4b07c02bfd83f64af59d4fc2572cc8e858d204b83685459188fab58b7a",
    "taille": 12282
   },
   {
+   "nom": "homme.js",
+   "sha256": "28ad606fd2a63e990cfb01dfe21bfae3de2114519982dbc1a34aa60450f7fc15",
+   "taille": 11330
+  },
+  {
    "nom": "index.html",
-   "sha256": "6eea9376f985e01f7e0f9da556ebf80ea1751349226842a64caab0affb21403a",
-   "taille": 14316
+   "sha256": "5f073ca009369ebd68030961be9bb360595081b7c74724cad0544bb7e080e508",
+   "taille": 14364
   },
   {
    "nom": "jeu.js",
-   "sha256": "0bb32e33f596e28bce66f57533278f3d45769fe82cca0d32a47237e07ac19a5b",
-   "taille": 49510
+   "sha256": "d1e1c6de6a0f6612122f73b10a746bb481778857c405bbb5226e6f17a217d5de",
+   "taille": 49808
   },
   {
    "nom": "lanceur.html",
@@ -138,18 +148,18 @@
   },
   {
    "nom": "m/c_Cr_Exterieur_c.jpg",
-   "sha256": "2a3f1beeeb36e03197ca2c7ff2636af90334f5a2c47487f40d867e76ef209bd3",
-   "taille": 342656
+   "sha256": "bdcef21529cdd98179dd35eb3669726d4ae05dbc9b1e88b2a4f3efcf1efdd3e5",
+   "taille": 342011
   },
   {
    "nom": "m/c_Cr_Exterieur_m.jpg",
-   "sha256": "ac5f66f25f08ba5679ade86cc20ebb253b35f96880e8ae7a5e2b6ec2f9261ede",
-   "taille": 188888
+   "sha256": "b3306f4f907aa17c3e5d94725036440536bd3040c5ec7ce8e51e126414048c86",
+   "taille": 188091
   },
   {
    "nom": "m/c_Cr_Exterieur_n.jpg",
-   "sha256": "f43577fedc939585e8006b50c4816f29cf4b8272d7e3e13acd8bb1c6e6d83a83",
-   "taille": 519817
+   "sha256": "bdfb5dbfed5e29ce67ace6e1cf7fbe76acb7c6aa789b2490ce2f998bfbbb29f2",
+   "taille": 518284
   },
   {
    "nom": "m/c_Cr_Interieur_c.jpg",
@@ -463,12 +473,12 @@
   },
   {
    "nom": "m/camion.bin",
-   "sha256": "5d3e6dc9b84adb6c795cef3e008e98fa4db5a72fdd57564694f0e304e06134ce",
-   "taille": 15134232
+   "sha256": "b388c526177b35837fb468f39b0b478c87e6e0ed4efb0b85911847d1f652e8ed",
+   "taille": 15004536
   },
   {
    "nom": "m/camion.json",
-   "sha256": "cd59c1f4f7959304d6cd9298f1dcaed4e2d473b1d318810a125e4b0ce6111ced",
+   "sha256": "fe9fd8b21473a024877a51398ebf671db8efeab8f5e564465ac4e4641a66d41e",
    "taille": 4245
   },
   {
@@ -578,13 +588,33 @@
   },
   {
    "nom": "m/gant.bin",
-   "sha256": "027b8925b7a636bf5ff4a0a435178037c863380862af36fef23bff0da4fbaaae",
-   "taille": 748108
+   "sha256": "e48a9c4f267dc8d5893ef1148a99cddb80ef52f5dbb87d6e342cc09cc7048ada",
+   "taille": 748160
   },
   {
    "nom": "m/gant.json",
-   "sha256": "0f59fcaefe790cf65bcd58cddc0cdbf21fda3e40ee7d116ee143954628c0dc0d",
+   "sha256": "4d2ac5731ce938e8ccd1df3202e177f046d2984708e6f3cdecf29c830e6b4eb6",
    "taille": 59
+  },
+  {
+   "nom": "m/gant_volant.bin",
+   "sha256": "1bc47136e0e7398b9382dedf5ea981c2b79f6ebd7612e3a0ccfe2e7b86b456d8",
+   "taille": 352040
+  },
+  {
+   "nom": "m/gant_volant.json",
+   "sha256": "c659af39411dbe8fdcd3ae9e03dabcd760f89c40b4cb1395b13738325b71dfa4",
+   "taille": 56
+  },
+  {
+   "nom": "m/homme.bin",
+   "sha256": "f05850ec3f17e42d8a1d1787036a038e37d43d099299f50ebd9d7a4764a58930",
+   "taille": 1416864
+  },
+  {
+   "nom": "m/homme.json",
+   "sha256": "934adcc405b1f88a3279fae68103058451a90c55dcced9b5050de254d71f45df",
+   "taille": 840
   },
   {
    "nom": "m/loin.json",
@@ -738,8 +768,8 @@
   },
   {
    "nom": "modeles.js",
-   "sha256": "fa83705e48be52a037a294b26d4c8ca4f8a740791776d6675ed64ee596e243ad",
-   "taille": 65088
+   "sha256": "e02817a88178a482aaa8c5b73bdf9075eaa65be48ef1832731a7e20df76953dc",
+   "taille": 23807
   },
   {
    "nom": "monde.js",
@@ -773,8 +803,8 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "cf8778bfffbca945d931a0ae8c3b541a691694382581f539c19a3fa9162da00e",
-   "taille": 11992
+   "sha256": "cf5e337ab8ee2d6d512132fd20b0e8a89bf56b8b4abbb4a99957f4399f04a3da",
+   "taille": 12110
   },
   {
    "nom": "three.module.min.js",
