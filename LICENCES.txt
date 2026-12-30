@@ -21,6 +21,15 @@ allégés, repeints, et leurs logos retirés.
 - « MAN TGX 2010 V8 – High-Detail Semi-Truck », par DevPoly3D
   (Sketchfab) : grande cabine des 8x4 à flèche fixe.
 - « Kalmar DRU450 », par Valery (Fab) : couronne et pignons de la grue.
+- « GAZelle Next », par Savelliy 07 (Sketchfab) : cabine et roues du
+  plateau coulissant.
+  https://sketchfab.com/3d-models/gazelle-next-12ee8c3a0c294f21ab26e306d8217a60
+- « Generic passenger car pack », par Comrade1280 (Sketchfab) : les
+  voitures à dépanner.
+  https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5
+- « Generic civil service vehicles pack », par Comrade1280 (Sketchfab) :
+  autobus, benne à ordures et camion de pompiers.
+  https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465
 
 Le jeu n'a aucun lien avec les marques des modèles d'origine.
 

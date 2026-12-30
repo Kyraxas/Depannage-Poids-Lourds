@@ -67,7 +67,7 @@ export class Vehicule extends Corps {
     this.roues = s.roues.map((r, i) => {
       const f = r.f ?? .1, k = r.N0 / f;
       if (r.choc !== false) this.cols.push(monde.w.createCollider(RAPIER.ColliderDesc.cylinder((r.dbl ? .3 : .16), r.R - .13).setTranslation(r.x, r.R, r.z).setRotation({ x: 0, y: 0, z: Math.SQRT1_2, w: Math.SQRT1_2 }).setDensity(0).setFriction(.7).setCollisionGroups(monde.groupes(s.groupe || 'camion')), rb));
-      return { ...r, i, f, k, am: 2 * .36 * Math.sqrt(k * r.N0 / G), Iw: r.dbl ? 34 : 17, om: 0, rot: 0, br: 0, comp: 0, y: r.R, ap: new Appui(), frein: 0, couple: 0, gl: 0, sol: null, P: [0, 0, 0], N: [0, 1, 0], F: [0, 0, 0], S: [0, 0, 0] };
+      return { ...r, i, f, k, am: 2 * .36 * Math.sqrt(k * r.N0 / G), Iw: r.Iw ?? (r.dbl ? 34 : 17), A: null, plan: null, va: 0, vb: 0, vv: 0, om: 0, rot: 0, br: 0, comp: 0, y: r.R, ap: new Appui(), frein: 0, couple: 0, gl: 0, sol: null, P: [0, 0, 0], N: [0, 1, 0], F: [0, 0, 0], S: [0, 0, 0] };
     });
     this.trainee = s.trainee ?? 6.5; this.vz = 0;
   }
@@ -76,15 +76,17 @@ export class Vehicule extends Corps {
     const M = this.monde, up = [this.R[1], this.R[4], this.R[7]], dn = { x: -up[0], y: -up[1], z: -up[2] }, H = 1.15; this.vz = this.vitesse();
     for (const r of this.roues) {
       const o = this.point([r.x, H, r.z], r.P), a = r.ap; r.couple ||= 0;
-      const h = up[1] > .25 ? M.rayon(o, dn, H + r.f + .02) : null;
-      if (!h || H - h.d + r.f <= 0) { a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, r.R - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
+      let h = up[1] > .25 ? M.rayon(o, dn, H + r.f + .02) : null, pl = null;
+      for (const p of M.plans) if (p.A !== this && p.on) { const t = p.coupe(o, dn, h ? h.d : H + r.f + .02); if (t !== null) { h = { d: t, n: { x: p.Y[0], y: p.Y[1], z: p.Y[2] }, fixe: true }; pl = p; } }
+      if (pl !== r.plan) { r.plan = pl; a.a = a.b = 0; } r.A = pl && !pl.A.hors ? pl.A : null;
+      if (!h || H - h.d + r.f <= 0) { r.plan = r.A = null; a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, r.R - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
       const yg = H - h.d, x = r.comp = yg + r.f; r.y = yg + r.R; a.touche = true; const n = r.N; n[0] = h.n.x; n[1] = h.n.y; n[2] = h.n.z;
-      o[0] += dn.x * h.d; o[1] += dn.y * h.d; o[2] += dn.z * h.d; r.sol = M.matiere(o[0], o[2], h.fixe);
-      const vn = this.vit(o, n), but = .24, k = x > but ? (r.k * x + r.k * 9 * (x - but)) / x : r.k, c = r.am * (vn > 0 ? 1.5 : .8) * (x > but ? 3 : 1);
-      r.g = mou(k, c, dt); r.b = dt * k * r.g * x; r.Kn = 1 / (this.K(o, n) + r.g);
+      o[0] += dn.x * h.d; o[1] += dn.y * h.d; o[2] += dn.z * h.d; r.sol = pl ? pl.sol : M.matiere(o[0], o[2], h.fixe); const Q = r.A;
+      r.vv = pl ? pl.vit(o, n) : 0; const vn = this.vit(o, n) - (Q ? Q.vit(o, n) : 0) - r.vv, but = .24, k = x > but ? (r.k * x + r.k * 9 * (x - but)) / x : r.k, c = r.am * (vn > 0 ? 1.5 : .8) * (x > but ? 3 : 1);
+      r.g = mou(k, c, dt); r.b = dt * k * r.g * x; r.Kn = 1 / (this.K(o, n) + (Q ? Q.K(o, n) : 0) + r.g);
       // directions de roulement et de travers, dans le plan du sol
       const s = Math.sin(r.br), cs = Math.cos(r.br), f = this.dir([-s, 0, -cs], r.F), dd = f[0] * n[0] + f[1] * n[1] + f[2] * n[2]; f[0] -= dd * n[0]; f[1] -= dd * n[1]; f[2] -= dd * n[2]; const l = 1 / (vlen(f) || 1); f[0] *= l; f[1] *= l; f[2] *= l;
-      const S = r.S; S[0] = f[1] * n[2] - f[2] * n[1]; S[1] = f[2] * n[0] - f[0] * n[2]; S[2] = f[0] * n[1] - f[1] * n[0];
+      const S = r.S; S[0] = f[1] * n[2] - f[2] * n[1]; S[1] = f[2] * n[0] - f[0] * n[2]; S[2] = f[0] * n[1] - f[1] * n[0]; if (pl) { r.va = pl.vit(o, f); r.vb = pl.vit(o, S); } else r.va = r.vb = 0;
     }
     // couple moteur et freins, avant de répartir l'adhérence
     for (const r of this.roues) {
@@ -92,9 +94,9 @@ export class Vehicule extends Corps {
       if (r.bloq) { r.om = 0; r.couple = 0; } else {
         r.om += r.couple * dt / r.Iw; const t = (r.frein + (r.sol ? r.sol.crr * N * r.R : 12)) * dt / r.Iw; r.om = Math.abs(r.om) < t ? 0 : r.om - Math.sign(r.om) * t;
       }
-      if (!a.touche) continue; const vf = Math.abs(this.vit(r.P, r.F)), vs = Math.abs(this.vit(r.P, r.S)), v = Math.max(vf, Math.abs(r.om * r.R), .02), NN = Math.max(N, 800);
-      r.ga = v / (14 * NN * dt); r.gb = Math.max(vf, .02) / (7.5 * NN * dt); r.iw = r.bloq ? 0 : r.R * r.R / r.Iw;
-      r.Ka = 1 / (this.K(r.P, r.F) + r.iw + r.ga); r.Kb = 1 / (this.K(r.P, r.S) + r.gb);
+      if (!a.touche) continue; const Q = r.A, vf = Math.abs(this.vit(r.P, r.F) - (Q ? Q.vit(r.P, r.F) : 0) - r.va), vs = Math.abs(this.vit(r.P, r.S) - (Q ? Q.vit(r.P, r.S) : 0) - r.vb), v = Math.max(vf, Math.abs(r.om * r.R), .02), NN = Math.max(N, 800);
+      const ti = r.bloq && vf < .3 ? .1 : 1; r.ga = ti * v / (14 * NN * dt); r.gb = ti * Math.max(vf, .02) / (7.5 * NN * dt); r.iw = r.bloq ? 0 : r.R * r.R / r.Iw;
+      r.Ka = 1 / (this.K(r.P, r.F) + (Q ? Q.K(r.P, r.F) : 0) + r.iw + r.ga); r.Kb = 1 / (this.K(r.P, r.S) + (Q ? Q.K(r.P, r.S) : 0) + r.gb); if (Q) { Q.pousse(r.P, r.N, -a.n); Q.pousse(r.P, r.F, -a.a); Q.pousse(r.P, r.S, -a.b); }
       this.pousse(r.P, r.N, a.n); this.pousse(r.P, r.F, a.a); if (r.iw) r.om -= a.a * r.R / r.Iw; this.pousse(r.P, r.S, a.b);
       r.gl = Math.max(vs, Math.abs(vf - Math.abs(r.om * r.R)));
     }
@@ -103,16 +105,31 @@ export class Vehicule extends Corps {
   }
   resous() {
     for (const r of this.roues) {
-      const a = r.ap; if (!a.touche) continue;
-      let l = Math.max(0, a.n - (this.vit(r.P, r.N) - r.b + r.g * a.n) * r.Kn), d = l - a.n; a.n = l; this.pousse(r.P, r.N, d);
-      const x0 = a.a, y0 = a.b; let x = x0 - (this.vit(r.P, r.F) - (r.bloq ? 0 : r.om * r.R) + r.ga * x0) * r.Ka, y = y0 - (this.vit(r.P, r.S) + r.gb * y0) * r.Kb;
+      const a = r.ap, Q = r.A; if (!a.touche) continue;
+      let l = Math.max(0, a.n - (this.vit(r.P, r.N) - (Q ? Q.vit(r.P, r.N) : 0) - r.vv - r.b + r.g * a.n) * r.Kn), d = l - a.n; a.n = l; this.pousse(r.P, r.N, d); if (Q) Q.pousse(r.P, r.N, -d);
+      const x0 = a.a, y0 = a.b; let x = x0 - (this.vit(r.P, r.F) - (Q ? Q.vit(r.P, r.F) : 0) - r.va - (r.bloq ? 0 : r.om * r.R) + r.ga * x0) * r.Ka, y = y0 - (this.vit(r.P, r.S) - (Q ? Q.vit(r.P, r.S) : 0) - r.vb + r.gb * y0) * r.Kb;
       const m = Math.hypot(x, y), lim = r.sol.mu * (this.adh || 1) * a.n; r.sat = m > lim; if (m > lim) { const k = lim / m * (r.gl > 1.5 ? .86 : 1); x *= k; y *= k; }
-      a.a = x; a.b = y; this.pousse(r.P, r.F, x - x0); if (r.iw) r.om -= (x - x0) * r.R / r.Iw; this.pousse(r.P, r.S, y - y0);
+      a.a = x; a.b = y; this.pousse(r.P, r.F, x - x0); if (r.iw) r.om -= (x - x0) * r.R / r.Iw; this.pousse(r.P, r.S, y - y0); if (Q) { Q.pousse(r.P, r.F, x0 - x); Q.pousse(r.P, r.S, y0 - y); }
     }
   }
   apres(dt) { for (const r of this.roues) r.rot += r.om * dt; }
   /* charge sur chaque roue, en kg */
   poids(r) { return r.ap.n / PAS / G; }
+}
+
+/* Un plan porté par un véhicule : plateau, rampe, plancher. Les roues des autres roulent dessus, et leur poids revient à celui qui porte.
+   o : origine, a : inclinaison autour de x (arrière vers le bas), r : [x0, x1, z0, z1] dans le plan. vz et va : vitesses de glissement et de bascule. */
+export class Plan {
+  constructor(A, r) { Object.assign(this, { A, r, o: [0, 0, 0], a: 0, on: true, vz: 0, va: 0, piv: null, sol: { mu: .72, crr: .008, mou: false, nom: 'tole' } }); this.O = [0, 0, 0]; this.X = [1, 0, 0]; this.Y = [0, 1, 0]; this.Z = [0, 0, 1]; this.V = [0, 0, 0]; }
+  calc() { const s = Math.sin(this.a), c = Math.cos(this.a), A = this.A; A.point(this.o, this.O); A.dir([1, 0, 0], this.X); A.dir([0, c, s], this.Y); A.dir([0, -s, c], this.Z); }
+  /* point du plan vers le repère du véhicule */
+  local(x, y, z) { const s = Math.sin(this.a), c = Math.cos(this.a), o = this.o; return [o[0] + x, o[1] + y * c - z * s, o[2] + y * s + z * c]; }
+  monde(x, y, z) { return this.A.point(this.local(x, y, z)); }
+  /* un point du monde, dans le repère du plan */
+  dans(p) { const O = this.O, a = p[0] - O[0], b = p[1] - O[1], c = p[2] - O[2], f = v => a * v[0] + b * v[1] + c * v[2]; return [f(this.X), f(this.Y), f(this.Z)]; }
+  coupe(o, d, max) { const O = this.O, Y = this.Y, a = O[0] - o[0], b = O[1] - o[1], c = O[2] - o[2]; if (a * a + b * b + c * c > 250) return null; const k = d.x * Y[0] + d.y * Y[1] + d.z * Y[2]; if (k > -.2) return null; const t = (a * Y[0] + b * Y[1] + c * Y[2]) / k; if (t < .15 || t >= max) return null; const x = d.x * t - a, y = d.y * t - b, z = d.z * t - c, X = this.X, Z = this.Z, u = x * X[0] + y * X[1] + z * X[2], v = x * Z[0] + y * Z[1] + z * Z[2], r = this.r; return u > r[0] && u < r[1] && v > r[2] && v < r[3] ? t : null; }
+  /* vitesse propre du plan (il glisse, il bascule) le long de n */
+  vit(p, n) { let v = this.vz * (this.Z[0] * n[0] + this.Z[1] * n[1] + this.Z[2] * n[2]); if (this.va) { const c = this.C ||= [0, 0, 0]; this.A.point(this.piv, c); const w = this.X, k = this.va, x = p[0] - c[0], y = p[1] - c[1], z = p[2] - c[2]; v += k * ((w[1] * z - w[2] * y) * n[0] + (w[2] * x - w[0] * z) * n[1] + (w[0] * y - w[1] * x) * n[2]); } return v; }
 }
 
 /* Un pied de stabilisateur : ressort très raide vers le sol, avec frottement. */
@@ -171,7 +188,7 @@ export class Rotule {
 }
 
 export class Simulation {
-  constructor() { this.w = new RAPIER.World({ x: 0, y: -G, z: 0 }); this.w.timestep = PAS; this.corps = []; this.liens = []; this.temps = 0; this.ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); this.meteo = 'sec'; this.reste = 0; }
+  constructor() { this.w = new RAPIER.World({ x: 0, y: -G, z: 0 }); this.w.timestep = PAS; this.corps = []; this.liens = []; this.plans = []; this.temps = 0; this.ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); this.meteo = 'sec'; this.reste = 0; }
   /* qui touche qui : 1 décor, 2 dépanneuse, 4 autres camions et blocs, 8 crochets, 16 piéton */
   groupes(n) { const [a, b] = { decor: [1, 0xffff], camion: [2, 1 | 4 | 16], charge: [4, 1 | 2 | 4 | 8 | 16], crochet: [8, 1 | 4], pieton: [16, 1 | 2 | 4] }[n]; return (a << 16) | b; }
   /* Le relief est lu dans sa fonction, plus sûre qu'un lancer de rayon ; le reste du décor passe par Rapier. */
@@ -183,7 +200,7 @@ export class Simulation {
   }
   matiere() { return { mu: .78, crr: .006, mou: false }; }
   pas(avant) {
-    const dt = PAS, L = this.corps.filter(c => !c.hors); for (const c of L) c.charge(dt); avant?.(dt);
+    const dt = PAS, L = this.corps.filter(c => !c.hors); for (const c of L) c.charge(dt); avant?.(dt); for (const p of this.plans) p.calc();
     for (const c of L) if (!c.hors) c.prepare?.(dt); for (const l of this.liens) l.prepare(dt);
     for (let i = 0; i < 12; i++) { for (const l of this.liens) l.resous(); for (const c of L) if (!c.hors) c.resous?.(); }
     for (const c of L) if (!c.hors) { c.apres?.(dt); c.rend(); } for (const l of this.liens) l.apres?.(dt);

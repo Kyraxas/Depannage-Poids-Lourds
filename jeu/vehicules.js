@@ -53,4 +53,12 @@ export const FICHES = {
     spec: { m: 14500, com: [0, 1.2, .3], I: [7.6e4, 8.0e4, 1.6e4], groupe: 'camion', trainee: 6.8, roues: essieux([-2.6], [2.75], 3000, 4200),
       boites: [[1.2, .3, 4.0, 0, 1.0, .3], [1.22, 1.35, 1.1, 0, 2.3, -3.0], [1.25, .8, 2.9, 0, 1.45, 1.05], [1.2, .7, .35, 0, 2.3, -1.3], [.45, 1.05, .2, 0, 1.45, 4.3]] },
   },
+  plateau: {
+    id: 'plateau', nom: 'Plateau coulissant 7,2 t', court: 'Plateau léger', texte: 'Le plancher recule et bascule jusqu\'au sol, le treuil monte la voiture. Pour toutes les pannes de véhicules légers.', prix: 28000, coul: 0xf2b705, grue: 0xf2b705, essieux: '4x2', dz: 2.72, cuve: 120, charge: 2.9,
+    carac: [['Plancher', '5,7 m'], ['Charge utile', '2,9 t'], ['Treuil', '3,6 t'], ['Course', '2,6 m']],
+    geo: { fixe: true, pieds: [], repos: 0, plat: { y: .96, l: 1.06, z0: -.62, z1: 5.05, course: 2.6, piv: [.74, 3.35], incMax: 17 * DEG, treuil: [0, .17, .16] } },
+    masses: { m0: 3850, c0: [0, .74, -.55], mp: 850 }, treuil: 3600, e1: -2.2, piv: 2.0, pont: 2.55, moteur: .26, freins: [6400, 6800],
+    spec: { m: 4700, com: [0, .8, 0], I: [1.15e4, 1.2e4, 2.6e3], groupe: 'camion', trainee: 4.6, roues: [[-.87, -2.2, 1, 0, 1250], [.87, -2.2, 1, 0, 1250], [-.80, 2.0, 0, 1, 1500], [.80, 2.0, 0, 1, 1500]].map(([x, z, dir, mot, N]) => ({ x, z, R: .354, N0: N * G, dir, mot: !!mot, dbl: !!mot, f: .09, Iw: mot ? 4.4 : 2.3 })),
+      boites: [[.95, .16, 3.4, 0, .62, .35], [.98, .82, .95, 0, 1.24, -1.95]] },
+  },
 };

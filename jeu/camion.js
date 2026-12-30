@@ -6,6 +6,7 @@ import { DEG, clamp } from './phys.js';
 import { LOIN } from './ombre.js';
 import { octets, texture } from './matieres.js';
 import { Atelier, matieres, peinture, salir, std, texte, poser, chaine, arche, SALE, boue, NEIGE, POUDRE, bandes } from './modeles.js';
+import { chargerVoitures, modeleVoiture } from './voitures.js';
 import { modeleHomme } from './homme.js';
 import { stabilisateur, verin, panier, matieresEquip } from './equipement.js';
 const V3 = THREE.Vector3, PI = Math.PI, P = {}, MT = {};
@@ -28,7 +29,7 @@ async function pieces(f) { const j = JSON.parse(new TextDecoder().decode(await o
 /* une matière photo complète : couleur, relief et rugosité, métal et peinture */
 async function photo(n) { const t = QT === 2 ? 0 : [512, 1024][QT], an = [2, 8, 16][QT], [c, r, m] = await Promise.all([texture(`c_${n}_c.jpg`, { srgb: true, rep: true, t, an }), texture(`c_${n}_n.jpg`, { rep: true, t, an }), texture(`c_${n}_m.jpg`, { rep: true, t: t && t / 2, an })]); MT[n] = { c, n: r, m }; }
 export async function charger(Q, avance = () => { }) {
-  await Promise.all([pieces('camion'), pieces('autres'), pieces('cabines')]); avance(.2); QT = Q;
+  await Promise.all([pieces('camion'), pieces('autres'), pieces('cabines'), pieces('gaz'), chargerVoitures(Q)]); avance(.2); QT = Q;
   let f = 0; await Promise.all(PBR.map(async n => { await photo(n); avance(.2 + .8 * ++f / PBR.length); }));
   const [c, m] = await Promise.all([texture('c_palette_c.png', { srgb: true, mip: false }), texture('c_palette_m.png', { mip: false })]); for (const x of [c, m]) x.magFilter = x.minFilter = THREE.NearestFilter; MT.palette = { c, m };
 }
@@ -117,7 +118,7 @@ function modeleSemi() { const M = matieres(); M.plateau = pbr('plateau', {}, 1.1
 /* L'ensemble américain sous la neige de Stefan Vermeulen : chargé seulement quand il neige */
 export async function camionNeige() { const n = ['neige1', 'neige2', 'neige3']; await Promise.all(n.map(photo)); const M = {}; for (const x of n) M[x] = pbr(x, {}, .1); return piece('neige', M); }
 export function modeleClient(type, couleur) {
-  if (type === 'semi') return modeleSemi();
+  if (type === 'semi') return modeleSemi(); if (CLIENTS[type].voiture) return modeleVoiture(type);
   const base = matieres(), M = matiereCamion(couleur, { ...base, caisse: peinture(couleur) }), G = new THREE.Group(), A = new Atelier(), S = CLIENTS[type], za = S.roues[0].z, zr = S.roues[2].z, K = new THREE.Group(); K.position.z = za + 4; G.add(K);
   K.add(volant(M), piece('cab', M), piece('porte_g', M), piece('porte_d', M), piece('essuie', M), piece('cab_int', M, { ombre: false }), piece('chassis_av', M), chassisAr(M, za, zr, type === 'porteur' ? 'Phare' : ''));
   if (type === 'porteur') { const fin = 4.6, N = 'chassis';
