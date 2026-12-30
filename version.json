@@ -1,9 +1,12 @@
 {
- "numero": 17,
- "version": "0.7.0",
+ "numero": 18,
+ "version": "0.8.0",
  "date": "2026-12-31",
  "notes": [
-  "Tracteur et porte-engins, chargeuse à transporter, départs plus francs"
+  "La carte est six fois plus grande : un village, une station-service, une zone industrielle, une casse auto et une route de montagne",
+  "Les clients se livrent maintenant au dépôt, au garage du village, à la casse ou à la zone industrielle",
+  "On peut faire le plein à la station-service",
+  "Panneaux de direction, lampadaires et fenêtres éclairées la nuit, neige sur les toits"
  ],
  "web": [
   {
@@ -23,8 +26,8 @@
   },
   {
    "nom": "carriere.js",
-   "sha256": "4cae72e43c65ec49e4f476ad57cabcabb616b4db0679b31b990ed77a29dbd7f1",
-   "taille": 11669
+   "sha256": "2cdf684aec94e0ca402bf377a51f3df67cd572ea47d2b794cde17508709e710e",
+   "taille": 12423
   },
   {
    "nom": "clients.js",
@@ -53,8 +56,8 @@
   },
   {
    "nom": "decor.js",
-   "sha256": "97d3ed6341f77394b2080ee786def15333b4e577203ece90d052efb12ea98844",
-   "taille": 42125
+   "sha256": "768ac770dba4eba5c76743828546683a81a283420aab648daf1272aca0d0d9fc",
+   "taille": 45624
   },
   {
    "nom": "depanneuse.js",
@@ -103,18 +106,28 @@
   },
   {
    "nom": "interventions.js",
-   "sha256": "cc1d423428f1d36632e31613ad966a8696a36031a87ac11c0460cba8ad44d062",
-   "taille": 7664
+   "sha256": "860238a8ff7851a4888db521cd2cdc3919c435e1c08ba368c4c7d9cd2a3d8ed0",
+   "taille": 7989
   },
   {
    "nom": "jeu.js",
-   "sha256": "131d4453f621daad0cdcbd6cac8fed46d3ddaf5db5f5129fbdb4a803264d203c",
-   "taille": 86062
+   "sha256": "81f2c8d9967ba4fcb74dd31134fcd50b667431ea613078d4c0ef2ad94b2664fb",
+   "taille": 86447
   },
   {
    "nom": "lanceur.html",
    "sha256": "c09c4c9e2ab47388d52725ec92bd6f267f8db1ade787ac627907d939b64d0038",
    "taille": 6127
+  },
+  {
+   "nom": "lieux.js",
+   "sha256": "10984c469dcbec236e0f0302d6f2f50c2c254569a793ac862a4df3ad50639784",
+   "taille": 5957
+  },
+  {
+   "nom": "lieuxvue.js",
+   "sha256": "beb6d81ada08466db538a03517107083913cb9256bf5b421360dff0732bd0c7e",
+   "taille": 25749
   },
   {
    "nom": "m/autres.bin",
@@ -1233,8 +1246,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "1284732a8a5ccd21b3309e680cf34533f1eb80b94a16761c89fc75324a582c33",
-   "taille": 18756
+   "sha256": "f5d61129399fdba4cdb8a77332e86200912da4d215a0305a6fd0138f29b167dc",
+   "taille": 18771
   },
   {
    "nom": "modeles.js",
@@ -1243,13 +1256,13 @@
   },
   {
    "nom": "monde.js",
-   "sha256": "9aaf86dbd11948db5b2269a81b13db92b26db6915cadb555b794b4387d15f943",
-   "taille": 9363
+   "sha256": "d9e8ea7c87009ec0113a388063e1573e64218470f4a7e97b4e9db285d47c2180",
+   "taille": 16951
   },
   {
    "nom": "ombre.js",
-   "sha256": "55dc051751e42baa98aa1e8363a8cc3c42f7520d9c3829834e7eee524ae9144b",
-   "taille": 1333
+   "sha256": "d44883df5df69dcf92a05c8c62d5559d4411e81fb19058582cc95e01fc8a039b",
+   "taille": 2005
   },
   {
    "nom": "phys.js",
@@ -1313,8 +1326,8 @@
   },
   {
    "nom": "voitures.js",
-   "sha256": "41cd292f023942140e88bd2b38005206302ce588314aadbadb92f38a4fd3ca50",
-   "taille": 3748
+   "sha256": "4f0b3087babb6ff26682a897d103e7cc2225902e694cd7da63427b3381b29769",
+   "taille": 7599
   }
  ],
  "exe": {

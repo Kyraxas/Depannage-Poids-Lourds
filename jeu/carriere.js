@@ -1,5 +1,5 @@
 // Dépannage Poids Lourds : l'entreprise. Argent, réputation, appels des clients, factures et achats. Aucune image ici.
-import { ROUTE, hauteur, distRoute, ENTREE, rect } from './monde.js';
+import { ROUTES, LIEUX_M, hauteur, distRoute, horsDalles, ENTREE, rect } from './monde.js';
 const PI = Math.PI, cl = (x, a, b) => Math.max(a, Math.min(b, x)), pick = l => l[Math.random() * l.length | 0], ent = (a, b) => a + Math.random() * (b - a);
 export const euros = v => Math.round(v).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' €';
 /* points de réputation pour chaque étoile */
@@ -12,10 +12,10 @@ export const neuve = (nom = '') => ({ mode: 'carriere', nom, argent: 20000, rep:
 export const libre = () => ({ mode: 'libre', nom: '', argent: 0, rep: 0, possede: null, amelio: {}, gasoil: {}, objets: [], offres: [], mission: null, faites: 0, factures: [], num: 1, attend: 0, agrandi: false });
 
 /* ---------- Lieux ---------- */
-const cap = (tx, tz) => Math.atan2(-tx, -tz), loin = r => rect(ENTREE, r.x, r.z) > 26 && !(r.z > 40 && Math.abs(r.x) < 34);
-/* un point du bord de la route ; s = 1 : dans le sens de la boucle, voie de droite */
-const bord = (o, ok = () => true) => { for (let k = 0; k < 400; k++) { const i = Math.random() * ROUTE.length | 0, r = ROUTE[i]; if (!loin(r) || !ok(r, i)) continue; const s = Math.random() < .5 ? 1 : -1, x = r.x - r.tz * o * s, z = r.z + r.tx * o * s; return { x, z, r, i, s, cap: cap(r.tx * s, r.tz * s) }; } return null; };
-const droit = (r, i) => { const a = ROUTE[(i + 14) % ROUTE.length], b = ROUTE[(i - 14 + ROUTE.length) % ROUTE.length]; return Math.abs(r.tx * a.tz - r.tz * a.tx) < .07 && Math.abs(r.tx * b.tz - r.tz * b.tx) < .07; };
+const cap = (tx, tz) => Math.atan2(-tx, -tz), loin = r => horsDalles(r.x, r.z) > 20 && !(r.z > 40 && r.z < 60 && Math.abs(r.x) < 34) && !(r.x < -396 && r.z > -20 && r.z < 130), TOTAL = ROUTES.reduce((a, R) => a + R.l.length, 0);
+/* un point du bord d'une route ; s = 1 : dans le sens du tracé, voie de droite. r porte sa route et son rang */
+const bord = (o, ok = () => true) => { for (let k = 0; k < 600; k++) { let i = Math.random() * TOTAL | 0, R; for (R of ROUTES) { if (i < R.l.length) break; i -= R.l.length; } const r = R.l[i]; if (!R.boucle && (i < 26 || i > R.l.length - 26) || !loin(r) || !ok(r, i, R)) continue; const s = Math.random() < .5 ? 1 : -1, x = r.x - r.tz * o * s, z = r.z + r.tx * o * s; return { x, z, r, i, s, cap: cap(r.tx * s, r.tz * s) }; } return null; };
+const droit = (r, i, R) => { const l = R.l, n = l.length, a = l[(i + 14) % n], b = l[(i - 14 + n) % n]; return Math.abs(r.tx * a.tz - r.tz * a.tx) < .07 && Math.abs(r.tx * b.tz - r.tz * b.tx) < .07; };
 const plat = r => Math.abs(hauteur(r.x + r.tx * 5, r.z + r.tz * 5) - hauteur(r.x - r.tx * 5, r.z - r.tz * 5)) < .3;
 const q = (y, r = 0) => { const a = Math.sin(y / 2), b = Math.cos(y / 2), c = Math.sin(r / 2), d = Math.cos(r / 2); return { x: a * 0 + b * 0 + 0, y: a * d, z: b * c, w: b * d, x2: a * c }; };
 export const tourne = (y, r = 0) => { const k = q(y, r); return { x: k.x2, y: k.y, z: k.z, w: k.w }; };
@@ -25,22 +25,22 @@ const BOITES = ['Transports Morel', 'Fret du Causse', 'Gravier et Fils', 'Primeu
 
 /* ---------- Les sortes d'appels ---------- */
 export const TYPES = {
-  panne: { nom: 'Panne sur la route', niv: 0, base: 2400, but: 9, rep: 9, texte: (v, b) => `${b} : ${v} en panne moteur au bord de la route. À ramener au dépôt.`,
+  panne: { dest: ['depot', 'zone', 'garage'], nom: 'Panne sur la route', niv: 0, base: 2400, but: 9, rep: 9, texte: (v, b) => `${b} : ${v} en panne moteur au bord de la route. À déposer LIEU.`,
     fait(niv, gros) { const t = gros && Math.random() < .55 ? pick(['bus', 'benne', 'pompiers']) : Math.random() < .6 ? 'tracteur' : 'porteur', l = bord(3.15, droit); return l && { corps: [{ k: 'c', t, c: pick(TEINTES), p: [l.x, hauteur(l.x, l.z) + .12, l.z], q: tourne(l.cap) }], x: l.x, z: l.z }; }, etapes: ['aller', 'prendre', 'air', 'ramener', 'poser'] },
-  voiture: { nom: 'Voiture en panne', niv: 0, base: 1450, but: 9, rep: 8, plateau: true, texte: (v, b) => `${b} : ${v} en panne au bord de la route. Charge-la sur le plateau et ramène-la.`,
+  voiture: { dest: ['depot', 'garage', 'station'], nom: 'Voiture en panne', niv: 0, base: 1450, but: 9, rep: 8, plateau: true, texte: (v, b) => `${b} : ${v} en panne au bord de la route. Charge-la sur le plateau et dépose-la LIEU.`,
     fait() { const t = pick(AUTOS), l = bord(3.5, droit); return l && { corps: [{ k: 'c', t, p: [l.x, hauteur(l.x, l.z) + .12, l.z], q: tourne(l.cap) }], x: l.x, z: l.z }; }, etapes: ['aller', 'monter', 'sangler', 'rapporter', 'descendre'] },
-  sortie: { nom: 'Voiture au fossé', niv: 0, base: 2600, but: 13, rep: 13, plateau: true, texte: (v, b) => `${b} : ${v} sortie de route. Treuille-la jusque sur le plateau, puis ramène-la.`,
+  sortie: { dest: ['garage', 'casse', 'depot'], nom: 'Voiture au fossé', niv: 0, base: 2600, but: 13, rep: 13, plateau: true, texte: (v, b) => `${b} : ${v} sortie de route. Treuille-la jusque sur le plateau, puis dépose-la LIEU.`,
     fait() { const t = pick(AUTOS), x = Math.random() < .5 ? ent(-72, -34) : ent(34, 72), y = PI + ent(-.35, .35); return { corps: [{ k: 'c', t, p: [x, .1, 57.4], q: tourne(y + PI) }], x, z: 52 }; }, etapes: ['aller', 'monter', 'sangler', 'rapporter', 'descendre'] },
-  transport: { nom: 'Transport d\'engin', niv: 0, base: 8800, but: 18, rep: 17, engins: true, texte: (v, b) => `${b} : ${v} en panne sur le bas-côté. Charge l'engin sur la semi par les rampes et ramène-le.`,
-    fait() { const l = bord(3.3, (r, i) => droit(r, i) && plat(r)); return l && { corps: [{ k: 'c', t: 'chargeuse', c: pick([0xf0a800, 0xf0a800, 0xd8481c, 0x3f7f3a]), p: [l.x, hauteur(l.x, l.z) + .12, l.z], q: tourne(l.cap + PI) }], x: l.x, z: l.z }; }, etapes: ['aller', 'monter', 'sangler', 'rapporter', 'descendre'] },
-  epave: { nom: 'Poids lourd hors d\'usage', niv: 1, base: 9600, but: 20, rep: 20, engins: true, texte: (v, b) => `${b} : ${v} ne peut plus être remorqué, le pont est cassé. Treuille-le sur la semi.`,
-    fait() { const t = pick(['benne', 'tracteur', 'porteur']), l = bord(3.2, (r, i) => droit(r, i) && plat(r)); return l && { corps: [{ k: 'c', t, c: t === 'benne' ? 0 : pick(TEINTES), p: [l.x, hauteur(l.x, l.z) + .12, l.z], q: tourne(l.cap) }], x: l.x, z: l.z }; }, etapes: ['aller', 'monter', 'sangler', 'rapporter', 'descendre'] },
-  fosse: { nom: 'Camion au fossé', niv: 0, base: 5600, but: 16, rep: 16, texte: (v, b) => `${b} : ${v} parti au fossé. Treuille-le jusqu'à la route, puis ramène-le.`,
+  transport: { dest: ['zone', 'depot'], nom: 'Transport d\'engin', niv: 0, base: 8800, but: 18, rep: 17, engins: true, texte: (v, b) => `${b} : ${v} en panne sur le bas-côté. Charge l'engin sur la semi par les rampes et livre-le LIEU.`,
+    fait() { const l = bord(3.3, (r, i, R) => droit(r, i, R) && plat(r)); return l && { corps: [{ k: 'c', t: 'chargeuse', c: pick([0xf0a800, 0xf0a800, 0xd8481c, 0x3f7f3a]), p: [l.x, hauteur(l.x, l.z) + .12, l.z], q: tourne(l.cap + PI) }], x: l.x, z: l.z }; }, etapes: ['aller', 'monter', 'sangler', 'rapporter', 'descendre'] },
+  epave: { dest: ['casse'], nom: 'Poids lourd hors d\'usage', niv: 1, base: 9600, but: 20, rep: 20, engins: true, texte: (v, b) => `${b} : ${v} ne peut plus être remorqué, le pont est cassé. Treuille-le sur la semi et livre-le LIEU.`,
+    fait() { const t = pick(['benne', 'tracteur', 'porteur']), l = bord(3.2, (r, i, R) => droit(r, i, R) && plat(r)); return l && { corps: [{ k: 'c', t, c: t === 'benne' ? 0 : pick(TEINTES), p: [l.x, hauteur(l.x, l.z) + .12, l.z], q: tourne(l.cap) }], x: l.x, z: l.z }; }, etapes: ['aller', 'monter', 'sangler', 'rapporter', 'descendre'] },
+  fosse: { dest: ['depot', 'zone'], nom: 'Camion au fossé', niv: 0, base: 5600, but: 16, rep: 16, texte: (v, b) => `${b} : ${v} parti au fossé. Treuille-le jusqu'à la route, puis dépose-le LIEU.`,
     fait() { const x = Math.random() < .5 ? ent(-72, -34) : ent(34, 72), y = Math.random() < .5 ? -PI * .72 : PI * .72; return { corps: [{ k: 'c', t: 'tracteur', c: pick(TEINTES), p: [x, .6, 55.6], q: tourne(y + ent(-.03, .03)) }], x, z: 52 }; }, etapes: ['aller', 'sortir', 'prendre', 'air', 'ramener', 'poser'] },
-  couche: { nom: 'Porteur couché', niv: 1, base: 14500, but: 24, rep: 28, texte: (v, b) => `${b} : ${v} couché sur le flanc, il bloque la route. Relève-le sans l'abîmer, puis ramène-le.`,
-    fait() { const l = bord(1.9, (r, i) => droit(r, i) && plat(r)); if (!l) return null; const c = Math.random() < .5 ? 1 : -1; return { corps: [{ k: 'c', t: 'porteur', c: pick(TEINTES), p: [l.x, hauteur(l.x, l.z) + 1.42, l.z], q: tourne(l.cap, c * PI / 2) }], x: l.x, z: l.z }; }, etapes: ['aller', 'relever', 'prendre', 'air', 'ramener', 'poser'] },
+  couche: { dest: ['depot', 'casse', 'zone'], nom: 'Porteur couché', niv: 1, base: 14500, but: 24, rep: 28, texte: (v, b) => `${b} : ${v} couché sur le flanc, il bloque la route. Relève-le sans l'abîmer, puis dépose-le LIEU.`,
+    fait() { const l = bord(1.9, (r, i, R) => droit(r, i, R) && plat(r)); if (!l) return null; const c = Math.random() < .5 ? 1 : -1; return { corps: [{ k: 'c', t: 'porteur', c: pick(TEINTES), p: [l.x, hauteur(l.x, l.z) + 1.42, l.z], q: tourne(l.cap, c * PI / 2) }], x: l.x, z: l.z }; }, etapes: ['aller', 'relever', 'prendre', 'air', 'ramener', 'poser'] },
   charge: { nom: 'Chargement perdu', niv: 1, base: 5200, but: 14, rep: 15, texte: (v, b, m) => `${b} : une semi a perdu un bloc de ${m.t} t sur la chaussée. Repose-le sur le plateau.`,
-    fait(niv) { const l = bord(3.0, (r, i) => droit(r, i) && plat(r)); if (!l) return null; const t = niv < 2 ? pick([3, 4, 5]) : pick([5, 7, 9]), r = l.r, a = -1.5 * l.s, d = 2.5; return { corps: [{ k: 'c', t: 'semi', p: [l.x, hauteur(l.x, l.z) + .1, l.z], q: tourne(l.cap) }, { k: 'b', t, p: [r.x - r.tz * a + r.tx * d, hauteur(r.x, r.z), r.z + r.tx * a + r.tz * d] }], x: l.x, z: l.z, t }; }, etapes: ['aller', 'lever', 'charger'] },
+    fait(niv) { const l = bord(3.0, (r, i, R) => droit(r, i, R) && plat(r)); if (!l) return null; const t = niv < 2 ? pick([3, 4, 5]) : pick([5, 7, 9]), r = l.r, a = -1.5 * l.s, d = 2.5; return { corps: [{ k: 'c', t: 'semi', p: [l.x, hauteur(l.x, l.z) + .1, l.z], q: tourne(l.cap) }, { k: 'b', t, p: [r.x - r.tz * a + r.tx * d, hauteur(r.x, r.z), r.z + r.tx * a + r.tz * d] }], x: l.x, z: l.z, t }; }, etapes: ['aller', 'lever', 'charger'] },
 };
 /* ajoutés plus tard par d'autres fichiers : voitures à charger sur un plateau, transports d'engins… */
 export const VEHICULE = { tracteur: 'un tracteur', porteur: 'un porteur fourgon', semi: 'une semi', chargeuse: 'une chargeuse sur pneus', bus: 'un autobus', benne: 'une benne à ordures', pompiers: 'un camion de pompiers', compact: 'une petite citadine', citadine: 'une citadine', berline: 'une berline', break: 'un break', coupe: 'un coupé', monospace: 'un monospace', toutterrain: 'un tout-terrain', suv: 'un gros 4x4', pickup: 'un pick-up', sport: 'une voiture de sport' };
@@ -52,9 +52,9 @@ const ciel = niv => { const l = CIEUX.map(c => [...c.slice(0, 2), c[0] === 'jour
 export function appel(E, flotte, force) {
   const gros = flotte.some(d => d.geo.panier && d.f.capPan(.4) > 11), peut = t => TYPES[t].engins ? flotte.some(d => d.porteEngins) : TYPES[t].plateau ? flotte.some(d => d.plateau && !d.porteEngins) : flotte.some(d => !d.plateau);
   const niv = etoiles(E.rep), deja = new Set(E.offres.map(o => o.type)); let l = Object.keys(TYPES).filter(t => TYPES[t].niv <= niv && peut(t)); if (force) l = [force]; else { const n = l.filter(t => !deja.has(t)); if (n.length) l = n; } const type = pick(l), T = TYPES[type]; if (!T) return null; const f = T.fait(niv, gros); if (!f) return null;
-  const [heure, temps] = E.faites ? ciel(niv) : ['jour', 'sec'], boite = pick(T.plateau ? PARTI : BOITES), dist = Math.hypot(f.x, f.z - 10), id = 'm' + E.num++; f.corps.forEach((c, i) => { c.cle = id + '-' + i; });
-  const paie = Math.round((T.base * (1 + .07 * niv) * MH[heure] * MT[temps] * ent(.93, 1.1) + dist * 3.2) / 50) * 50;
-  return { id, type, nom: T.nom, boite, ...f, texte: T.texte(VEHICULE[f.corps[0].t] || f.corps[0].t, boite, f), heure, temps, paie, but: Math.round(T.but + dist / 90 + (temps === 'neige' ? 4 : 0)), rep: T.rep, dist, etapes: T.etapes, etape: 0, duree: 0, degats: 0 };
+  const [heure, temps] = E.faites ? ciel(niv) : ['jour', 'sec'], boite = pick(T.plateau ? PARTI : BOITES), dest = T.dest ? pick(T.dest) : 'depot', L = LIEUX_M[dest], za = [(L.zone.x0 + L.zone.x1) / 2, (L.zone.z0 + L.zone.z1) / 2], dist = 1.25 * (Math.hypot(f.x, f.z - 10) + (dest === 'depot' ? 0 : Math.hypot(f.x - za[0], f.z - za[1]) * .8)), id = 'm' + E.num++; f.corps.forEach((c, i) => { c.cle = id + '-' + i; });
+  const paie = Math.round((T.base * (1 + .07 * niv) * MH[heure] * MT[temps] * ent(.93, 1.1) + dist * 2.6) / 50) * 50;
+  return { id, type, nom: T.nom, boite, ...f, dest, texte: T.texte(VEHICULE[f.corps[0].t] || f.corps[0].t, boite, f).replace('LIEU', L.de), heure, temps, paie, but: Math.round(T.but + dist / 110 + (temps === 'neige' ? 4 : 0)), rep: T.rep, dist, etapes: T.etapes, etape: 0, duree: 0, degats: 0 };
 }
 /* le gazole, moins cher avec une cuve à soi */
 export const litre = E => E.objets.some(o => o.id === 'cuve') ? 1.34 : GASOIL;
