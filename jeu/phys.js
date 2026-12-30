@@ -190,7 +190,7 @@ export class Rotule {
 export class Simulation {
   constructor() { this.w = new RAPIER.World({ x: 0, y: -G, z: 0 }); this.w.timestep = PAS; this.corps = []; this.liens = []; this.plans = []; this.temps = 0; this.ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); this.meteo = 'sec'; this.reste = 0; }
   /* qui touche qui : 1 décor, 2 dépanneuse, 4 autres camions et blocs, 8 crochets, 16 piéton */
-  groupes(n) { const [a, b] = { decor: [1, 0xffff], camion: [2, 1 | 4 | 16], charge: [4, 1 | 2 | 4 | 8 | 16], crochet: [8, 1 | 4], pieton: [16, 1 | 2 | 4] }[n]; return (a << 16) | b; }
+  groupes(n) { const [a, b] = { decor: [1, 0xffff], camion: [2, 1 | 2 | 4 | 16], charge: [4, 1 | 2 | 4 | 8 | 16], crochet: [8, 1 | 4], pieton: [16, 1 | 2 | 4] }[n]; return (a << 16) | b; }
   /* Le relief est lu dans sa fonction, plus sûre qu'un lancer de rayon ; le reste du décor passe par Rapier. */
   rayon(o, d, max) {
     this.ray.origin.x = o[0]; this.ray.origin.y = o[1]; this.ray.origin.z = o[2]; this.ray.dir.x = d.x; this.ray.dir.y = d.y; this.ray.dir.z = d.z; let r = null;

@@ -8,7 +8,7 @@ const vl = v => Math.hypot(...v), hd = (a, b) => Math.hypot(a[0] - b[0], a[2] - 
 const surPlateau = (b, s) => { const d = [b.p[0] - s.p[0], b.p[1] - s.p[1], b.p[2] - s.p[2]], R = s.R, x = R[0] * d[0] + R[3] * d[1] + R[6] * d[2], y = R[1] * d[0] + R[4] * d[1] + R[7] * d[2], z = R[2] * d[0] + R[5] * d[1] + R[8] * d[2]; return Math.abs(x) < 1.05 && z > -5.6 && z < 6.1 && y > .9 && y < b.h[1] + 1.75; };
 /* Chaque étape : ce qu'il faut faire, le conseil, la cible et le test. c : le véhicule du client, j : le jeu, m : la mission */
 export const ETAPES = {
-  aller: { t: 'Va sur place', a: () => 'Suis la flèche du plan.', ou: (m, c) => c.p, ok: (m, c, j) => hd(j.moi(), c.p) < 30 },
+  aller: { t: 'Va sur place', a: () => 'Suis la flèche du plan.', ou: (m, c) => c.p, ok: (m, c, j) => j.tous().some(p => hd(p, c.p) < 30) },
   prendre: { t: 'Prends-le au panier par l\'essieu avant', a: () => `Recule face à lui, télécommande (${touche('tele')}), panneau 3, puis ${touche('verrou')} pour verrouiller.`, ou: (m, c) => c.p, ok: (m, c) => c.tire },
   air: { t: 'Branche l\'air et les feux', a: () => `À pied près du panier : ${touche('agir')}. Lève aussi le panier avant de rouler.`, ou: (m, c) => c.p, ok: (m, c) => c.airOK, retour: (m, c) => !c.tire && 'prendre' },
   sortir: { t: 'Sors-le du fossé jusqu\'à la route', a: () => `Accroche un crochet au châssis et treuille doucement.`, ou: (m, c) => c.p, ok: (m, c) => c.tire || Math.abs(distRoute(c.p[0], c.p[2])) < 5.8 && c.R[4] > .97 },

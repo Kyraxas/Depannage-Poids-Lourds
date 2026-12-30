@@ -16,6 +16,11 @@ Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique.
 
 ![Les trois camions au dépôt](images/flotte.jpg)
 
+
+## Jouer à plusieurs
+
+Menu, puis Multijoueur. L'un ouvre sa partie et reçoit un code de cinq caractères, les autres (trois au plus) le tapent pour le rejoindre. Chacun garde ses camions et son argent, tout le monde répond aux mêmes appels et chaque entreprise touche la facture. La mise en relation passe par le serveur public de PeerJS, ensuite les ordinateurs se parlent directement.
+
 ## Ce qui est simulé
 
 - **Le camion :** 31 t, 8 roues avec suspension et adhérence propres, deux essieux directeurs, moteur de 770 ch et 3700 Nm, boîte robotisée 14 rapports, ralentisseur, freins à air, ABS, antipatinage, blocage de différentiels.
@@ -61,4 +66,4 @@ Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.or
 
 Photos de sols, de ciels et de feuillages : [Poly Haven](https://polyhaven.com) (CC0). Corps de l'opérateur : MakeHuman (CC0). Trompe : Pierre Sibanarco, [LaSonothèque](https://bigsoundbank.com) (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
 
-Jeu créé avec Claude. Les licences des composants libres (three.js, Rapier, go-webview2, polices) sont dans `LICENCES.txt`.
+Jeu créé avec Claude. Les licences des composants libres (three.js, Rapier, PeerJS, go-webview2, polices) sont dans `LICENCES.txt`.
