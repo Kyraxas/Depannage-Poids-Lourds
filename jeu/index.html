@@ -35,7 +35,7 @@ dl{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}dl di
 #pip{left:50%;top:20px;transform:translateX(-50%);width:400px;height:225px;border-radius:6px;box-shadow:0 0 0 4px #1c1f21}
 #menu{position:fixed;inset:0 auto 0 0;width:min(500px,100%);padding:36px 38px 30px 62px;overflow:auto;scrollbar-width:thin;background:#c3161c;display:flex;flex-direction:column;gap:20px;zoom:var(--k)}#menu::before{content:'';position:fixed;left:0;top:0;bottom:0;width:28px;background:repeating-linear-gradient(-45deg,#fff 0 26px,#a10f14 26px 52px)}
 #menu h1{font-size:62px;font-weight:700;line-height:.92}#menu>p{margin:0;max-width:36ch}#jouer{min-height:70px;border:0;border-radius:6px;background:#fff;color:#a10f14;font:700 38px/1 Condense;cursor:pointer}#jouer:hover{background:#ffe9e6}
-#menu fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}#menu label,.rang{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}.opt{display:flex;gap:6px;flex-wrap:wrap}.opt button{min-height:38px;padding:4px 15px;border:0;border-radius:4px;background:#00000038;cursor:pointer;font-weight:600}.opt button:hover{background:#0005}.opt [aria-pressed=true]{background:#fff;color:#a10f14}.opt .pastille{width:38px;padding:0;background:var(--c)!important;box-shadow:inset 0 0 0 2px #ffffff80}.opt .pastille[aria-pressed=true]{box-shadow:0 0 0 3px #c3161c,0 0 0 6px #fff}
+#menu fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}#menu label,.rang{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}.opt{display:flex;gap:6px;flex-wrap:wrap}.opt button{min-height:38px;padding:4px 15px;border:0;border-radius:4px;background:#00000038;cursor:pointer;font-weight:600}.opt button:hover{background:#0005}.opt [aria-pressed=true]{background:#fff;color:#a10f14}.opt .pastille{width:34px;min-height:34px;padding:0;background:var(--c)!important;box-shadow:inset 0 0 0 2px #ffffff80}.opt .pastille[aria-pressed=true]{box-shadow:0 0 0 3px #c3161c,0 0 0 6px #fff}
 input[type=range]{width:100%;height:30px;accent-color:#fff}.bas{display:flex;gap:8px;flex-wrap:wrap}.bas button{min-height:42px;padding:6px 16px;border:0;border-radius:4px;background:#00000038;cursor:pointer;font-weight:600}.bas button:hover{background:#0005}:focus-visible{outline:3px solid #fff;outline-offset:2px}#qNote{margin:0;font-size:15px}
 #charge0{position:fixed;inset:0;z-index:9;background:#c3161c;display:grid;place-content:center;gap:16px;padding:24px}#charge0::before,#charge0::after{content:'';position:absolute;left:0;right:0;height:34px;background:repeating-linear-gradient(-45deg,#fff 0 32px,#a10f14 32px 64px)}#charge0::before{top:0}#charge0::after{bottom:0}#charge0 h1{font-size:clamp(44px,8vw,96px);font-weight:700;line-height:.9}#charge0 p{margin:0;font-size:18px}#charge0 .jau{background:#0004;height:10px}#chargeB{background:#fff!important;transition:width .2s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -74,7 +74,8 @@ input[type=range]{width:100%;height:30px;accent-color:#fff}.bas{display:flex;gap
   <fieldset>
     <div class="rang"><span>Heure</span><div class="opt" id="o-heure"></div></div>
     <div class="rang"><span>Temps</span><div class="opt" id="o-temps"></div></div>
-    <div class="rang"><span>Couleur</span><div class="opt" id="o-coul"></div></div>
+    <div class="rang"><span>Camion</span><div class="opt" id="o-coul"></div></div>
+    <div class="rang"><span>Grue</span><div class="opt" id="o-grue"></div></div>
     <div class="rang"><span>Images</span><div class="opt" id="o-q"></div></div>
     <p id="qNote" hidden>L'herbe et les ombres changeront au prochain lancement.</p>
     <label for="o-son"><span>Son</span><input type="range" id="o-son" min="0" max="1" step=".05"></label>

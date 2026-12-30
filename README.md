@@ -14,10 +14,12 @@ Tu ne télécharges le jeu qu'une fois. À chaque démarrage, le launcher cherch
 
 Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique. Si Windows affiche « Windows a protégé votre ordinateur », c'est parce que le jeu n'est pas signé : clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
+![La dépanneuse 8x4](images/depanneuse.jpg)
+
 ## Ce qui est simulé
 
 - **Le camion :** 31 t, 8 roues avec suspension et adhérence propres, deux essieux directeurs, moteur de 770 ch et 3700 Nm, boîte robotisée 14 rapports, ralentisseur, freins à air, ABS, antipatinage, blocage de différentiels.
-- **La grue :** flèche de 6,2 à 12,5 m, rotation complète, angle jusqu'à 66°, 50 t rentrée et 5,9 à 12,5 t sortie, limiteur de charge. Sans calage, le camion bascule pour de vrai.
+- **La grue :** flèche de 5,7 à 12,3 m, rotation complète, angle jusqu'à 66°, 50 t rentrée et 5,9 à 12,5 t sortie, limiteur de charge. Sans calage, le camion bascule pour de vrai.
 - **Les treuils :** deux câbles de 60 m tirant 22,5 t. À pied, tu prends le crochet et tu vas l'accrocher où tu veux.
 - **Les stabilisateurs :** réglables un par un ou calage automatique, charge affichée sur chaque patin, plaques pour les sols mous.
 - **Le panier :** 22,5 t rentré, 5,6 t sorti. Sans l'air branché, les roues du camion remorqué restent bloquées.
@@ -42,7 +44,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Une
 ## Pour modifier le jeu
 
 - `jeu/phys.js` : le moteur physique. `jeu/depanneuse.js` : la dépanneuse et les camions à dépanner. `jeu/monde.js` : le terrain.
-- `jeu/modeles.js`, `jeu/decor.js` : les camions et le paysage. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
+- `jeu/modeles.js`, `jeu/decor.js`, `jeu/ombre.js` : les camions, le paysage et les ombres. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
 - `lanceur.go` et `fenetre_windows.go` : le launcher Windows et ses mises à jour.
 - `python3 outils/publier.py 0.2 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.
 
