@@ -88,7 +88,7 @@ export class Vehicule extends Corps {
     }
     // couple moteur et freins, avant de répartir l'adhérence
     for (const r of this.roues) {
-      const a = r.ap, N = a.n / dt, lim = r.sol ? r.sol.mu * N * r.R : 0; r.bloq = r.frein > 0 && r.frein > lim * 1.6 + 500;
+      const a = r.ap, N = a.n / dt, lim = r.sol ? r.sol.mu * (this.adh || 1) * N * r.R : 0; r.bloq = r.frein > 0 && r.frein > lim * 1.6 + 500;
       if (r.bloq) { r.om = 0; r.couple = 0; } else {
         r.om += r.couple * dt / r.Iw; const t = (r.frein + (r.sol ? r.sol.crr * N * r.R : 12)) * dt / r.Iw; r.om = Math.abs(r.om) < t ? 0 : r.om - Math.sign(r.om) * t;
       }
@@ -106,7 +106,7 @@ export class Vehicule extends Corps {
       const a = r.ap; if (!a.touche) continue;
       let l = Math.max(0, a.n - (this.vit(r.P, r.N) - r.b + r.g * a.n) * r.Kn), d = l - a.n; a.n = l; this.pousse(r.P, r.N, d);
       const x0 = a.a, y0 = a.b; let x = x0 - (this.vit(r.P, r.F) - (r.bloq ? 0 : r.om * r.R) + r.ga * x0) * r.Ka, y = y0 - (this.vit(r.P, r.S) + r.gb * y0) * r.Kb;
-      const m = Math.hypot(x, y), lim = r.sol.mu * a.n; r.sat = m > lim; if (m > lim) { const k = lim / m * (r.gl > 1.5 ? .86 : 1); x *= k; y *= k; }
+      const m = Math.hypot(x, y), lim = r.sol.mu * (this.adh || 1) * a.n; r.sat = m > lim; if (m > lim) { const k = lim / m * (r.gl > 1.5 ? .86 : 1); x *= k; y *= k; }
       a.a = x; a.b = y; this.pousse(r.P, r.F, x - x0); if (r.iw) r.om -= (x - x0) * r.R / r.Iw; this.pousse(r.P, r.S, y - y0);
     }
   }

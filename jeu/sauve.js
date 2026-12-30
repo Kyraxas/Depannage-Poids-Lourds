@@ -9,7 +9,7 @@ export async function effacer(n) { delete cache[n]; try { localStorage.removeIte
 
 const corps = c => ({ p: l3([...c.p]), q: l3([c.q.x, c.q.y, c.q.z, c.q.w]) });
 const poser = (c, s) => { c.rb.setTranslation({ x: s.p[0], y: s.p[1] + .004, z: s.p[2] }, true); c.rb.setRotation({ x: s.q[0], y: s.q[1], z: s.q[2], w: s.q[3] }, true); c.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); c.rb.setAngvel({ x: 0, y: 0, z: 0 }, true); c.charge(0); };
-const SIMPLES = ['marche', 'air1', 'air2', 'parc', 'blocage', 'pdf', 'feux', 'gyro', 'plaques', 'km', 'travail', 'clign', 'ralenti', 'sale'];
+const SIMPLES = ['marche', 'air1', 'air2', 'parc', 'blocage', 'pdf', 'feux', 'gyro', 'plaques', 'km', 'travail', 'clign', 'ralenti', 'boue', 'gasoil'];
 /* cibles : tout ce qu'on peut accrocher, toujours dans le même ordre */
 export function photo({ flotte, cibles, monde }) {
   return { format: FORMAT, quand: Date.now(), ...monde, cibles: cibles.map(c => ({ ...corps(c), tire: !!c.tire, airOK: !!c.airOK })),

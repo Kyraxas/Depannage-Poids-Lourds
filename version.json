@@ -1,9 +1,9 @@
 {
- "numero": 14,
- "version": "0.4.1",
+ "numero": 15,
+ "version": "0.5.0",
  "date": "2026-12-30",
  "notes": [
-  "6x4 à flèche fixe et 4x2 courte, remorquage plus stable"
+  "Mode carrière : appels, factures, magasin, atelier, dépôt à construire, karcher, portes de garage"
  ],
  "web": [
   {
@@ -18,13 +18,18 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "988e0241ac911312162eb5b8dc8f77422685e2c8a650c1d3c10a054db8f102a5",
-   "taille": 33395
+   "sha256": "a36935b34fd4ec903e08dcaca80c54f4dbaa69904de281bfc11060324146f889",
+   "taille": 33418
+  },
+  {
+   "nom": "carriere.js",
+   "sha256": "9a7a0464be2fac6f1cd4f74851477ef299b241b8bd8371de10bdaadb9135a463",
+   "taille": 8696
   },
   {
    "nom": "commandes.js",
-   "sha256": "d27eef2d4dc3a26a0b4acb99965638f74154a94afeee02b04283b5c3c1c8f585",
-   "taille": 5875
+   "sha256": "9bcedeafc833f9031b5008f695055c02e1fea457f048f4e1669dcaa1c09e228c",
+   "taille": 6045
   },
   {
    "nom": "cond6.woff2",
@@ -43,13 +48,18 @@
   },
   {
    "nom": "decor.js",
-   "sha256": "c8e48730c369a959381c7d42a38ed981ae543e9bb0496143e802edbb9aa9728c",
-   "taille": 42300
+   "sha256": "97d3ed6341f77394b2080ee786def15333b4e577203ece90d052efb12ea98844",
+   "taille": 42125
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "18f1b5e1e58e387d4de745844c894a0cf0a2109f4ab256bef4649cadb04755e3",
-   "taille": 26830
+   "sha256": "8b656b5e478723e776ee3047e6c24c6efa1fb2106fa6463adac4c0d12b75224c",
+   "taille": 27272
+  },
+  {
+   "nom": "depot.js",
+   "sha256": "4ccc62d6074ee75c0eea74d40e4297f6c6b9071a1084377a959c70a725df7d13",
+   "taille": 23814
   },
   {
    "nom": "equipement.js",
@@ -78,13 +88,18 @@
   },
   {
    "nom": "index.html",
-   "sha256": "20ef7ee8f9f1fdb341bf0ba89e929e280227e97c15dad6dd9d1d1b51757e1878",
-   "taille": 15345
+   "sha256": "dd5bdfd8e35dddb91d2928eb0738de389fefd02224ee3874f5c6f7220915540f",
+   "taille": 18104
+  },
+  {
+   "nom": "interventions.js",
+   "sha256": "43e28f9490112f1f2a6c8154cc682c6e7533c059b619bb386e9d0e2335310ee1",
+   "taille": 6473
   },
   {
    "nom": "jeu.js",
-   "sha256": "7757d21e6b1ba76fb075d493ecc5ba29422317bfdb9f9d462424d2865043848e",
-   "taille": 56656
+   "sha256": "d0bd44a8bc834ae12ef1a64fe73e50e471961a427293fd91d231f976679ea147",
+   "taille": 79813
   },
   {
    "nom": "lanceur.html",
@@ -803,18 +818,18 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "b50c697fb8ee687117be9323e021f9214d5d51641b56d6eb1cbfa3a5c3f3ac9c",
-   "taille": 10129
+   "sha256": "1284732a8a5ccd21b3309e680cf34533f1eb80b94a16761c89fc75324a582c33",
+   "taille": 18756
   },
   {
    "nom": "modeles.js",
-   "sha256": "4f2397c860851be2a684312953c4539b8c66d77e936f01d492a65c3a3bc180d1",
-   "taille": 25728
+   "sha256": "b99c32d8a3a2ffb3bb86020e33d48820927a469a754359e3c0665d1146e5a560",
+   "taille": 25990
   },
   {
    "nom": "monde.js",
-   "sha256": "75a2e0cd76157ac8b6d7dccb779cb3230b5caecb20a74b51fabfd5b915447151",
-   "taille": 9359
+   "sha256": "9aaf86dbd11948db5b2269a81b13db92b26db6915cadb555b794b4387d15f943",
+   "taille": 9363
   },
   {
    "nom": "ombre.js",
@@ -823,8 +838,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "e31b921e2ea11ce18a13907ca688c33e882c892a4b10c670e788f68a869342f8",
-   "taille": 17311
+   "sha256": "a3c819e1e4d31e438a7a62110485d5ae1a61a9eace5fc333a1496d19ddc7a04b",
+   "taille": 17347
   },
   {
    "nom": "post.js",
@@ -838,13 +853,13 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "aa0d80dfa57030b6191baf8e89cfd81749651a95c4b2d4cd85b0331cdc839d3b",
-   "taille": 4281
+   "sha256": "83d7f70a06a180861d4cf4dc50fed5474fbe2c39ddd41e305e01c31a5d2b4cc2",
+   "taille": 4291
   },
   {
    "nom": "son.js",
-   "sha256": "de6e9237456f2e2663d111f2ed72844c13dfcfcbb78d93103c600747ca37184f",
-   "taille": 7270
+   "sha256": "f121c9461f48070fea7ba68ae0d6ebbd89695c6ff6d886335955f5a8b0c64dd0",
+   "taille": 7541
   },
   {
    "nom": "telecommande.js",
@@ -858,8 +873,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "869aee29e87b7684e2c29be1c2231c5236235da30d302b951154f79438a18efa",
-   "taille": 7309
+   "sha256": "39a9f9f047e71899e95030bc8acf89fdef0ef84b0c672617f25d9f357a7157eb",
+   "taille": 7318
   }
  ],
  "exe": {

@@ -26,7 +26,7 @@ export class Crochet extends Corps {
 export class Camion extends Vehicule {
   constructor(monde, f, pos, cap = 0) {
     super(monde, f.spec, pos, { x: 0, y: Math.sin(cap / 2), z: 0, w: Math.cos(cap / 2) }); this.f = f; this.geo = f.geo; this.nom = f.nom; this.mot = this.roues.filter(r => r.mot);
-    Object.assign(this, { marche: false, demarre: 0, regime: 0, gaz: 0, frein: 0, volant: 0, sens: 1, rapport: 3, passe: 0, ralenti: 0, air: 9.4, parc: true, blocage: false, pdf: false, asr: 1, feux: 0, gyro: false, klaxon: false, alarme: 0, hyd: 0, plaques: false, auto: null, km: 0, travail: false, clign: 0 });
+    Object.assign(this, { marche: false, demarre: 0, regime: 0, gaz: 0, frein: 0, volant: 0, sens: 1, rapport: 3, passe: 0, ralenti: 0, air: 9.4, gasoil: f.cuve || 400, conso: false, boue: .3, parc: true, blocage: false, pdf: false, asr: 1, feux: 0, gyro: false, klaxon: false, alarme: 0, hyd: 0, plaques: false, auto: null, km: 0, travail: false, clign: 0 });
     this.g = { yaw: 0, el: 0, ext: 0, vy: 0, ve: 0, vx: 0 }; this.pieds = (this.geo.pieds || []).map(p => Object.assign(new Pied(this), { sort: p[3] ? 0 : 1, verin: 0 })); this.crochets = []; this.charge_ = 0; this.pct = 0; this.cap = 0; this.clients = [];
     this.pan = { h: this.geo.repH ?? .95, phi: this.geo.repPhi ?? 90 * DEG, ext: 0, vh: 0, vp: 0, vx: 0, ang: 0 }; this.remorque = null; this.rotule = null; this.garde = 1;
     this.cmd = { gaz: 0, frein: 0, volant: 0, rot: 0, lever: 0, tele: 0, t: [0, 0], vite: false, pieds: [0, 0, 0, 0], poutres: [0, 0, 0, 0], ph: 0, pp: 0, px: 0 };
@@ -41,7 +41,7 @@ export class Camion extends Vehicule {
   /* recul : distance avant le bout ; l'axe où pivote la traverse est à AXE_T de l'essieu porté */
   boutPanier(recul = 0) { const { h, phi, ext } = this.pan, [z, a, b] = this.geo.panier, L = a + ext * b - recul; return [0, h + Math.sin(phi) * L, z + Math.cos(phi) * L]; }
   cale() { return this.pieds.filter(p => p.kg > 800).length; }
-  demarrer() { if (this.marche) { this.marche = false; this.pdf = false; } else if (!this.demarre) this.demarre = 1.3; }
+  demarrer() { if (!this.marche && this.conso && this.gasoil <= 0) return 'Réservoir vide.'; if (this.marche) { this.marche = false; this.pdf = false; } else if (!this.demarre) this.demarre = 1.3; }
   /* Renvoie la raison du refus, ou rien si c'est fait. */
   prisedeforce() { if (this.pdf) { this.pdf = false; return; } if (!this.marche) return 'Démarre d\'abord le moteur.'; if (!this.parc) return 'Serre d\'abord le frein de parc.'; if (Math.abs(this.vz) > .3) return 'Arrête le camion.'; this.pdf = true; }
   freinparc() { if (this.parc && this.air < 6) return 'Pas assez d\'air : laisse tourner le moteur.'; if (this.parc && this.cale()) return 'Remonte d\'abord les stabilisateurs.'; this.parc = !this.parc; this.air1 -= .34; this.air2 -= .16; this.souffle = 1; }
@@ -65,6 +65,8 @@ export class Camion extends Vehicule {
     const ral = this.pdf ? (this.hyd > .04 ? 1050 : 650) : 560; let cible = this.marche ? ral : 0;
     if (embraye) { const nn = Math.max(nr, 600 + 500 * this.gaz); cible = nn; T = F.moteur * this.gaz * couple(nn); if (nr > 650) T -= F.moteur * ((180 + .16 * nn) * (1 - this.gaz) + (this.retient ? 260 * this.retient * nn / 1500 : 0)); } else if (this.passe) cible = Math.max(ral, rr * rp[this.rapport] * F.pont);
     if (!this.demarre) this.regime += (cible - this.regime) * Math.min(1, dt * (this.marche ? 9 : 2.2)); if (!this.marche && !this.demarre && this.regime < 30) this.regime = 0; this.puissance = clamp(T / 3700 / F.moteur, 0, 1);
+    // gazole : le compteur va six fois plus vite que dans la réalité, à l'échelle de la carte
+    if (this.conso && this.marche) { this.gasoil = Math.max(0, this.gasoil - dt * (3.2 + 78 * this.puissance * F.moteur + (this.pdf ? 9 * this.hyd : 0)) / 600); if (!this.gasoil) { this.marche = this.pdf = false; } }
     const arbre = rr * F.pont, tr = this.retient && !pris ? -1450 * F.moteur * this.retient * clamp(arbre / 150, 0, 1) : 0; this.retenue = tr ? this.retient / 5 * clamp(arbre / 150, 0, 1) : 0; let W = (T * it * .93 * this.sens + tr * F.pont * Math.sign(om)) / nm;
     // antipatinage, puis blocage de différentiels
     const pat = Math.max(...mot.map(r => Math.abs(r.om) * r.R)) - av; this.asr = vers(this.asr, T > 0 && pat > Math.max(.7, av * .14) ? .04 : 1, dt * (pat > .7 ? 9 : 1.6)); if (T > 0) W *= this.asr; this.asrOn = this.asr < .6 && T > 0;
