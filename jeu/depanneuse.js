@@ -7,7 +7,7 @@ const COURBE = [[400, 0], [500, 1800], [700, 2700], [1000, 3700], [1450, 3700], 
 export const couple = n => { for (let i = 1; i < COURBE.length; i++) if (n < COURBE[i][0]) { const [a, b] = COURBE[i - 1], [c, d] = COURBE[i]; return n < a ? 0 : lerp(b, d, (n - a) / (c - a)); } return 0; };
 export const GEO = { tour: [0, 2.6, 1.35], recul: 1, base: 5.7, sortie: 6.6, elMax: 66 * DEG, elMin: -2 * DEG, repos: 12 * DEG, poulie: .29, panier: [5.4, 1.8, 1.95], pieds: [[-1, -1.1, 1.12, 2.2], [1, -1.1, 1.12, 2.2], [-1, 4.98, 1, 1.8], [1, 4.98, 1, 1.8]], course: 1.05, haut: .62 };
 export const AXE_T = .25;
-const E1 = -4, E2 = -2.05, E3 = 2.35, E4 = 3.7, PIV = (E3 + E4) / 2, roue = (x, z, dir, mot, N) => ({ x, z, R: .522, N0: N * G, dir, mot, dbl: mot, f: .1 });
+const E1 = -4, E2 = -2.05, E3 = 2.48, E4 = 3.855, PIV = (E3 + E4) / 2, roue = (x, z, dir, mot, N) => ({ x, z, R: .522, N0: N * G, dir, mot, dbl: mot, f: .1 });
 const M0 = 25000, C0 = [0, 1.05, .4], MT = 1900, MB = 2500, MX = 1600;
 export const SPEC = {
   m: M0 + MT + MB + MX, com: [0, 1.3, .6], I: [2.3e5, 2.35e5, 3.4e4], groupe: 'camion', trainee: 7.2,
@@ -116,7 +116,7 @@ export class Depanneuse extends Vehicule {
     const n = this.pan, L = GEO.panier[1] + n.ext * GEO.panier[2], cp = capPanier(n.ext), F = this.rotule ? this.rotule.F / G / 1000 : 0; this.pcp = F / cp; let ph = c.ph, pp = c.pp, px = c.px; if (F > cp) { ph = Math.min(0, ph); pp = Math.min(0, pp); px = Math.min(0, px); }
     const b = this.boutPanier(), w = this.point(b), sol = this.monde.rayon([w[0], w[1] + .5, w[2]], { x: 0, y: -1, z: 0 }, 3), garde = (sol ? sol.d - .5 : 3) - .26; if (this.rotule) n.ang = clamp(this.biais(this.remorque), -85 * DEG, 85 * DEG); if (!this.rotule) { const p = this.prise(this.clients || []); n.ang = vers(n.ang, p && p.h < 1.6 && n.phi < .5 ? p.ang : 0, dt * 45 * DEG); if (p && p.h < .45 && Math.abs(p.y) < .2 && p.y < .03) { ph = Math.min(0, ph); pp = Math.min(0, pp); } } if (garde < .09) { ph = Math.max(0, ph); pp = Math.max(0, pp); }
     n.vh = vers(n.vh, ph * .16 * vit, dt * .5); n.vp = vers(n.vp, pp * 13 * DEG * vit * (this.rotule ? .3 : 1), dt * 40 * DEG); n.vx = vers(n.vx, px * .24 * vit / GEO.panier[2], dt * .4); if (garde < .07) { n.vh = Math.max(0, n.vh); n.vp = Math.max(0, n.vp); }
-    n.h = clamp(n.h + n.vh * dt, .36, 1.4); n.phi = clamp(n.phi + n.vp * dt, -10 * DEG, (this.rotule ? 16 : 90) * DEG); n.ext = clamp(n.ext + n.vx * dt, 0, 1); bouge = Math.max(bouge, Math.abs(n.vh) / .16, Math.abs(n.vp) / (13 * DEG), Math.abs(n.vx) * GEO.panier[2] / .24); if (this.rotule) this.rotule.a = this.boutPanier(AXE_T);
+    n.h = clamp(n.h + n.vh * dt, .40, 1.4); n.phi = clamp(n.phi + n.vp * dt, -10 * DEG, (this.rotule ? 16 : 90) * DEG); n.ext = clamp(n.ext + n.vx * dt, 0, 1); bouge = Math.max(bouge, Math.abs(n.vh) / .16, Math.abs(n.vp) / (13 * DEG), Math.abs(n.vx) * GEO.panier[2] / .24); if (this.rotule) this.rotule.a = this.boutPanier(AXE_T);
     this.garde = garde; this.hyd += ((on ? clamp(bouge, 0, 1) : 0) - this.hyd) * Math.min(1, dt * 6);
   }
   /* Rangement automatique : crochets remontés, flèche rentrée, ramenée dans l'axe, puis couchée. */

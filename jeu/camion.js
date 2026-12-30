@@ -38,7 +38,7 @@ function matiereCamion(couleur, base) { const M = { ...base }; for (const n of P
 function roues(S, M, av, ar) { return S.map(r => { const g = new THREE.Group(), spin = new THREE.Group(), h = piece(r.dbl ? ar : av, M, { h: .52 }); h.scale.setScalar(r.R / .536); if (r.x > 0) h.rotation.y = PI; spin.add(h); g.add(spin); return { g, spin }; }); }
 
 /* le volant tourne autour de sa colonne inclinée */
-const COLONNE = new V3(0, .8895, .4569).normalize(); function volant(M) { const g = new THREE.Group(); g.add(piece('volant', M, { ombre: false, h: 1.9 })); g.position.set(-.8007, 1.8838, -4.8551); return g; }
+const COLONNE = new V3(0, .8895, .4569).normalize(); function volant(M) { const g = new THREE.Group(), v = new THREE.Group(); v.add(piece('volant', M, { ombre: false, h: 1.9 })); v.position.set(-.8007, 1.8838, -4.8551); g.add(v, piece('colonne', M, { ombre: false })); g.userData.v = v; return g; }
 /* Trajet des câbles dans le repère de la flèche (z, y, écart) : pied, trois guides du premier étage, un guide sur chacun des deux autres. Les z des étages sont ajoutés par le jeu. */
 export const FL = { pied: [.42, .425, .17], a: [1.75, .425, .17], b: [3.1, .435, .17], c: [4.2, .445, .17], d: [0, .372, .17], e: [0, .312, .15] };
 /* Treuils dans le repère de la tourelle : avant (câble gauche), arrière (câble droit, par-dessus le galet) */
@@ -47,8 +47,8 @@ export function modeleDepanneuse(couleur, coulGrue) {
   const base = matieres(), M = matieresEquip(matiereCamion(couleur, { ...base, caisse: peinture(couleur), grue: peinture(coulGrue) })), G = new THREE.Group(), A = new Atelier(), cabE = new THREE.Group(), lettres = [], X0 = GEO.tour[1];
   cabE.add(piece('cab', M), piece('porte_g', M), piece('porte_d', M), piece('essuie', M)); const vol = volant(M); G.add(cabE, vol, piece('cab_int', M, { ombre: false }), piece('chassis_av', M), piece('corps', M), piece('milieu', M), piece('pylone', M), pose(piece('pied_st', M, { h: .55 }), 0, .55, 5.34));
   /* châssis et essieux sous la carrosserie */
-  for (const s of [-1, 1]) { A.b('chassis', .09, .28, 8.4, s * .4, .88, .75, .015); for (const z of [-2.05, 2.35, 3.7]) { A.b('chassis', .1, .05, 1.0, s * .5, z > 0 ? .68 : .7, z, .01); A.c('plast', .12, .2, 'y', s * .5, .82, z + .32, 16); A.c('acier', .05, .4, 'y', s * .62, .8, z - .3, 10); A.c('chassis', .1, .22, 'x', s * .72, .5, z + .22, 14); } }
-  for (let z = -3.0; z < 5; z += 1.0) A.b('chassis', .8, .18, .07, 0, .88, z, .01); A.b('chassis', 1.8, .12, .14, 0, .45, -2.05, .03); for (const z of [2.35, 3.7]) { A.c('chassis', .1, 1.7, 'x', 0, .52, z, 16); A.geo('chassis', new THREE.SphereGeometry(.27, 18, 12), .05, .53, z); } A.c('acier', .055, 4.2, 'z', 0, .62, .4, 12); A.b('chassis', .6, .5, 1.6, 0, .78, -2.2, .06);
+  for (const s of [-1, 1]) { A.b('chassis', .09, .28, 8.4, s * .4, .88, .75, .015); for (const z of [-2.05, 2.48, 3.855]) { A.b('chassis', .1, .05, 1.0, s * .5, z > 0 ? .68 : .7, z, .01); A.c('plast', .12, .2, 'y', s * .5, .82, z + .32, 16); A.c('acier', .05, .4, 'y', s * .62, .8, z - .3, 10); A.c('chassis', .1, .22, 'x', s * .72, .5, z + .22, 14); } }
+  for (let z = -3.0; z < 5; z += 1.0) A.b('chassis', .8, .18, .07, 0, .88, z, .01); A.b('chassis', 1.8, .12, .14, 0, .45, -2.05, .03); for (const z of [2.48, 3.855]) { A.c('chassis', .1, 1.7, 'x', 0, .52, z, 16); A.geo('chassis', new THREE.SphereGeometry(.27, 18, 12), .05, .53, z); } A.c('acier', .055, 4.2, 'z', 0, .62, .4, 12); A.b('chassis', .6, .5, 1.6, 0, .78, -2.2, .06);
   /* entre les deux flancs du milieu : coffre à outils, bouteilles, pied du portique */
   A.b('larmes', 1.36, .025, 2.7, 0, 1.6, -2.1, .006); A.b('noir', 1.34, .6, 2.6, 0, 1.3, -2.1, .03); for (const s of [-1, 1]) { A.b('caisse', .56, .42, .84, s * .95, 1.84, -3.0, .03); A.b('larmes', .56, .02, .84, s * .95, 2.055, -3.0, .004); A.b('plast', .44, .3, .012, s * .95, 1.84, -2.575, .006); A.b('chrome', .1, .03, .02, s * .95, 1.95, -2.565, .006); { const x = s * .19, z0 = -1.72; A.c('vert', .105, .84, 'z', x, 1.765, z0, 30); for (const q of [-1, 1]) { const g = new THREE.SphereGeometry(.105, 26, 12, 0, 2 * PI, 0, PI / 2); g.scale(1, .62, 1); A.geo('blanc', g, x, 1.765, z0 + q * .42, q * PI / 2); } A.c('laiton', .020, .05, 'z', x, 1.765, z0 - .505, 14); A.c('laiton', .013, .07, 'x', x, 1.765, z0 - .515, 12); A.c('noir', .026, .012, 'z', x, 1.765, z0 - .540, 18); for (const q of [-.27, .27]) { A.b('noir', .25, .075, .05, x, 1.655, z0 + q, .010); A.geo('sangle', new THREE.TorusGeometry(.1075, .0045, 6, 34), x, 1.765, z0 + q); A.b('galva', .035, .02, .03, x, 1.872, z0 + q, .004); } }; }
   for (const s of [-1, 1]) { A.b('caisse', .5, .22, .57, s * 1.0, 1.52, -1.1, .02); A.b('larmes', .5, .02, .57, s * 1.0, 1.64, -1.1, .004); A.b('caisse', .5, .1, .57, s * 1.0, .56, -1.1, .02); for (const z of [-1.36, -.84]) A.b('caisse', .5, .95, .05, s * 1.0, 1.0, z, .01); A.b('gyro', .012, .035, .1, s * 1.254, 1.52, -1.1, .004); chaine(A, s * .5, 2.02, -2.55, .7, 'vert'); chaine(A, s * .35, 2.02, -2.55, .55, 'acier'); } A.b('noir', 1.2, .05, .06, 0, 2.04, -2.58, .01); A.b('grue', 2.1, .26, .3, 0, .94, -1.1, .02); A.b('grue', 1.9, .26, .3, 0, .94, 4.98, .02);
@@ -82,7 +82,7 @@ export function modeleDepanneuse(couleur, coulGrue) {
   const cab = tableau(); G.add(cab.g); cab.ext = cabE; const conducteur = modeleHomme(true).G; conducteur.position.set(-.8007, .44, -4.36); G.add(conducteur);
   const u = new V3(), w = new V3(), dv = new V3(), q1 = new THREE.Quaternion(), nl = 6;
   return {
-    G, M, tour, fl, cab, tete: s3, poulies, conducteur,
+    G, M, tour, fl, cab, vol, tete: s3, poulies, conducteur,
     oriente(i, d) { dv.set(d[0], d[1], d[2]); s3.getWorldQuaternion(q1).invert(); dv.applyQuaternion(q1); poulies[i].quaternion.setFromUnitVectors(BAS, dv.normalize()); },
     peindre(c, g) { M.caisse.color.set(c); M.Cr_Exterieur.userData.peint.set(c); M.grue.color.set(g); const l = h => { const k = new THREE.Color(h); return k.r * .3 + k.g * .59 + k.b * .11 > .28 ? 0x16181a : 0xffffff; }; lettres.forEach((m, i) => m.material.color.set(l(i < nl ? c : g))); },
     maj(d, dt, t) {
@@ -91,7 +91,7 @@ export function modeleDepanneuse(couleur, coulGrue) {
       d.pieds.forEach((p, i) => pieds[i].maj(p, d.plaques)); pan.maj(d.pan, !!d.rotule);
       d.roues.forEach((r, i) => { const q = R[i]; q.g.position.set(r.x, r.y, r.z); q.g.rotation.y = r.br; q.spin.rotation.x = -r.rot; });
       const set = (m, v) => M[m].emissiveIntensity = v; set('Phare', d.feux ? (d.feux > 1 ? 6 : 3) : 0); set('stop', (d.frein > .05 && d.marche ? 7 : 0) + (d.feux ? 1.2 : .06)); set('recul', d.sens < 0 && d.marche ? 5 : 0); set('travail', d.travail ? 12 : .08); const f = t * 7.5; set('gyro', d.gyro ? (Math.sin(f) > .25 ? 13 : Math.sin(f * 2 + 1) > .7 ? 7 : .4) : d.clign && t % .8 < .42 ? 7 : .05);
-      cab.maj(d, dt); vol.quaternion.setFromAxisAngle(COLONNE, (d.roues[0].br + d.roues[1].br) * 5);
+      cab.maj(d, dt); vol.userData.v.quaternion.setFromAxisAngle(COLONNE, (d.roues[0].br + d.roues[1].br) * 5);
     },
   };
 }

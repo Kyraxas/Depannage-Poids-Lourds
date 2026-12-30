@@ -1,9 +1,9 @@
 {
- "numero": 9,
- "version": "0.3.6",
+ "numero": 10,
+ "version": "0.3.7",
  "date": "2026-12-30",
  "notes": [
-  "La traverse du panier pivote avec le camion remorqué."
+  "Potence, essieux, volant et vraie trompe"
  ],
  "web": [
   {
@@ -18,8 +18,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "aee820d57a679233f793d54efab47c9ee7ee942b59bf9b5225d43037e890eb0c",
-   "taille": 28423
+   "sha256": "6e803bcafa76ae75a787e59da7b397af6462a2c6246ea57935fd3864853b1c01",
+   "taille": 28533
   },
   {
    "nom": "cond6.woff2",
@@ -43,13 +43,13 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "b973accb0a73b6e7950bfdf715c578df222a02470bece391561d445245f37c8a",
-   "taille": 25240
+   "sha256": "7d4c114e57d175678f1daa92c39a3913e67b6c401b69e825cf51e8f7171c2742",
+   "taille": 25242
   },
   {
    "nom": "equipement.js",
-   "sha256": "9bdd9c9b1dab4ff4a409d33340d811060421cbae6ce4d8344dede20c5ae7ad66",
-   "taille": 19299
+   "sha256": "d3688a617fb18dd69b51765382c0bf17893e69b4d9ff24fa4707ab4e28de9ced",
+   "taille": 19403
   },
   {
    "nom": "foret.js",
@@ -63,13 +63,13 @@
   },
   {
    "nom": "index.html",
-   "sha256": "5f073ca009369ebd68030961be9bb360595081b7c74724cad0544bb7e080e508",
-   "taille": 14364
+   "sha256": "3983fd919d1f14c77e835649c90199daa481c5546d0b1a7364855218a0fa97d8",
+   "taille": 14419
   },
   {
    "nom": "jeu.js",
-   "sha256": "7f724945e919f939622953e7bf35569c5ab9c7f6464ca671dff0a7340f6d624e",
-   "taille": 50659
+   "sha256": "c6fca4425ced9bcbc82203bd233fe2e5e0747455c5c24158c02c82e54da68cee",
+   "taille": 50829
   },
   {
    "nom": "lanceur.html",
@@ -473,13 +473,13 @@
   },
   {
    "nom": "m/camion.bin",
-   "sha256": "dd303c4c90ebf86335d0dea6c3b6df4f511f1344adb22a79a2e973f71377f144",
-   "taille": 14957928
+   "sha256": "ba306a8ac33c672b83e58c628cb99504f19f61668e23db5ddf7f8b6a6d68fdbe",
+   "taille": 15184272
   },
   {
    "nom": "m/camion.json",
-   "sha256": "16d343b97d428b5ed9bdecb436665ec564451c3196d74a63c7dab6cccf19b655",
-   "taille": 4245
+   "sha256": "bd2c2610113a732d72afa1f47303692bfa180cb1ee7a52510f19e3f26365bc0d",
+   "taille": 4322
   },
   {
    "nom": "m/ciel_jour.jpg",
@@ -577,6 +577,11 @@
    "taille": 839227
   },
   {
+   "nom": "m/echo.ogg",
+   "sha256": "c4ef78a829a200b059076844ba2728db1e3a477a980fcce1ccadcc87fbec3c96",
+   "taille": 14554
+  },
+  {
    "nom": "m/feuilles_c.png",
    "sha256": "a8200e028f0a72b245af4fe354d823908b332baaac8e0d81800e62a7ed8e11cf",
    "taille": 6060090
@@ -615,6 +620,11 @@
    "nom": "m/homme.json",
    "sha256": "934adcc405b1f88a3279fae68103058451a90c55dcced9b5050de254d71f45df",
    "taille": 840
+  },
+  {
+   "nom": "m/klaxon.ogg",
+   "sha256": "83e5c2476610fb66fbdb646aa8459b3b44acf7d996f578ee5b82b81a843fc08f",
+   "taille": 45925
   },
   {
    "nom": "m/loin.json",
@@ -798,8 +808,8 @@
   },
   {
    "nom": "son.js",
-   "sha256": "3bd756b58d363b4b40683b63e0646c02a3bbefecf0d7590830579fc32b739cb2",
-   "taille": 6621
+   "sha256": "aa81a077f34dbd195268b62e914f45f3dfd7f124b07ef1b954bb4e2415ed3cde",
+   "taille": 7228
   },
   {
    "nom": "telecommande.js",
