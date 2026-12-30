@@ -1,9 +1,9 @@
 {
- "numero": 7,
- "version": "0.3.4",
+ "numero": 8,
+ "version": "0.3.5",
  "date": "2026-12-30",
  "notes": [
-  "Étiquettes plus nettes."
+  "Câbles, treuils, crochets et guides refaits ; bras de panier sous le pare-chocs ; roues arrière et plaques corrigées."
  ],
  "web": [
   {
@@ -18,8 +18,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "dbdfb196406bf0f93f3184e15dcc9bca1cde7082a87b18c6173d24e95eabd45b",
-   "taille": 26038
+   "sha256": "aee820d57a679233f793d54efab47c9ee7ee942b59bf9b5225d43037e890eb0c",
+   "taille": 28423
   },
   {
    "nom": "cond6.woff2",
@@ -43,13 +43,13 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "2a42f5cfc376e32cd5b9a27c058bb1a74885c8429b478cd4561a3d40c072d4f4",
-   "taille": 24469
+   "sha256": "809cf857e570b8808fda10f8224bb7aece28ff42a9972265eb15c6c12674a845",
+   "taille": 24479
   },
   {
    "nom": "equipement.js",
-   "sha256": "8544e3837e955297b71371fcd821681e18c4bc72df722ff92752621d83425f53",
-   "taille": 18885
+   "sha256": "f728fd009680ca34f0c7168b37615683c60c562b945d6629cf48c58cd3e58275",
+   "taille": 19254
   },
   {
    "nom": "foret.js",
@@ -68,8 +68,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "d1e1c6de6a0f6612122f73b10a746bb481778857c405bbb5226e6f17a217d5de",
-   "taille": 49808
+   "sha256": "3ffcd5955cd01bc5006692371737b8e8d5c78885bd3dd736f01e5c291bd101f1",
+   "taille": 50591
   },
   {
    "nom": "lanceur.html",
@@ -103,18 +103,18 @@
   },
   {
    "nom": "m/c_Chassis_2_c.jpg",
-   "sha256": "487bfcf8b6834562dc095f448c56d466b33f7669d3c7e181598b883f399cef53",
-   "taille": 279402
+   "sha256": "19ebd360ccaad3ebcc70110cfa0c4598ae51780898ff5194b0c4f2fe2385527f",
+   "taille": 275804
   },
   {
    "nom": "m/c_Chassis_2_m.jpg",
-   "sha256": "5b2748981f313f969c89f63c265103cb595fdcda5cbc36e2b20273b9e8845689",
-   "taille": 115086
+   "sha256": "385161acf2c37780dd292b73fb63bbdde21df3544e401a10cfa44270297f8e3d",
+   "taille": 114757
   },
   {
    "nom": "m/c_Chassis_2_n.jpg",
-   "sha256": "b3d982a5fa14f2dd2530b2955226d2326f57b3ff519c97537cffe4818f148697",
-   "taille": 866453
+   "sha256": "b01f47f36e684ea349871740167d4b9a2f8601f82a677e4bcf177aa25267886a",
+   "taille": 853446
   },
   {
    "nom": "m/c_Chassis_c.jpg",
@@ -148,18 +148,18 @@
   },
   {
    "nom": "m/c_Cr_Exterieur_c.jpg",
-   "sha256": "bdcef21529cdd98179dd35eb3669726d4ae05dbc9b1e88b2a4f3efcf1efdd3e5",
-   "taille": 342011
+   "sha256": "c4950e50c3efae3ea39c9ced23d0611a7c03e949e0388df0187e49a7d965fe4e",
+   "taille": 341942
   },
   {
    "nom": "m/c_Cr_Exterieur_m.jpg",
-   "sha256": "b3306f4f907aa17c3e5d94725036440536bd3040c5ec7ce8e51e126414048c86",
-   "taille": 188091
+   "sha256": "6773834bd7b5a120e8c27c236638b0516eb4b64f72375e949d6a0c7fb6e82552",
+   "taille": 187889
   },
   {
    "nom": "m/c_Cr_Exterieur_n.jpg",
-   "sha256": "bdfb5dbfed5e29ce67ace6e1cf7fbe76acb7c6aa789b2490ce2f998bfbbb29f2",
-   "taille": 518284
+   "sha256": "109d9bcab189ee0427888e2dae503a1e72aced142b3e2dcdaa88a636de7c2ea3",
+   "taille": 517893
   },
   {
    "nom": "m/c_Cr_Interieur_c.jpg",
@@ -258,13 +258,13 @@
   },
   {
    "nom": "m/c_Par_boue_m.jpg",
-   "sha256": "21382aa63bc348942215d5e959a5baf90c5f14f460b1ed334634ed533eb3288a",
-   "taille": 20698
+   "sha256": "42b869c5e809232cc919a6dfb85288994f641de263308ae35e4e9d4bed2f6d43",
+   "taille": 19160
   },
   {
    "nom": "m/c_Par_boue_n.jpg",
-   "sha256": "2d1a99e113be77c2301a8a4159e52e562ae34755b12d0b21632ed8787712a573",
-   "taille": 248556
+   "sha256": "68d722b449b2e379131f5d6f434a84eca66575525b67bbccb4140d9c6b035259",
+   "taille": 245978
   },
   {
    "nom": "m/c_Phare_c.jpg",
@@ -473,12 +473,12 @@
   },
   {
    "nom": "m/camion.bin",
-   "sha256": "b388c526177b35837fb468f39b0b478c87e6e0ed4efb0b85911847d1f652e8ed",
-   "taille": 15004536
+   "sha256": "dd303c4c90ebf86335d0dea6c3b6df4f511f1344adb22a79a2e973f71377f144",
+   "taille": 14957928
   },
   {
    "nom": "m/camion.json",
-   "sha256": "fe9fd8b21473a024877a51398ebf671db8efeab8f5e564465ac4e4641a66d41e",
+   "sha256": "16d343b97d428b5ed9bdecb436665ec564451c3196d74a63c7dab6cccf19b655",
    "taille": 4245
   },
   {
@@ -768,8 +768,8 @@
   },
   {
    "nom": "modeles.js",
-   "sha256": "828b375c8880da9ea9da8b48b4a2d07c9340d4e383ebe033460c1d029df8635c",
-   "taille": 23825
+   "sha256": "69623fbbb4ed3b38fca4072277f6a37c96ef2147ab81b90686870c9ac91ad4e8",
+   "taille": 25806
   },
   {
    "nom": "monde.js",

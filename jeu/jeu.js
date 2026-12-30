@@ -3,9 +3,9 @@ import * as THREE from './three.module.min.js';
 import { RAPIER, clamp, lerp, vers, DEG, G, vlen } from './phys.js';
 import * as Mo from './monde.js';
 import { Depanneuse, Client, Bloc, GEO, capPanier } from './depanneuse.js';
-import { modeleCrochet, modeleBloc, SALE, NEIGE } from './modeles.js';
+import { modeleCrochet, CRO, modeleBloc, SALE, NEIGE } from './modeles.js';
 import { modeleHomme, chargerHomme } from './homme.js';
-import { modeleDepanneuse, modeleClient, camionNeige, charger as chargerCamion } from './camion.js';
+import { modeleDepanneuse, FL, TR, modeleClient, camionNeige, charger as chargerCamion } from './camion.js';
 import { Decor, U } from './decor.js';
 import { Post } from './post.js';
 import { Son } from './son.js';
@@ -34,7 +34,7 @@ dep.clients = clients; const cibles = [...clients, ...blocs], corps = [dep, ...c
 const vCro = [0, 1].map(() => { const m = modeleCrochet(vue.M); scene.add(m); return m; }), homme = modeleHomme(), tcH = homme.tc, tcM = telecommande(true); scene.add(homme.G, tcM.G); homme.G.visible = tcM.G.visible = false;
 let post = new Post(rd, O.q), UK = 1, ech = 1; const spots = [-1, 1].map(s => { const l = new THREE.SpotLight(0xfff1d8, 0, 85, .8, 1, 1.25); l.visible = false; vue.G.add(l, l.target); l.position.set(s * .9, .85, -5.7); l.target.position.set(s * 1.2, -1.6, -24); return l; }), trav = new THREE.SpotLight(0xf2f6ff, 0, 30, 1.15, .8, 1.3); trav.visible = false; vue.G.add(trav, trav.target); trav.position.set(0, 3.2, -1.7); trav.target.position.set(0, 0, 9); const trav2 = new THREE.SpotLight(0xf2f6ff, 0, 42, .85, .8, 1.2); trav2.visible = false; scene.add(trav2, trav2.target); const lg = new THREE.PointLight(0xff8a1a, 0, 26, 1.5); lg.visible = false; vue.G.add(lg); lg.position.set(0, 4.3, -4);
 /* câbles : une série de petits cylindres */
-const NC = 26, cabl = new THREE.InstancedMesh(new THREE.CylinderGeometry(.013, .013, 1, 7).translate(0, .5, 0), vue.M.cable, NC * 2); cabl.frustumCulled = false; cabl.castShadow = true; scene.add(cabl);
+const NC = 34, cabl = new THREE.InstancedMesh(new THREE.CylinderGeometry(.013, .013, 1, 7).translate(0, .5, 0), vue.M.cable, NC * 2); cabl.frustumCulled = false; cabl.castShadow = true; scene.add(cabl);
 const anneaux = Array.from({ length: 8 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.lineWidth = 7; g.strokeStyle = '#111a'; g.beginPath(); g.arc(32, 32, 24, 0, 7); g.stroke(); g.lineWidth = 4; g.strokeStyle = '#fff'; g.beginPath(); g.arc(32, 32, 24, 0, 7); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(32, 32, 6, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), depthTest: false, transparent: true, sizeAttenuation: false })); m.scale.setScalar(.035); m.visible = false; m.renderOrder = 50; scene.add(m); return m; });
 /* sangles passées autour du fourgon quand on accroche en haut */
 const sgl = [-1.1, 3.9].map(z => { const m = new THREE.Group(), k = new THREE.MeshStandardMaterial({ color: 0xd94f10, roughness: .8 }); for (const [w, h, x, y] of [[2.56, .02, 0, 3.77], [2.56, .02, 0, 1.17], [.02, 2.6, -1.27, 2.47], [.02, 2.6, 1.27, 2.47]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, .14), k); b.position.set(x, y, z); m.add(b); } m.visible = false; clients[1].vue.G.add(m); return m; });
@@ -140,11 +140,14 @@ const poseV = (c, g) => { g.position.set(...c.p); const q = c.q; g.quaternion.se
 function cables() {
   let n = 0; const seg = (a, b) => { va.set(...a); vb.set(...b); vs.subVectors(vb, va); const l = vs.length(); vq.setFromUnitVectors(vh, vs.divideScalar(l || 1)); cabl.setMatrixAt(n++, mv.compose(va, vq, vs.set(1, l, 1))); };
   dep.crochets.forEach((h, i) => {
-    const t = dep.point(dep.tete(i)), g = dep.g, pv = dep.pivot(), ax = dep.axe(), sy = Math.sin(g.yaw), cy = Math.cos(g.yaw), se = Math.sin(g.el), sd = (i ? 1 : -1), B = (z, y, x) => dep.point([pv[0] + ax[0] * z - se * sy * y + cy * x, pv[1] + ax[1] * z + Math.cos(g.el) * y, pv[2] + ax[2] * z - se * cy * y - sy * x]), Lb = dep.longueur; const q = h.ou(), m = vCro[i]; let b = [...q]; if (h.etat === 'libre') b = h.point([0, .24, 0]); else if (h.etat === 'main') b = [q[0], q[1] + .24, q[2]];
-    // tambour, guides de la flèche, poulie, crochet
-    const dr = dep.point([GEO.tour[0] - 1.62 * sy + cy * sd * .2, GEO.tour[1] + .3, GEO.tour[2] - 1.62 * cy - sy * sd * .2]), c = B(Lb, .02, sd * GEO.poulie), u = [b[0] - c[0], b[1] - c[1], b[2] - c[2]], lu = vlen(u) || 1; vue.oriente(i, u); let pr = dr; for (const p of [B(1.75, .44, sd * .17), B(3.1, .45, sd * .17), B(4.12, .47, sd * .17), B(Lb, .19, sd * GEO.poulie)]) { seg(pr, p); pr = p; } for (let k = 0; k < 3; k++) t[k] = c[k] + u[k] / lu * Math.min(.2, lu * .4);
-    const d = d3(t, b), L = Math.max(h.cable.L, d), sag = h.etat === 'range' ? 0 : Math.sqrt(Math.max(0, .375 * d * (L - d))), K = NC - 5; let a = t; for (let k = 1; k <= K; k++) { const u = k / K, p = [lerp(t[0], b[0], u), lerp(t[1], b[1], u) - sag * 4 * u * (1 - u), lerp(t[2], b[2], u)], y = Mo.hauteur(p[0], p[2]) + .02; if (p[1] < y) p[1] = y; seg(a, p); a = p; }
-    if (h.etat === 'libre') poseV(h, m); else { m.position.set(...b); m.position.y -= .24; if (h.etat === 'pris') { va.set(b[0] - a[0], 0, 0); const u = h.cable.u; vq.setFromUnitVectors(vh, vs.set(-u[0], -u[1], -u[2])); m.quaternion.copy(vq); m.position.set(b[0] - u[0] * .24, b[1] - u[1] * .24, b[2] - u[2] * .24); } else m.quaternion.copy(vue.G.quaternion); }
+    const t = dep.point(dep.tete(i)), g = dep.g, pv = dep.pivot(), ax = dep.axe(), sy = Math.sin(g.yaw), cy = Math.cos(g.yaw), se = Math.sin(g.el), sd = (i ? 1 : -1), B = (z, y, x) => dep.point([pv[0] + ax[0] * z - se * sy * y + cy * x, pv[1] + ax[1] * z + Math.cos(g.el) * y, pv[2] + ax[2] * z - se * cy * y - sy * x]), Lb = dep.longueur; const q = h.ou(), m = vCro[i]; let b = [...q]; const pris = h.etat === 'pris', H0 = CRO.haut, HB = CRO.creux; if (h.etat === 'libre') b = h.point([0, H0 - .1, 0]); else if (h.etat === 'main') b = [q[0], q[1] + H0, q[2]];
+    // tambour, galet de renvoi, pied de flèche, guides de chaque étage, poulie de tête, crochet
+    const Tq = (z, y, x) => dep.point([GEO.tour[0] + z * sy + cy * x, y, GEO.tour[2] + z * cy - sy * x]), [zt, yt] = i ? TR.ar : TR.av, ti = [-.4, .55, 1.62].map(a => Tq(zt - Math.cos(a) * TR.r, yt + Math.sin(a) * TR.r, sd * .12)), z2 = 4.72 + (Lb - GEO.base) / 2, z3 = Lb - .6;
+    const c = B(Lb, .02, sd * GEO.poulie), u = [b[0] - c[0], b[1] - c[1], b[2] - c[2]], lu = vlen(u) || 1; vue.oriente(i, u); const via = [...ti.slice(1)]; if (i) via.push(Tq(TR.galet[0], TR.galet[1], sd * .17)); for (const [z, [, y, x]] of [[FL.pied[0], FL.pied], [FL.a[0], FL.a], [FL.b[0], FL.b], [FL.c[0], FL.c], [z2, FL.d], [z3, FL.e]]) via.push(B(z, y, sd * x)); via.push(B(Lb - .06, .205, sd * (GEO.poulie - .02)), B(Lb + .04, .19, sd * GEO.poulie)); let pr = ti[0]; for (const p of via) { seg(pr, p); pr = p; } for (let k = 0; k < 3; k++) t[k] = c[k] + u[k] / lu * Math.min(.2, lu * .4);
+    // charge accrochée : le crochet s'aligne sur le câble, son creux tient l'anneau et le câble entre par le haut
+    const w = [0, 1, 0]; if (pris) { const l = d3(t, q) || 1; for (let k = 0; k < 3; k++) w[k] = (t[k] - q[k]) / l; for (let k = 0; k < 3; k++) b[k] = q[k] + w[k] * Math.min(H0 + HB, l * .9); }
+    const d = d3(t, b), L = Math.max(h.cable.L - (pris ? H0 + HB : 0), d), sag = h.etat === 'range' ? 0 : Math.sqrt(Math.max(0, .375 * d * (L - d))), K = 20; let a = t; for (let k = 1; k <= K; k++) { const u = k / K, p = [lerp(t[0], b[0], u), lerp(t[1], b[1], u) - sag * 4 * u * (1 - u), lerp(t[2], b[2], u)], y = Mo.hauteur(p[0], p[2]) + .02; if (p[1] < y) p[1] = y; seg(a, p); a = p; }
+    if (h.etat === 'libre') { poseV(h, m); m.translateY(-.1); } else if (pris) { m.quaternion.setFromUnitVectors(vh, vs.set(...w)); m.position.set(b[0] - w[0] * H0, b[1] - w[1] * H0, b[2] - w[2] * H0); } else { m.position.set(b[0], b[1] - H0, b[2]); m.quaternion.copy(vue.G.quaternion); }
   }); cabl.count = n; cabl.instanceMatrix.needsUpdate = true;
 }
 const vPrec = new Map(); let fumT = 0;
