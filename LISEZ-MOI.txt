@@ -10,6 +10,10 @@ Au premier lancement, Windows peut afficher « Windows a protégé votre
 ordinateur », parce que le programme n'a pas de signature payante.
 Clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
+LE PREMIER LANCEMENT
+Il faut Internet : le programme télécharge une fois les textures et les
+modèles du jeu (environ 150 Mo). Si ça coupe, il reprend où il en était.
+
 LES MISES À JOUR
 Garde ce programme : au démarrage, il met à jour le jeu et se remplace
 lui-même quand il le faut, depuis

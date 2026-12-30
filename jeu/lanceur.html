@@ -31,6 +31,7 @@ button{min-height:50px;border:0;border-radius:6px;background:#00000038;color:#ff
     <p id="etat" role="status">Recherche d'une mise à jour</p>
     <div id="barre" class="va" role="progressbar" aria-label="Mise à jour" aria-valuemin="0" aria-valuemax="100"><i></i></div>
     <button id="jouer" disabled>Jouer</button>
+    <button id="encore" hidden>Réessayer</button>
     <button id="sans" hidden>Jouer sans attendre la mise à jour</button>
     <button id="quitter">Quitter</button>
   </div>
@@ -40,17 +41,18 @@ const $ = id => document.getElementById(id), t0 = performance.now(); let fini = 
 const natif = m => { try { if (window.chrome?.webview) { window.chrome.webview.postMessage(m); return true; } } catch { } if (m === 'full') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => { }); return true; } fetch('/_/quitter', { method: 'POST' }).catch(() => window.close()); return true; };
 const partir = () => { if (fini) return; fini = true; $('jouer').disabled = true; $('jouer').textContent = 'En route'; location.replace('index.html'); };
 setInterval(() => fetch('etat.json', { cache: 'no-store' }).catch(() => { }), 4000);
-$('jouer').onclick = $('sans').onclick = partir; $('quitter').onclick = () => natif('quit');
+$('jouer').onclick = $('sans').onclick = partir; $('encore').onclick = () => { $('encore').hidden = true; fetch('/_/reessayer', { method: 'POST' }).catch(() => { }); }; $('quitter').onclick = () => natif('quit');
 addEventListener('keydown', e => { if (e.code === 'F11') { e.preventDefault(); natif('full'); } });
 const libre = () => { if ($('jouer').disabled) { $('jouer').disabled = false; $('jouer').focus({ preventScroll: true }); } };
 function montre(e) {
   if (page === undefined) page = e.page; else if (e.page !== page && !e.relance) { location.reload(); return true; }
   const c = e.version + (e.notes || []).join(); if (c !== vu) { vu = c; $('nt').textContent = 'Nouveautés de la version ' + e.version; $('notes').textContent = ''; for (const n of e.notes || []) { const l = document.createElement('li'); l.textContent = n; $('notes').append(l); } }
-  const b = $('barre'), charge = e.phase === 'charge'; b.classList.toggle('va', e.phase === 'cherche'); b.hidden = !charge && e.phase !== 'cherche'; b.setAttribute('aria-valuenow', e.pct); b.firstElementChild.style.width = charge ? e.pct + '%' : ''; $('sans').hidden = !(charge && !e.relance && performance.now() - t0 > 6000);
-  $('etat').textContent = e.phase === 'cherche' ? 'Recherche d\'une mise à jour' : e.relance ? 'Nouveau lanceur installé, il redémarre tout seul' : charge ? 'Mise à jour ' + e.version + ' : ' + e.pct + ' % sur ' + e.mo + ' Mo' : e.phase === 'pret' ? (e.avant ? 'Mise à jour installée. Version ' : 'Le jeu est à jour. Version ') + e.version + (e.coince ? '. Pour que le lanceur se mette à jour aussi, sors-le du zip.' : '') : e.phase === 'horsligne' ? 'Pas de mise à jour trouvée. Version ' + e.version : 'La mise à jour n\'a pas marché, elle reprendra au prochain démarrage. Version ' + e.version;
+  const b = $('barre'), charge = e.phase === 'charge'; b.classList.toggle('va', e.phase === 'cherche'); b.hidden = !charge && e.phase !== 'cherche'; b.setAttribute('aria-valuenow', e.pct); b.firstElementChild.style.width = charge ? e.pct + '%' : ''; $('sans').hidden = !(charge && !e.manque && !e.relance && performance.now() - t0 > 6000);
+  $('etat').textContent = e.phase === 'cherche' ? 'Recherche d\'une mise à jour' : e.relance ? 'Nouveau lanceur installé, il redémarre tout seul' : charge && e.manque ? 'Premier lancement, téléchargement du jeu : ' + e.pct + ' % sur ' + e.mo + ' Mo' : e.phase === 'manque' ? 'Le téléchargement du jeu n\'est pas terminé. Vérifie ta connexion Internet : ce qui est déjà reçu est gardé.' : charge ? 'Mise à jour ' + e.version + ' : ' + e.pct + ' % sur ' + e.mo + ' Mo' : e.phase === 'pret' ? (e.avant ? 'Mise à jour installée. Version ' : 'Le jeu est à jour. Version ') + e.version + (e.coince ? '. Pour que le lanceur se mette à jour aussi, sors-le du zip.' : '') : e.phase === 'horsligne' ? 'Pas de mise à jour trouvée. Version ' + e.version : 'La mise à jour n\'a pas marché, elle reprendra au prochain démarrage. Version ' + e.version;
+  $('encore').hidden = e.phase !== 'manque'; $('jouer').hidden = e.phase === 'manque'; if (e.phase === 'manque') return true;
   if (e.phase !== 'cherche' && !charge) { libre(); return false; } return true;
 }
-(async () => { let rate = 0; for (; !fini;) { try { const r = await fetch('etat.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; if (!montre(await r.json())) break; rate = 0; } catch { if (++rate > 8) { $('etat').textContent = 'Prêt à jouer.'; $('barre').hidden = true; libre(); break; } } await new Promise(r => setTimeout(r, 160)); } })();
+(async () => { let rate = 0; for (; !fini;) { try { const r = await fetch('etat.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; if (!montre(await r.json())) break; rate = 0; } catch { if (++rate > 8) { $('etat').textContent = 'Prêt à jouer.'; $('jouer').hidden = false; $('barre').hidden = true; libre(); break; } } await new Promise(r => setTimeout(r, 160)); } })();
 </script>
 </body>
 </html>

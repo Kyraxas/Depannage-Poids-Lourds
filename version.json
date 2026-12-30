@@ -1,12 +1,13 @@
 {
- "numero": 2,
- "version": "0.2",
+ "numero": 3,
+ "version": "0.3",
  "date": "2026-12-30",
  "notes": [
-  "Nouvelle dépanneuse, bâtie comme les vraies : carrosserie à rideaux, flèche à grosses poulies, mât de panier.",
-  "Cabine vitrée avec son intérieur, et nouvel opérateur avec sa télécommande.",
-  "Nuages en volume, vrais reflets sur la peinture, ombres jusqu'à l'horizon, haies et champ de maïs.",
-  "Couleur du camion et couleur de la grue au choix."
+  "Images refaites avec de vraies photos : route, herbe, boue, neige, ciels, et une forêt de vrais arbres.",
+  "Nouvelle dépanneuse et camions en panne en vrais modèles 3D, avec cabine intérieure complète.",
+  "Vraie télécommande : manettes que tu bouges, écran avec la charge en direct. Touche C pour la vue de l'opérateur.",
+  "Semi-remorque plateau à prendre au panier, et camion garé au dépôt quand il neige.",
+  "Le launcher télécharge les textures une seule fois et reprend après une coupure."
  ],
  "web": [
   {
@@ -20,6 +21,11 @@
    "taille": 22724
   },
   {
+   "nom": "camion.js",
+   "sha256": "47590041901a52e8102a795e6dee64f14b1902efa2a04dcf7b279648f0499e17",
+   "taille": 27316
+  },
+  {
    "nom": "cond6.woff2",
    "sha256": "1db1bfc7c7e6edde1d77eadf04a87b4faa074e79a3b3cf8134fa6d1e0553e3a7",
    "taille": 22264
@@ -31,43 +37,718 @@
   },
   {
    "nom": "couverture.jpg",
-   "sha256": "03c248c371f05ec08015f689f46dc9646b0027a200418fdf0115df1f9180dfe4",
-   "taille": 487985
+   "sha256": "386a89c84952bbc934d83fff14f746743144a146eb1073c0eaf2558c979e33a4",
+   "taille": 486405
   },
   {
    "nom": "decor.js",
-   "sha256": "d34ccf7307dea0d9c00fa59ff891d4db52394b541746f2ee39c0fb589d2208e2",
-   "taille": 48312
+   "sha256": "e1bbe320f6e84370218aa40d34aceb7456bd40a8f805ee51638bdc98eedcb5a3",
+   "taille": 40427
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "60553b18589abc7cc101e2c795dc45824fc034558c4f15b1e473831fe759c083",
-   "taille": 23785
+   "sha256": "2a42f5cfc376e32cd5b9a27c058bb1a74885c8429b478cd4561a3d40c072d4f4",
+   "taille": 24469
+  },
+  {
+   "nom": "foret.js",
+   "sha256": "cb349f4b07c02bfd83f64af59d4fc2572cc8e858d204b83685459188fab58b7a",
+   "taille": 12282
   },
   {
    "nom": "index.html",
-   "sha256": "c8807fb12572e540526a309a3d89bc058cd35e5b4e203a795722fc3986703a6b",
-   "taille": 12802
+   "sha256": "71df1b6f8269390f84e0b37ed8a4b6024ad8bc4c4ce62da473515b59450f79d1",
+   "taille": 14173
   },
   {
    "nom": "jeu.js",
-   "sha256": "e2f3dde4ccfa77468346c33c97aeaa296d3c7bf28859ad2a7500421bc7f4e754",
-   "taille": 47049
+   "sha256": "709cb9789c5bf63d63b44b9b068b6ec8f27d866fc1bd7e88c0c7704b6df2f47d",
+   "taille": 49260
   },
   {
    "nom": "lanceur.html",
-   "sha256": "fd100c334db55b6fd3be12ccf2b6811dfb3231230485186904b1a133f818c776",
-   "taille": 6010
+   "sha256": "99d7dfc6021967da325f72b86043677e15971b6b2461c4c29e39ae01ce1e6fb9",
+   "taille": 6597
+  },
+  {
+   "nom": "m/autres.bin",
+   "sha256": "c86e7bff26aaaac0950156e83625ecfa142f7f5f64d076cc428cb74e3564b543",
+   "taille": 2824836
+  },
+  {
+   "nom": "m/autres.json",
+   "sha256": "57f1261862754721c1b13f07fade5444b540870d3dc76f3fbf309f3a620a29ed",
+   "taille": 336
+  },
+  {
+   "nom": "m/c_Barre_c.jpg",
+   "sha256": "79f6b2b4ea63bc585115334ab69a8c2248043124194138df984588e256a277f1",
+   "taille": 768075
+  },
+  {
+   "nom": "m/c_Barre_m.jpg",
+   "sha256": "9cf266aee7f6c9d7d1098754cbb3997adbbcc04a2b26a22a7db22e418a091126",
+   "taille": 61578
+  },
+  {
+   "nom": "m/c_Barre_n.jpg",
+   "sha256": "c7950c880e77cb974693d95346225d3dcd9e85b5423071b57dfc7fb2017217a3",
+   "taille": 887779
+  },
+  {
+   "nom": "m/c_Chassis_2_c.jpg",
+   "sha256": "487bfcf8b6834562dc095f448c56d466b33f7669d3c7e181598b883f399cef53",
+   "taille": 279402
+  },
+  {
+   "nom": "m/c_Chassis_2_m.jpg",
+   "sha256": "5b2748981f313f969c89f63c265103cb595fdcda5cbc36e2b20273b9e8845689",
+   "taille": 115086
+  },
+  {
+   "nom": "m/c_Chassis_2_n.jpg",
+   "sha256": "b3d982a5fa14f2dd2530b2955226d2326f57b3ff519c97537cffe4818f148697",
+   "taille": 866453
+  },
+  {
+   "nom": "m/c_Chassis_c.jpg",
+   "sha256": "091b342209da6eafacd440bcb05c269a37fd03bbce5e6259823a7f1ba7b16878",
+   "taille": 377484
+  },
+  {
+   "nom": "m/c_Chassis_m.jpg",
+   "sha256": "9861c649a40f3f84550a58a119f16784587fec1972ba391f5f422c3834a4e91d",
+   "taille": 445217
+  },
+  {
+   "nom": "m/c_Chassis_n.jpg",
+   "sha256": "612b42790091039de4abcf21cdf4f0b18691a012cd57bd668e107d48026d5028",
+   "taille": 982933
+  },
+  {
+   "nom": "m/c_Cordon_c.jpg",
+   "sha256": "24b8e29761ea1fd02550659235be44bee753440cd5217d7a182af814a55a08c5",
+   "taille": 235460
+  },
+  {
+   "nom": "m/c_Cordon_m.jpg",
+   "sha256": "15e50518a5a10154d9ae3d32792cb71c02c53a1d2dfe0c2750d47f0a93b97e9d",
+   "taille": 2419
+  },
+  {
+   "nom": "m/c_Cordon_n.jpg",
+   "sha256": "3c89d38aa193b8fcaabc859e4e30f03fe0680e4953d9254669e36468349d2b58",
+   "taille": 7799
+  },
+  {
+   "nom": "m/c_Cr_Exterieur_c.jpg",
+   "sha256": "2a3f1beeeb36e03197ca2c7ff2636af90334f5a2c47487f40d867e76ef209bd3",
+   "taille": 342656
+  },
+  {
+   "nom": "m/c_Cr_Exterieur_m.jpg",
+   "sha256": "ac5f66f25f08ba5679ade86cc20ebb253b35f96880e8ae7a5e2b6ec2f9261ede",
+   "taille": 188888
+  },
+  {
+   "nom": "m/c_Cr_Exterieur_n.jpg",
+   "sha256": "f43577fedc939585e8006b50c4816f29cf4b8272d7e3e13acd8bb1c6e6d83a83",
+   "taille": 519817
+  },
+  {
+   "nom": "m/c_Cr_Interieur_c.jpg",
+   "sha256": "344719653c2454287177b0bd73b94b4f822ea0de3395993a8d9eb26a09d3bcad",
+   "taille": 334878
+  },
+  {
+   "nom": "m/c_Cr_Interieur_m.jpg",
+   "sha256": "1f8b3b8db52be5e82ce5c7085fd7980c882d53ff1f2326d14fd7fbe6b656f40d",
+   "taille": 29715
+  },
+  {
+   "nom": "m/c_Cr_Interieur_n.jpg",
+   "sha256": "22e8bd440480f037fb0317aca4e45dfbc93c8a64a840f82b42872fe878117477",
+   "taille": 775149
+  },
+  {
+   "nom": "m/c_Interieur_2_c.jpg",
+   "sha256": "beb67414c0df57d6163b10719bbe6bd358fc7a4b4551dd984778c18e64eee373",
+   "taille": 371560
+  },
+  {
+   "nom": "m/c_Interieur_2_m.jpg",
+   "sha256": "e64dddeb4e7d773c836eafb18f6a0e18f514b43e00ef44f7c5e33738e78eba27",
+   "taille": 32583
+  },
+  {
+   "nom": "m/c_Interieur_2_n.jpg",
+   "sha256": "8bb86d6393c5646023dcf0b5dc1ac3f44945463d3bbc7f6488e4d8b5ee44ad2d",
+   "taille": 879860
+  },
+  {
+   "nom": "m/c_Interieur_3_c.jpg",
+   "sha256": "62c65935b57b2e3c72a13808c45c87d05398e5b4b90d36ed913df23e1b58e7a5",
+   "taille": 402146
+  },
+  {
+   "nom": "m/c_Interieur_3_m.jpg",
+   "sha256": "5bec8b36069f6f589a3fb49779358ea44dce46b354f0616bc1e0b016097bbdce",
+   "taille": 68468
+  },
+  {
+   "nom": "m/c_Interieur_3_n.jpg",
+   "sha256": "81fc6afceca69be4299a57612aabcf82f64757bae72ae38b7ea7d6a712e5ce43",
+   "taille": 771267
+  },
+  {
+   "nom": "m/c_Interieur_4_c.jpg",
+   "sha256": "a7b15b1b3c7062b96d30a6380bf1a1da74a8b720abe51cdc79cdc9eac44cad3a",
+   "taille": 71289
+  },
+  {
+   "nom": "m/c_Interieur_4_m.jpg",
+   "sha256": "0ec419ba0e35a8f52d7f38dff7384ff762a50251d10157b21a0655cfcf5978f2",
+   "taille": 9306
+  },
+  {
+   "nom": "m/c_Interieur_4_n.jpg",
+   "sha256": "d661cdcf56d3bd698679cdfda19f233cbb4d060e8a1342f360b41466e30564c5",
+   "taille": 164680
+  },
+  {
+   "nom": "m/c_Jante_2_c.jpg",
+   "sha256": "8b9620fe33b430b05f0382837bce03a151422f69dc734a747dfda207aa8a806c",
+   "taille": 194772
+  },
+  {
+   "nom": "m/c_Jante_2_m.jpg",
+   "sha256": "9768a9abb3e825e48acc6c7b7cd96d05253883a947d46383179d3b12bf30745b",
+   "taille": 101686
+  },
+  {
+   "nom": "m/c_Jante_2_n.jpg",
+   "sha256": "2b4dbb7f76295f69fa404018a161c0c1cfdf5f2d0bf1a206d1f62a1e27306605",
+   "taille": 366021
+  },
+  {
+   "nom": "m/c_Jante_c.jpg",
+   "sha256": "05395b56a19b97660c73371c755c0d021ae7c96a7c0653529a68b19b8ecf14f7",
+   "taille": 162563
+  },
+  {
+   "nom": "m/c_Jante_m.jpg",
+   "sha256": "0392907010f91124dd12a974b9b6da083b485bd840cef0c43ba2ea954f611691",
+   "taille": 94998
+  },
+  {
+   "nom": "m/c_Jante_n.jpg",
+   "sha256": "7bda598ee099002cd75928b055f6e13f6862e3dba2c4931dcdddd3db6e6b94a2",
+   "taille": 313803
+  },
+  {
+   "nom": "m/c_Par_boue_c.jpg",
+   "sha256": "950d6491bba9a85a1653731265faa576f7c9679dd39e822dec9830658f009d66",
+   "taille": 44004
+  },
+  {
+   "nom": "m/c_Par_boue_m.jpg",
+   "sha256": "21382aa63bc348942215d5e959a5baf90c5f14f460b1ed334634ed533eb3288a",
+   "taille": 20698
+  },
+  {
+   "nom": "m/c_Par_boue_n.jpg",
+   "sha256": "2d1a99e113be77c2301a8a4159e52e562ae34755b12d0b21632ed8787712a573",
+   "taille": 248556
+  },
+  {
+   "nom": "m/c_Phare_c.jpg",
+   "sha256": "f008c8ce93a7dace417f1f148e5bd48a9e67c3aa2e6adb81cbb2df97912dbb18",
+   "taille": 878558
+  },
+  {
+   "nom": "m/c_Phare_m.jpg",
+   "sha256": "a9248b3051dffd581751c1d3c6894349bd989b12df59d391977aa7294a705e21",
+   "taille": 71592
+  },
+  {
+   "nom": "m/c_Phare_n.jpg",
+   "sha256": "df59df9724122eaf8669f72f7c8e4efde1aa50f5ec31d226316b240a4b0e3791",
+   "taille": 1418768
+  },
+  {
+   "nom": "m/c_Pneu_c.jpg",
+   "sha256": "75cef559a7079106860fce1bbefefc602c80585de9d18cb493d06a9904356d93",
+   "taille": 29299
+  },
+  {
+   "nom": "m/c_Pneu_m.jpg",
+   "sha256": "8e2390971759758961603c396774fa4b8540972794d42d91fd2e10051a48e230",
+   "taille": 7798
+  },
+  {
+   "nom": "m/c_Pneu_n.jpg",
+   "sha256": "5a1c635e4627433f0ae99c28d689faf705cf7f5cde2233bf56a6d98892db4fe8",
+   "taille": 455883
+  },
+  {
+   "nom": "m/c_Retro_c.jpg",
+   "sha256": "4c4df9e4f2007566084745b9d864742ae300eb741d6547cc49d0aee8d0e122ac",
+   "taille": 41238
+  },
+  {
+   "nom": "m/c_Retro_m.jpg",
+   "sha256": "61d8f58e3b8e7660a10f4d224a09822014e4dddec10271a1e0bf344a1635bb95",
+   "taille": 16654
+  },
+  {
+   "nom": "m/c_Retro_n.jpg",
+   "sha256": "edf062373540f15361ad7e08dfa632b071d9d52b4fe2cf1c84507df57ffd7735",
+   "taille": 223768
+  },
+  {
+   "nom": "m/c_Sige_c.jpg",
+   "sha256": "fc8541ad6d2fd115c5fc46c4c22a57e7f75abc66eed92586f105f5574af9bf49",
+   "taille": 510535
+  },
+  {
+   "nom": "m/c_Sige_m.jpg",
+   "sha256": "b874509a5ed000039550a9e12d92fb70550227f02f0b185e3e68018167860bb4",
+   "taille": 72342
+  },
+  {
+   "nom": "m/c_Sige_n.jpg",
+   "sha256": "c606a44c37656721ed3c53f14878ed95c0f0646cb94d27f676156efadf2bcccb",
+   "taille": 1158376
+  },
+  {
+   "nom": "m/c_bande_c.jpg",
+   "sha256": "f6cc33ba510e442ff52d1b11c4f5b926228ab72a9f41d2dde585dfd1e287757b",
+   "taille": 74837
+  },
+  {
+   "nom": "m/c_bande_m.jpg",
+   "sha256": "37a187baf92b9ac1b530a2f88359ce750abc19747dbbcee4b4fc16f4832b6c21",
+   "taille": 7795
+  },
+  {
+   "nom": "m/c_bande_n.jpg",
+   "sha256": "0a38cfc1351c0afae9b26dde288469812dcda918e052603a675f4ed2c96bef2e",
+   "taille": 164629
+  },
+  {
+   "nom": "m/c_flanc_c.jpg",
+   "sha256": "0db6473cf501907513270bb2847b60aa42d4ea96f1c3f3ccc1430e68f445b134",
+   "taille": 125048
+  },
+  {
+   "nom": "m/c_flanc_m.jpg",
+   "sha256": "37a187baf92b9ac1b530a2f88359ce750abc19747dbbcee4b4fc16f4832b6c21",
+   "taille": 7795
+  },
+  {
+   "nom": "m/c_flanc_n.jpg",
+   "sha256": "0bf2751ab0c3a7228c6c581983e7a0e6ffd6ebb270f3561178e2ae2262eb2ba9",
+   "taille": 454094
+  },
+  {
+   "nom": "m/c_jante_c.jpg",
+   "sha256": "0b6a30547e70f4a393b255d2a546152f97cbca73d0dba229c2a39a729d57fee4",
+   "taille": 161463
+  },
+  {
+   "nom": "m/c_jante_m.jpg",
+   "sha256": "09f0cd0f9f4fb3ca23c4b0580e13429ff31f420a6480dd8193f9ad4a605f545d",
+   "taille": 42128
+  },
+  {
+   "nom": "m/c_jante_n.jpg",
+   "sha256": "1aac8a7e6e5722c148f7102cc58f3f08f871cd7221721ef40ce37b6551133b4b",
+   "taille": 89445
+  },
+  {
+   "nom": "m/c_kalmar_c.jpg",
+   "sha256": "19d213106890f6de30f2fca8fc8a37e39885118265b56907f9639087e50073b6",
+   "taille": 322472
+  },
+  {
+   "nom": "m/c_kalmar_m.jpg",
+   "sha256": "43e302c5a272b20a5ee0eef51e940701a1ab80abb65633ce867aadcdddeab0e2",
+   "taille": 110523
+  },
+  {
+   "nom": "m/c_kalmar_n.jpg",
+   "sha256": "ae6137a3b7c7298d9235389ef8c3dbc31f6c7e9e2b82ec7d206aaac71bcacea8",
+   "taille": 618971
+  },
+  {
+   "nom": "m/c_moyeu_c.jpg",
+   "sha256": "d538f2e156dc07baac1258b698a668392aab16e69d837867a84fccf7d6636a6c",
+   "taille": 487083
+  },
+  {
+   "nom": "m/c_moyeu_m.jpg",
+   "sha256": "99f8943c59320de222b0354cd0d25dd776bc70d416b86e18d50c13954ba5eb67",
+   "taille": 7798
+  },
+  {
+   "nom": "m/c_moyeu_n.jpg",
+   "sha256": "5539ddc3e25e24b737922350abb84ea477c34a27450c50610eee4a8ac8cd53aa",
+   "taille": 207363
+  },
+  {
+   "nom": "m/c_neige1_c.jpg",
+   "sha256": "74929b764a7fdea5485b62965801e3b7dc8758ec7342a813e5e3eafb8aa82fbc",
+   "taille": 848572
+  },
+  {
+   "nom": "m/c_neige1_m.jpg",
+   "sha256": "0b0a06ee1f09318bd3ab9a9894092c58d01272b2b023f5db8e6cb2cee4bd383c",
+   "taille": 73388
+  },
+  {
+   "nom": "m/c_neige1_n.jpg",
+   "sha256": "4813cf6afd67bcc644ffabd31d7d616cba069ed910bf6f24881799e290822343",
+   "taille": 512683
+  },
+  {
+   "nom": "m/c_neige2_c.jpg",
+   "sha256": "ef131b6a83c5497dd64f9655353af1d89f358b92691f25fccef0d38a433ad5f2",
+   "taille": 671940
+  },
+  {
+   "nom": "m/c_neige2_m.jpg",
+   "sha256": "d106679955fcaee6c4aa38655b163cd578136ec9c55a4fcf01f1736887e0500d",
+   "taille": 168555
+  },
+  {
+   "nom": "m/c_neige2_n.jpg",
+   "sha256": "11ba690b409f541c9c3dc7527237f130b9f663f1b03b8503928059ae54871898",
+   "taille": 1615614
+  },
+  {
+   "nom": "m/c_neige3_c.jpg",
+   "sha256": "1b4f449f83d1726d71228101261032b61154d14dcaccafe4fe194fe1340369bf",
+   "taille": 808665
+  },
+  {
+   "nom": "m/c_neige3_m.jpg",
+   "sha256": "3493526dc9baba35dfcbaf55c89448f8df0e57edf10bf35360e2d10596921be0",
+   "taille": 375539
+  },
+  {
+   "nom": "m/c_neige3_n.jpg",
+   "sha256": "1aaa1d292f7a420e596297593a1f2a9a30ca71633da2a024ee45e2bd836f6186",
+   "taille": 1600455
+  },
+  {
+   "nom": "m/c_palette_c.png",
+   "sha256": "db08808f9e38a20f9918b060daf5affdc671eb53cfff83eebd0a852ae3e5e38f",
+   "taille": 8952
+  },
+  {
+   "nom": "m/c_palette_m.png",
+   "sha256": "643db0427dfec0d9054b37b7284c62bee161fe385e6dd9985602239fc16d0cbd",
+   "taille": 2038
+  },
+  {
+   "nom": "m/c_plateau_c.jpg",
+   "sha256": "32dd7a79406a04304eddd5a2d469e0a48450435dcd7964eaee34e183ae989fdc",
+   "taille": 1150216
+  },
+  {
+   "nom": "m/c_plateau_m.jpg",
+   "sha256": "cf6c3176212eafbaaf7f52fe4cbc30fff8981438ae0515403abfd10325904e91",
+   "taille": 425640
+  },
+  {
+   "nom": "m/c_plateau_n.jpg",
+   "sha256": "125fc510b92c3ba5bd6a8b35c287de6dc6cb83a9ec2d31c65e8bda2c094bfe43",
+   "taille": 844246
+  },
+  {
+   "nom": "m/camion.bin",
+   "sha256": "5d3e6dc9b84adb6c795cef3e008e98fa4db5a72fdd57564694f0e304e06134ce",
+   "taille": 15134232
+  },
+  {
+   "nom": "m/camion.json",
+   "sha256": "cd59c1f4f7959304d6cd9298f1dcaed4e2d473b1d318810a125e4b0ce6111ced",
+   "taille": 4245
+  },
+  {
+   "nom": "m/ciel_jour.jpg",
+   "sha256": "e2e2f518fcb9564562b6d08d5373cf50c6679d3f35303555823d9961a6ee46c8",
+   "taille": 2131377
+  },
+  {
+   "nom": "m/ciel_jour_4k.jpg",
+   "sha256": "f73f858ee6a48480b3a0e9e637b768eca6d4f4622cdcab70e374019af745d1f3",
+   "taille": 505249
+  },
+  {
+   "nom": "m/ciel_neige.jpg",
+   "sha256": "861cc33b5829a8ac020cfa48e29b6b95d08c903e7d88b1967fcc74260ca156a0",
+   "taille": 1711097
+  },
+  {
+   "nom": "m/ciel_neige_4k.jpg",
+   "sha256": "bb4caba8b88d487197300aeefd56142bde3ae65fcaf5765f72ad2ff1bfcf4bcc",
+   "taille": 351253
+  },
+  {
+   "nom": "m/ciel_nuit.jpg",
+   "sha256": "d95ed7ca7366e948574c12e5f44730a1a05534ee573dbd4a66a8585a7a5b8bd8",
+   "taille": 4406021
+  },
+  {
+   "nom": "m/ciel_nuit_4k.jpg",
+   "sha256": "38c3ef61057428bc6f5845012d8d9d551da07a31bede58f8bcb7e9a11a1d41cf",
+   "taille": 950213
+  },
+  {
+   "nom": "m/ciel_pluie.jpg",
+   "sha256": "607631b2513b67543881b65bc15af6296ff57b8bf363901f3c583ee4283eaff1",
+   "taille": 1722905
+  },
+  {
+   "nom": "m/ciel_pluie_4k.jpg",
+   "sha256": "967d59247cbd74c0a10345dae0bf1c13b3302f0e46e2af5247317de3c95d57d7",
+   "taille": 366512
+  },
+  {
+   "nom": "m/ciel_soir.jpg",
+   "sha256": "2790a7f4c7321fb43796ce66244a03858657ed6e5abc60fa166017728bbf5bd9",
+   "taille": 1849292
+  },
+  {
+   "nom": "m/ciel_soir_4k.jpg",
+   "sha256": "e4573216c5939aafa3d9a3b71c70f231f23c75c964a6fb56184ce0e2ce0be5da",
+   "taille": 476129
+  },
+  {
+   "nom": "m/ciels.json",
+   "sha256": "64e7d4b4625ff63a5eb2bcb2bcd8f25d555113fd13547a815a4a5111de31f90f",
+   "taille": 7902
+  },
+  {
+   "nom": "m/e_bouleau_c.jpg",
+   "sha256": "c885d003ffe966a67a464ec5eb9330dc44c06fd493804fde7ca1c8aa26c04e0c",
+   "taille": 485084
+  },
+  {
+   "nom": "m/e_bouleau_n.jpg",
+   "sha256": "002b7406fdb325532401fbba00a0717b544e174dec4bc2fb86f7895575f43d33",
+   "taille": 990166
+  },
+  {
+   "nom": "m/e_chene_c.jpg",
+   "sha256": "e443da09ef3893efa00f9417f2d372d3819a17e4308b9e8728eabdd2bf7b6a02",
+   "taille": 559617
+  },
+  {
+   "nom": "m/e_chene_n.jpg",
+   "sha256": "ad12c4e627843c8c470015716fcaeb47c24b5211d5462fed82cafcab459cc76a",
+   "taille": 921949
+  },
+  {
+   "nom": "m/e_frene_c.jpg",
+   "sha256": "31147c7342413e4008b7557132ecce37266009330fe87d701265d79cb56917f4",
+   "taille": 525893
+  },
+  {
+   "nom": "m/e_frene_n.jpg",
+   "sha256": "9c10d08537d29d5fee8f1de9dd58ab0f7ec1834349d412bf38436e56117ee162",
+   "taille": 1088793
+  },
+  {
+   "nom": "m/e_sapin_c.jpg",
+   "sha256": "dd8a2bd18ba84b13b17897472b5696cf23e80c8ba82b0b91fce92c2b78d58a32",
+   "taille": 326463
+  },
+  {
+   "nom": "m/e_sapin_n.jpg",
+   "sha256": "c093c1fee5893116a4c28bb39da47b11e14d9dd6d3bf694ecaab8a622561f1bc",
+   "taille": 839227
+  },
+  {
+   "nom": "m/feuilles_c.png",
+   "sha256": "a8200e028f0a72b245af4fe354d823908b332baaac8e0d81800e62a7ed8e11cf",
+   "taille": 6060090
+  },
+  {
+   "nom": "m/feuilles_n.jpg",
+   "sha256": "5bb1be0b5a350c32761587364ae01279abbb03b0bc79a2fdd8179f9ef5dceee1",
+   "taille": 1097766
+  },
+  {
+   "nom": "m/gant.bin",
+   "sha256": "027b8925b7a636bf5ff4a0a435178037c863380862af36fef23bff0da4fbaaae",
+   "taille": 748108
+  },
+  {
+   "nom": "m/gant.json",
+   "sha256": "0f59fcaefe790cf65bcd58cddc0cdbf21fda3e40ee7d116ee143954628c0dc0d",
+   "taille": 59
+  },
+  {
+   "nom": "m/loin.json",
+   "sha256": "54ab37fe693501bcb1c381e642cb79f8d8035d110de0d226e87c3d230604d608",
+   "taille": 329
+  },
+  {
+   "nom": "m/loin_c.png",
+   "sha256": "52e9ddc1e1d4f7a201fce5f5d34331a9ed61b3a192a258e74a5dd215a53b3377",
+   "taille": 6854907
+  },
+  {
+   "nom": "m/loin_n.jpg",
+   "sha256": "39d303c816d4161acbc063ad4300a33149c2c87dafe794878b038de6a0a8e3ac",
+   "taille": 1922336
+  },
+  {
+   "nom": "m/s_beton_c.jpg",
+   "sha256": "8d4bf4ad2cba9d64ad9866c96baf627e315fda882c8db8d38436643ef4fd454a",
+   "taille": 793556
+  },
+  {
+   "nom": "m/s_beton_h.jpg",
+   "sha256": "50ff20a455ac6577a87a5bbaa590c009a926778c398df120769d7784b17c5650",
+   "taille": 1370615
+  },
+  {
+   "nom": "m/s_beton_n.jpg",
+   "sha256": "4d8a73da201fcb0e3afc8de9d2047bae4e40da4892f48d538785d6ec37a1bf44",
+   "taille": 1916312
+  },
+  {
+   "nom": "m/s_boue_c.jpg",
+   "sha256": "e6d26ae31de003dd92928a06a8eedbef583a310fe70992ed353a9b348ee1861d",
+   "taille": 2295245
+  },
+  {
+   "nom": "m/s_boue_h.jpg",
+   "sha256": "ae71bfa98a4e4b8a3f06ef7ce1962a454f5f0ac4d4af3b2ed5032e2eae579978",
+   "taille": 973709
+  },
+  {
+   "nom": "m/s_boue_n.jpg",
+   "sha256": "f55b55e88fd794a202634792fb701981d9a5643a65641a3a231d77db9b9a0d6d",
+   "taille": 4262556
+  },
+  {
+   "nom": "m/s_fissure_c.jpg",
+   "sha256": "5747e3a10b9974e425817294fa8f58bd5e6704bdb58ca1c53519dde1c0ede89a",
+   "taille": 2607239
+  },
+  {
+   "nom": "m/s_fissure_h.jpg",
+   "sha256": "0da4989a3a8514aa1a6635dfacbed7b3ec1966b4e93a6eaf5b7ce0f08b208bc2",
+   "taille": 1113459
+  },
+  {
+   "nom": "m/s_fissure_n.jpg",
+   "sha256": "f5fb54704de8b1b086d7bc4e030fd532b397e92f0fad8d53ef06ce52d3434510",
+   "taille": 4409858
+  },
+  {
+   "nom": "m/s_gravier_c.jpg",
+   "sha256": "15b01840a4499f7eefb5e6365c1386257dd43c89abe7d2dee6d51ed6d1db6449",
+   "taille": 2552522
+  },
+  {
+   "nom": "m/s_gravier_h.jpg",
+   "sha256": "6cd5dad745f0b88888d3d7d9209163ca27fcda21a78b03cba1ff21132a96e16e",
+   "taille": 1618519
+  },
+  {
+   "nom": "m/s_gravier_n.jpg",
+   "sha256": "52a7e1a1de3b59b89a15f1fc41cff0c4aa4d441f0f787b86061e3d6da41bb740",
+   "taille": 4317559
+  },
+  {
+   "nom": "m/s_herbe_c.jpg",
+   "sha256": "6142b3b4f63ca63abce3118c37a2e9084366e79c249ee46951c54448895cf284",
+   "taille": 2412876
+  },
+  {
+   "nom": "m/s_herbe_h.jpg",
+   "sha256": "74c6e293c9a132e42164e3f158894911e25a57f699ceb4da774d0d8f6663e682",
+   "taille": 1570893
+  },
+  {
+   "nom": "m/s_herbe_n.jpg",
+   "sha256": "3c83a8ee2415720c2fef6d31ada1b42d74a0f475707c001866ae052eedd059f7",
+   "taille": 4235152
+  },
+  {
+   "nom": "m/s_neige_c.jpg",
+   "sha256": "c423c8f98249d22f3a053a8771cd8c023e2c001eb13bb5c8ed1d106a93835e13",
+   "taille": 1315710
+  },
+  {
+   "nom": "m/s_neige_h.jpg",
+   "sha256": "b104ec80f3cd887c738f10a3242e36578a1062e4d2db5ce7fb53778c8ce3df56",
+   "taille": 375867
+  },
+  {
+   "nom": "m/s_neige_n.jpg",
+   "sha256": "46f1dd2c779b66421ce083b5e65ca84d3449e374ff102f6b927af00a15e29f17",
+   "taille": 4091099
+  },
+  {
+   "nom": "m/s_pre_c.jpg",
+   "sha256": "ee605a864b42c53a713c30d44ebb455ee43c6e0d7c8076d7885a75d3f1efd2d1",
+   "taille": 2466607
+  },
+  {
+   "nom": "m/s_pre_h.jpg",
+   "sha256": "356b18190536827955ed2a941e6e329e44c418d62c180138636ad36672d62218",
+   "taille": 1011013
+  },
+  {
+   "nom": "m/s_pre_n.jpg",
+   "sha256": "4c38868dde757f0c399d1a8aac1800f992b913b05f940ef2bb0a13793d4e4d64",
+   "taille": 4839050
+  },
+  {
+   "nom": "m/s_route_c.jpg",
+   "sha256": "723026a6b4ad0141bc7c921e954be81cd40cd9241041ae95826f5a23be36a802",
+   "taille": 1818512
+  },
+  {
+   "nom": "m/s_route_h.jpg",
+   "sha256": "79d0483079a852aac6e8b44c71fa630db5e868337ba705854c34a5c8d6babfc5",
+   "taille": 1046097
+  },
+  {
+   "nom": "m/s_route_n.jpg",
+   "sha256": "2017011e2524249322bbbea706186fe665b7becde68c49c1c7010be01e00cd83",
+   "taille": 2890446
+  },
+  {
+   "nom": "m/vegetation.bin",
+   "sha256": "79eed0386db6db51a11e4134956a8f6fab0d34e2e804f734a8a4831e6cd3ebd9",
+   "taille": 8291592
+  },
+  {
+   "nom": "m/vegetation.json",
+   "sha256": "c25863f315c72b9db4e9e2f7448a82151a7b20de55f4a22a4c326ec10b4287d9",
+   "taille": 2274
+  },
+  {
+   "nom": "matieres.js",
+   "sha256": "4ebf9ef95119f27f14db1e09c18efedf6f9de14fb5db1a1929de29df3f180f8a",
+   "taille": 5287
   },
   {
    "nom": "modeles.js",
-   "sha256": "28461b5571318e0a185a85e437d91ed0ba7537e04fda0ce7dd5686bdd5a51ad0",
-   "taille": 65206
+   "sha256": "fa83705e48be52a037a294b26d4c8ca4f8a740791776d6675ed64ee596e243ad",
+   "taille": 65088
   },
   {
    "nom": "monde.js",
-   "sha256": "c3a91e5925e9a2dcca37ad91aa44ae92ceac36228eff15b0d662edf2c04f67b6",
-   "taille": 9008
+   "sha256": "7584fd280071518c56a376090028823ebf743a19ef0d11c2f59269dbc2729c87",
+   "taille": 9280
   },
   {
    "nom": "ombre.js",
@@ -95,15 +776,20 @@
    "taille": 6621
   },
   {
+   "nom": "telecommande.js",
+   "sha256": "cf8778bfffbca945d931a0ae8c3b541a691694382581f539c19a3fa9162da00e",
+   "taille": 11992
+  },
+  {
    "nom": "three.module.min.js",
    "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
    "taille": 691648
   }
  ],
  "exe": {
-  "build": 2,
-  "sha256": "54b004a16b9c39487a35aef78083000f87a951d5c5ca44f5da673743c27b058e",
-  "taille": 4929185,
-  "source": "c50dcda60a06f23a28e80ee684a597ff51db80bfba886dea5fe0faf2caa11e65"
+  "build": 3,
+  "sha256": "3b72d10690750aa9486501b44476a2847c7e3cda634111bc95244569957714e8",
+  "taille": 4961635,
+  "source": "9ba45dddda9f68408fae9d42e7909d38b8046140856ae94f4e76f4ce72828f21"
  }
 }

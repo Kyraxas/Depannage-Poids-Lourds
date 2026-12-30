@@ -5,13 +5,13 @@ import { RAPIER, Vehicule, Corps, Pied, Cable, Rotule, clamp, lerp, vers, lisse,
 export const BOITE = [20.81, 15.4, 11.9, 9.23, 7.19, 5.57, 4.33, 3.36, 2.6, 2.02, 1.57, 1.24, 1, .78], ARRIERE = [13.3, 7.6], PONT = 3.42;
 const COURBE = [[400, 0], [500, 1800], [700, 2700], [1000, 3700], [1450, 3700], [1800, 3003], [1950, 2700], [2100, 1500], [2300, 0]];
 export const couple = n => { for (let i = 1; i < COURBE.length; i++) if (n < COURBE[i][0]) { const [a, b] = COURBE[i - 1], [c, d] = COURBE[i]; return n < a ? 0 : lerp(b, d, (n - a) / (c - a)); } return 0; };
-export const GEO = { tour: [0, 2.42, 1.35], recul: 1, base: 5.7, sortie: 6.6, elMax: 66 * DEG, elMin: -2 * DEG, repos: 17 * DEG, poulie: .29, panier: [5.62, 1.8, 1.95], pieds: [[-1, -1.2, 1.12, 2.2], [1, -1.2, 1.12, 2.2], [-1, 4.98, 1, 1.8], [1, 4.98, 1, 1.8]], course: 1.05, haut: .62 };
+export const GEO = { tour: [0, 2.6, 1.35], recul: 1, base: 5.7, sortie: 6.6, elMax: 66 * DEG, elMin: -2 * DEG, repos: 12 * DEG, poulie: .29, panier: [5.4, 1.8, 1.95], pieds: [[-1, -1.1, 1.12, 2.2], [1, -1.1, 1.12, 2.2], [-1, 4.98, 1, 1.8], [1, 4.98, 1, 1.8]], course: 1.05, haut: .62 };
 const E1 = -4, E2 = -2.05, E3 = 2.35, E4 = 3.7, PIV = (E3 + E4) / 2, roue = (x, z, dir, mot, N) => ({ x, z, R: .522, N0: N * G, dir, mot, dbl: mot, f: .1 });
 const M0 = 25000, C0 = [0, 1.05, .4], MT = 1900, MB = 2500, MX = 1600;
 export const SPEC = {
   m: M0 + MT + MB + MX, com: [0, 1.3, .6], I: [2.3e5, 2.35e5, 3.4e4], groupe: 'camion', trainee: 7.2,
   roues: [roue(-1.04, E1, 1, false, 3250), roue(1.04, E1, 1, false, 3250), roue(-1.04, E2, 1, false, 3250), roue(1.04, E2, 1, false, 3250), roue(-.93, E3, 0, true, 4500), roue(.93, E3, 0, true, 4500), roue(-.93, E4, 0, true, 4500), roue(.93, E4, 0, true, 4500)],
-  boites: [[1.2, .3, 5.2, 0, 1.0, 0], [1.22, 1.25, 1.12, 0, 2.25, -4.25], [1.23, .6, 4.05, 0, 1.4, 1.1], [1.22, .75, .5, 0, 2.65, -2.5], [.45, 1.1, .3, 0, 1.75, 5.55]],
+  boites: [[1.2, .3, 5.2, 0, 1.0, 0], [1.22, .87, .85, 0, 1.96, -4.52], [1.25, .7, 4.2, 0, 1.25, .8], [1.1, .5, .45, 0, 2.45, -3.0], [.45, .95, .15, 0, 1.35, 5.33]],
 };
 /* Ce que la flèche peut porter, en tonnes, selon son allongement (0 à 1) et son angle. */
 export const capacite = (e, el) => { const d = el / DEG, a = 28 + 22 * clamp(d / 30, 0, 1), b = d < 30 ? lerp(5.9, 7.1, clamp(d / 30, 0, 1)) : lerp(7.1, 12.5, clamp((d - 30) / 36, 0, 1)); return a * Math.pow(b / a, Math.pow(e, .8)); };
@@ -147,6 +147,8 @@ export const CLIENTS = {
     ancres: [{ nom: 'châssis avant gauche', p: [-.42, .78, -3.1] }, { nom: 'châssis avant droit', p: [.42, .78, -3.1] }, { nom: 'châssis arrière gauche', p: [-.42, .95, 2.85] }, { nom: 'châssis arrière droit', p: [.42, .95, 2.85] }] },
   porteur: { nom: 'Porteur fourgon 19 t', m: 11800, com: [0, 1.45, .55], I: [7.6e4, 7.4e4, 1.55e4], groupe: 'charge', roues: [rl(-1.03, -3, 2300), rl(1.03, -3, 2300), rl(-.93, 2.2, 3600, true), rl(.93, 2.2, 3600, true)], boites: [[1.05, .22, 4.2, 0, .95, .2], [1.2, 1.2, 1, 0, 1.95, -3.3], [1.24, 1.28, 3.2, 0, 2.46, 1.45]], essieu: [0, .5, -3],
     ancres: [{ nom: 'élingue haut avant droit', p: [1.26, 3.6, -1.1] }, { nom: 'élingue haut arrière droit', p: [1.26, 3.6, 3.9] }, { nom: 'élingue haut avant gauche', p: [-1.26, 3.6, -1.1] }, { nom: 'élingue haut arrière gauche', p: [-1.26, 3.6, 3.9] }, { nom: 'châssis avant gauche', p: [-.5, .8, -4.15] }, { nom: 'châssis avant droit', p: [.5, .8, -4.15] }, { nom: 'châssis arrière gauche', p: [-.5, .9, 4.4] }, { nom: 'châssis arrière droit', p: [.5, .9, 4.4] }] },
+  semi: { nom: 'Semi-remorque plateau', m: 6400, com: [0, .92, 1.5], I: [8.4e4, 8.8e4, 5.2e3], groupe: 'charge', roues: [3.39, 6.12].flatMap(z => [-.89, .89].map(x => ({ x, z, R: .51, N0: 1000 * G, dir: false, mot: true, dbl: true, f: .1 }))), boites: [[1.25, .12, 6.8, 0, 1.13, 0], [.45, .17, 6.2, 0, .86, .3], [.12, .42, .12, -.51, .43, -2.29], [.12, .42, .12, .51, .43, -2.29]], essieu: [0, .92, -5.63],
+    ancres: [{ nom: 'pivot d\'attelage', p: [0, .95, -5.63] }, { nom: 'plateau avant gauche', p: [-1.2, 1.2, -5.6] }, { nom: 'plateau avant droit', p: [1.2, 1.2, -5.6] }, { nom: 'plateau arrière gauche', p: [-1.2, 1.2, 6] }, { nom: 'plateau arrière droit', p: [1.2, 1.2, 6] }] },
 };
 export class Client extends Vehicule {
   constructor(monde, type, pos, q) { const s = CLIENTS[type]; super(monde, s, pos, q); this.type = type; this.nom = s.nom; this.ancres = s.ancres; this.essieu = s.essieu; this.parc = true; this.airOK = false; this.tire = false; }

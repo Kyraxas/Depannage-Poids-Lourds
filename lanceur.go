@@ -27,7 +27,9 @@ import (
 	"time"
 )
 
-//go:embed all:jeu
+// Le code du jeu est dans l'exe ; les photos et les modèles (jeu/m, 150 Mo) se téléchargent une fois, au premier démarrage.
+//
+//go:embed jeu/*.*
 var embarque embed.FS
 
 //go:embed version.json
@@ -69,6 +71,7 @@ type etat struct {
 	Build   int      `json:"build"`
 	Relance bool     `json:"relance"` // le nouveau lanceur prend la suite tout de suite
 	Coince  bool     `json:"coince"`  // une mise à jour du lanceur existe, mais ce dossier ne permet pas de le remplacer
+	Manque  bool     `json:"manque"`  // des fichiers du jeu ne sont pas encore là : impossible de jouer avant
 	Page    string   `json:"page"`    // empreinte de l'écran du lanceur : s'il change, il se recharge
 }
 
@@ -79,11 +82,12 @@ type jeu struct {
 	base    map[string]string // nom -> empreinte, pour la version embarquée
 	v       version
 	e       etat
-	vu      time.Time // dernier signe de vie de la fenêtre
-	page    bool      // la fenêtre a affiché sa première page
-	parti   bool      // la partie est lancée : on ne change plus les fichiers sous ses pieds
-	build   int       // numéro de ce lanceur
-	suite   bool      // ouvert par l'ancien lanceur, qui vient de se remplacer
+	vu      time.Time  // dernier signe de vie de la fenêtre
+	page    bool       // la fenêtre a affiché sa première page
+	parti   bool       // la partie est lancée : on ne change plus les fichiers sous ses pieds
+	build   int        // numéro de ce lanceur
+	suite   bool       // ouvert par l'ancien lanceur, qui vient de se remplacer
+	enCours sync.Mutex // une seule recherche à la fois
 	quitter func()
 }
 
@@ -115,7 +119,7 @@ func (v version) valide() bool {
 	}
 	index := false
 	for _, f := range v.Web {
-		if !nomSur(f.Nom) || !empreinteSure(f.Sha256) || f.Taille < 0 || f.Taille > 200<<20 {
+		if !nomSur(f.Nom) || !empreinteSure(f.Sha256) || f.Taille < 0 || f.Taille > 95<<20 {
 			return false
 		}
 		index = index || f.Nom == "index.html"
@@ -197,7 +201,21 @@ func telecharger(ctx context.Context, c *http.Client, u string, max int64, vu fu
 }
 
 func (j *jeu) mettreAJour() {
-	fin := func(p string) { j.noter(func(e *etat) { e.Phase = p }) }
+	if !j.enCours.TryLock() {
+		return
+	}
+	defer j.enCours.Unlock()
+	j.mu.RLock()
+	moiV := j.v
+	j.mu.RUnlock()
+	manque := !j.complet(moiV)
+	j.noter(func(e *etat) { e.Phase, e.Pct, e.Manque = "cherche", 0, manque })
+	fin := func(p string) {
+		if manque && p != "pret" {
+			p = "manque"
+		}
+		j.noter(func(e *etat) { e.Phase = p })
+	}
 	ctx, stop := context.WithTimeout(context.Background(), 8*time.Second)
 	defer stop()
 	c := &http.Client{}
@@ -214,7 +232,11 @@ func (j *jeu) mettreAJour() {
 	j.mu.RLock()
 	ici, avant, notes := j.v.Numero, j.v.Nom, j.v.Notes
 	j.mu.RUnlock()
-	web := n.Numero > ici
+	web := n.Numero > ici || manque && n.Numero == ici
+	if manque && n.Numero < ici { // GitHub n'a pas encore cette version : on complète celle du programme
+		web, n.Web, n.Numero, n.Nom, n.Notes = true, moiV.Web, moiV.Numero, moiV.Nom, moiV.Notes
+		d, _ = json.Marshal(moiV)
+	}
 	moi, remplacable := monFichier()
 	exe := n.Exe.Build > j.build && empreinteSure(n.Exe.Sha256) && n.Exe.Taille > 0 && n.Exe.Taille < 300<<20 && !j.suite // jamais deux fois de suite
 	if exe && !remplacable {
@@ -242,35 +264,34 @@ func (j *jeu) mettreAJour() {
 		e.Phase, e.Version, e.Notes, e.Pct = "charge", n.Nom, n.Notes, 0
 		e.Mo = strings.Replace(fmt.Sprintf("%.1f", float64(total)/1e6), ".", ",", 1)
 	})
+	var verrou sync.Mutex
 	vu := func(k int) {
+		verrou.Lock()
 		recu += int64(k)
+		p := 0
 		if total > 0 {
-			p := int(recu * 100 / total)
-			j.noter(func(e *etat) { e.Pct = min(p, 99) })
+			p = int(recu * 100 / total)
 		}
+		verrou.Unlock()
+		j.noter(func(e *etat) { e.Pct = max(e.Pct, min(p, 99)) })
 	}
 	if web {
-		rate := func() { j.noter(func(e *etat) { e.Phase, e.Version, e.Notes = "erreur", avant, notes }) }
-		for _, f := range liste {
-			cx, arret := context.WithTimeout(context.Background(), 5*time.Minute)
-			seg := strings.Split(f.Nom, "/")
-			for i := range seg {
-				seg[i] = url.PathEscape(seg[i])
-			}
-			b, err := telecharger(cx, c, source+"jeu/"+strings.Join(seg, "/")+"?v="+f.Sha256[:12], f.Taille+1, vu)
-			arret()
-			if err != nil || empreinte(b) != f.Sha256 || ecrire(filepath.Join(j.dossier, f.Sha256), b) != nil {
-				rate()
+		rate := func() {
+			if manque {
+				fin("manque")
 				return
 			}
+			j.noter(func(e *etat) { e.Phase, e.Version, e.Notes = "erreur", avant, notes })
 		}
-		if ecrire(filepath.Join(j.dossier, "version.json"), d) != nil {
+		if !j.recevoir(c, liste, vu) || ecrire(filepath.Join(j.dossier, "version.json"), d) != nil {
 			rate()
 			return
 		}
 		if j.adopter(n) { // sinon la partie a déjà commencé : la nouvelle version servira au prochain démarrage
 			j.menage(n)
 		}
+		manque = false
+		j.noter(func(e *etat) { e.Manque = false })
 	}
 	change := false
 	if exe {
@@ -288,10 +309,59 @@ func (j *jeu) mettreAJour() {
 	}
 	j.noter(func(e *etat) {
 		e.Phase, e.Pct, e.Lanceur = "pret", 100, change
-		if web {
+		if web && n.Nom != avant {
 			e.Avant = avant
 		}
 	})
+}
+
+/* Télécharge plusieurs fichiers à la fois. Ce qui est déjà arrivé reste sur le disque : après une coupure, on reprend où on en était. */
+func (j *jeu) recevoir(c *http.Client, liste []fichier, vu func(int)) bool {
+	file := make(chan fichier)
+	var w sync.WaitGroup
+	var mu sync.Mutex
+	bon := true
+	for k := 0; k < 5; k++ {
+		w.Add(1)
+		go func() {
+			defer w.Done()
+			for f := range file {
+				mu.Lock()
+				ok := bon
+				mu.Unlock()
+				if !ok {
+					continue
+				}
+				seg := strings.Split(f.Nom, "/")
+				for i := range seg {
+					seg[i] = url.PathEscape(seg[i])
+				}
+				ok = false
+				for essai := 0; essai < 3 && !ok; essai++ {
+					cx, arret := context.WithTimeout(context.Background(), 15*time.Minute)
+					b, err := telecharger(cx, c, source+"jeu/"+strings.Join(seg, "/")+"?v="+f.Sha256[:12], f.Taille+1, nil)
+					arret()
+					ok = err == nil && empreinte(b) == f.Sha256 && ecrire(filepath.Join(j.dossier, f.Sha256), b) == nil
+					if !ok {
+						time.Sleep(time.Duration(essai+1) * 700 * time.Millisecond)
+					}
+				}
+				if ok {
+					vu(int(f.Taille))
+					continue
+				}
+				mu.Lock()
+				bon = false
+				mu.Unlock()
+			}
+		}()
+	}
+	for _, f := range liste {
+		file <- f
+	}
+	close(file)
+	w.Wait()
+	return bon
 }
 
 /* Passe à la nouvelle version, sauf si la partie est déjà lancée. */
@@ -445,6 +515,14 @@ func (j *jeu) servir(port string, quitter func()) http.Handler {
 			w.WriteHeader(http.StatusNoContent)
 			go func() { time.Sleep(150 * time.Millisecond); quitter() }()
 			return
+		case "/_/reessayer":
+			if r.Method != "POST" || r.Header.Get("Origin") != "http://"+hote {
+				http.Error(w, "refusé", http.StatusForbidden)
+				return
+			}
+			w.WriteHeader(http.StatusNoContent)
+			go j.mettreAJour()
+			return
 		case "/etat.json":
 			j.mu.RLock()
 			b, _ := json.Marshal(j.e)
@@ -527,8 +605,11 @@ func main() {
 	j := &jeu{dossier: filepath.Join(racine, "maj"), base: map[string]string{}, build: v0.Exe.Build, e: etat{Phase: "cherche", Build: v0.Exe.Build}}
 	j.suite = len(os.Args) > 1 && os.Args[1] == argSuite
 	os.MkdirAll(j.dossier, 0o755)
-	for _, f := range v0.Web {
-		j.base[f.Nom] = f.Sha256
+	for _, f := range v0.Web { // seulement ce qui est vraiment dans l'exe
+		if q, err := embarque.Open("jeu/" + f.Nom); err == nil {
+			q.Close()
+			j.base[f.Nom] = f.Sha256
+		}
 	}
 	j.prendre(v0)
 	if d, err := os.ReadFile(filepath.Join(j.dossier, "version.json")); err == nil {

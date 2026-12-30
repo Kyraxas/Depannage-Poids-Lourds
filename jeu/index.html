@@ -39,6 +39,7 @@ dl{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}dl di
 input[type=range]{width:100%;height:30px;accent-color:#fff}.bas{display:flex;gap:8px;flex-wrap:wrap}.bas button{min-height:42px;padding:6px 16px;border:0;border-radius:4px;background:#00000038;cursor:pointer;font-weight:600}.bas button:hover{background:#0005}:focus-visible{outline:3px solid #fff;outline-offset:2px}#qNote{margin:0;font-size:15px}
 #charge0{position:fixed;inset:0;z-index:9;background:#c3161c;display:grid;place-content:center;gap:16px;padding:24px}#charge0::before,#charge0::after{content:'';position:absolute;left:0;right:0;height:34px;background:repeating-linear-gradient(-45deg,#fff 0 32px,#a10f14 32px 64px)}#charge0::before{top:0}#charge0::after{bottom:0}#charge0 h1{font-size:clamp(44px,8vw,96px);font-weight:700;line-height:.9}#charge0 p{margin:0;font-size:18px}#charge0 .jau{background:#0004;height:10px}#chargeB{background:#fff!important;transition:width .2s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#credits{max-width:min(620px,88vw);max-height:84vh;overflow:auto;border:0;border-radius:8px;padding:26px 30px;background:#17191b;color:#eef0f1;font:400 17px/1.5 Barlow,sans-serif}#credits::backdrop{background:#000a}#credits h2{margin:0 0 8px;font:700 32px/1 Condense,sans-serif}#credits ul{margin:0;padding-left:20px}#credits button{margin-top:6px;border:0;border-radius:6px;padding:12px 22px;background:#fff;color:#a10f14;font:600 17px Barlow,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -77,12 +78,18 @@ input[type=range]{width:100%;height:30px;accent-color:#fff}.bas{display:flex;gap
     <div class="rang"><span>Camion</span><div class="opt" id="o-coul"></div></div>
     <div class="rang"><span>Grue</span><div class="opt" id="o-grue"></div></div>
     <div class="rang"><span>Images</span><div class="opt" id="o-q"></div></div>
-    <p id="qNote" hidden>L'herbe et les ombres changeront au prochain lancement.</p>
+    <p id="qNote" hidden>Les textures, les arbres et les ombres changeront au prochain lancement.</p>
     <label for="o-son"><span>Son</span><input type="range" id="o-son" min="0" max="1" step=".05"></label>
     <label for="o-sens"><span>Souris</span><input type="range" id="o-sens" min=".3" max="2.5" step=".1"></label>
   </fieldset>
-  <div class="bas"><button id="zero">Tout remettre en place</button><button id="plein">Plein écran</button><button id="quitter">Quitter</button></div>
+  <div class="bas"><button id="zero">Tout remettre en place</button><button id="plein">Plein écran</button><button id="merci">Crédits</button><button id="quitter">Quitter</button></div>
 </div>
+<dialog id="credits"><h2>Crédits</h2>
+  <p>Modèles 3D, adaptés pour le jeu, licence CC BY 4.0 :</p>
+  <ul><li>Cabine et châssis : <b>Max</b> (« Truck DAF CF 75.310 »)</li><li>Équipement de dépannage : <b>tspielman10</b> (« Vulcan-V70 »)</li><li>Roues : <b>HGowl</b> (« Truck Wheels »)</li><li>Couronne de grue : <b>Valery</b> (« Kalmar DRU450 »)</li><li>Semi-remorque plateau : <b>Arsen Ismailov</b> (« Flatbed Trailer »)</li><li>Camion sous la neige : <b>Stefan Vermeulen</b> (« Truck covered in snow »)</li></ul>
+  <p>Photos de sols, de ciels et de feuillages : <b>Poly Haven</b> (CC0). Arbres : <b>ez-tree</b> de Daniel Greenheck (MIT). Moteurs : <b>three.js</b> et <b>Rapier</b>.</p>
+  <p>Jeu inventé, sans lien avec les marques des modèles d'origine. Créé avec Claude.</p>
+  <button id="fermer">Fermer</button></dialog>
 <div id="charge0"><h1>Dépannage<br>Poids Lourds</h1><div class="jau"><i id="chargeB"></i></div><p id="chargeT">Chargement</p></div>
 <script>addEventListener('error', e => { const t = document.getElementById('chargeT'); if (t && !window.__pret) t.textContent = 'Le jeu n\'a pas pu démarrer : ' + (e.message || 'fichier manquant') + '. Il faut une carte graphique avec WebGL 2.'; }); addEventListener('unhandledrejection', e => { const t = document.getElementById('chargeT'); if (t && !window.__pret) t.textContent = 'Le jeu n\'a pas pu démarrer : ' + (e.reason?.message || e.reason); });</script>
 <script type="module" src="jeu.js"></script>

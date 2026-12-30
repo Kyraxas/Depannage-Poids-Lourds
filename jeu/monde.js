@@ -12,6 +12,7 @@ const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c
 export const ROUTE = (() => { const l = [], n = PTS.length; for (let i = 0; i < n; i++) { const [a, b, c, d] = [-1, 0, 1, 2].map(k => PTS[(i + k + n) % n]), L = Math.hypot(c[0] - b[0], c[1] - b[1]), m = Math.round(L * 1.1); for (let k = 0; k < m; k++) l.push([cr(a[0], b[0], c[0], d[0], k / m), cr(a[1], b[1], c[1], d[1], k / m)]); } let s = 0; return l.map((p, i) => { const q = l[(i + 1) % l.length], o = l[(i - 1 + l.length) % l.length], tx = q[0] - o[0], tz = q[1] - o[1], t = Math.hypot(tx, tz), r = { x: p[0], z: p[1], tx: tx / t, tz: tz / t, s }; s += Math.hypot(q[0] - p[0], q[1] - p[1]); return r; }); })();
 export const LROUTE = 4; // demi-largeur, accotement non compris
 const profil = z => 9 * lisse(12, -150, z);
+export const NEIGE = { x: 24, z: 20.5 };
 export const DEPOT = { x0: -40, x1: 40, z0: -40, z1: 26 }, ENTREE = { x0: -9, x1: 9, z0: 24, z1: 46 }, HANGAR = { x0: -17, x1: 17, z0: -39, z1: -25, h: 7.2 };
 export const rect = (r, x, z) => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1));
 
@@ -49,6 +50,8 @@ export function creer() {
   const R = alea(77); S.arbres = []; for (let k = 0; k < 2600 && S.arbres.length < 420; k++) { const x = (R() - .5) * 460, z = (R() - .5) * 460, d = Math.abs(distRoute(x, z)); if (d < 12 || Math.min(rect(DEPOT, x, z), rect(ENTREE, x, z)) < 9 || bruit(x / 46 + 9, z / 46) < .5 && R() > .12) continue; if (z > 40 && z < 66 && Math.abs(x) < 150) continue; const t = { x, z, y: hauteur(x, z) - .1, s: .75 + R() * .7, a: R() * 6.28, t: bruit(x / 60, z / 60 + 30) + R() * .3 > .72 ? 1 : 0 }; S.arbres.push(t); if (d < 60 || rect(DEPOT, x, z) < 40) W.createCollider(RAPIER.ColliderDesc.cylinder(2.5, .22 * t.s).setTranslation(x, t.y + 2.5, z).setFriction(.6).setCollisionGroups(S.groupes('decor'))); }
   // mâts d'éclairage du dépôt
   S.mats = [[-36, 22], [36, 22], [-36, -20], [36, -20]]; for (const [x, z] of S.mats) B(.18, 4.5, .18, x, 4.5, z);
+  // l'ensemble garé sous la neige : ses volumes ne comptent que par ce temps
+  S.neige = [B(3.2, 1.5, 1.2, NEIGE.x + 4.6, 1.6, NEIGE.z), B(5.15, 2, 1.35, NEIGE.x - 2.9, 2.05, NEIGE.z)]; S.neige.forEach(c => c.setEnabled(false));
   // conteneurs et pile de pneus contre le hangar
   S.boites = [[-31, 0, -34, 0, 0x2d5f7a], [-31, 0, -30.8, 0, 0x8c3b22], [-31, 2.6, -33.9, .03, 0x5d6b38]]; for (const [x, y, z, a] of S.boites) B(3.03, 1.3, 1.22, x, y + 1.3, z, a); B(1.2, .8, 1.2, 22, .8, -33);
   // cônes, légers, qu'on peut renverser

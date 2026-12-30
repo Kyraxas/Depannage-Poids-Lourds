@@ -1,4 +1,60 @@
 ======================================================================
+MODÈLES 3D (Creative Commons Attribution 4.0)
+======================================================================
+
+Licence : https://creativecommons.org/licenses/by/4.0/deed.fr
+Tous ces modèles ont été modifiés pour le jeu : découpés, assemblés,
+allégés, repeints, et leurs logos retirés.
+
+- « Truck DAF CF 75.310 », par Max (Sketchfab) : cabine, châssis, roues
+  des camions en panne.
+  https://sketchfab.com/3d-models/truck-daf-cf-75310-2f2ced3e54f24b4f8bee695e3261bd30
+- « Vulcan-V70 », par tspielman10 (Sketchfab) : équipement de dépannage.
+  https://sketchfab.com/3d-models/vulcan-v70-9b3b970535de4826bff638e0a23e9135
+- « Truck Wheels », par HGowl (Sketchfab) : roues de la dépanneuse.
+  https://sketchfab.com/3d-models/truck-wheels-43876b554e364239baff169fbb40548c
+- « Flatbed Trailer », par Arsen Ismailov (Sketchfab) : semi-remorque.
+  https://sketchfab.com/3d-models/flatbed-trailer-76998b4d82604bb7996768835dcaa276
+- « Truck covered in snow », par Stefan Vermeulen (Sketchfab) : camion
+  garé au dépôt quand il neige.
+  https://sketchfab.com/3d-models/truck-covered-in-snow-acef5e5d307348629217ddafe0f1dabf
+- « Kalmar DRU450 », par Valery (Fab) : couronne et pignons de la grue.
+
+Le jeu n'a aucun lien avec les marques des modèles d'origine.
+
+======================================================================
+PHOTOS (CC0, domaine public)
+======================================================================
+
+Sols, ciels, écorces et feuillages : Poly Haven, https://polyhaven.com
+
+======================================================================
+ez-tree (génération des arbres)
+======================================================================
+
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+======================================================================
 three.js
 ======================================================================
 
