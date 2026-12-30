@@ -1,6 +1,6 @@
 // Dépannage Poids Lourds : stabilisateurs, vérins et panier. Chaque étage reste engagé dans le précédent, quelle que soit la sortie.
 import * as THREE from './three.module.min.js';
-import { GEO } from './depanneuse.js';
+import { GEO, AXE_T } from './depanneuse.js';
 import { Atelier, std, salir, texte, poser, bandes } from './modeles.js';
 const V3 = THREE.Vector3, PI = Math.PI, grp = (...e) => { const g = new THREE.Group(); if (e.length) g.add(...e); return g; };
 /* boulons en cercle ou en grille, tête à six pans */
@@ -50,7 +50,7 @@ const tend = (v, x, y0, z0, y1, z1) => { const t = Math.atan2(-(y1 - y0), z1 - z
 /* ---------- Panier : mât, chariot, bras à trois étages, tête pivotante, traverse et fourches ---------- */
 const BAS = .16; // le bras passe sous le pare-chocs : il est plus bas que l'essieu, et les fourches remontent jusqu'à lui
 export function panier(M) {
-  const [Z, a0, dx] = GEO.panier, G = grp(), cha = grp(), bras = grp(), s2 = grp(), s3 = grp(), H = { h: 1.35 }, DZ = -.27;
+  const [Z, a0, dx] = GEO.panier, G = grp(), cha = grp(), bras = grp(), s2 = grp(), s3 = grp(), H = { h: 1.35 }, DZ = -AXE_T - .02;
   // mât : deux montants en U avec leurs glissières, traverses et marchepied
   { const A = new Atelier(), z = Z - .27; for (const s of [-1, 1]) { A.b('pan', .035, 2.10, .20, s * .375, 1.25, z, .008); for (const q of [-1, 1]) A.b('pan', .10, 2.10, .022, s * .335, 1.25, z + q * .089, .006); A.b('frotte', .004, 2.04, .11, s * .3555, 1.25, z, .001); A.b('panR', .012, .62, .12, s * .3985, 1.05, z, .002); A.b('stop', .035, .16, .012, s * .335, 2.12, z + .106, .004); for (let k = 0; k < 6; k++) boulon(A, s * .3965, .52 + k * .32, z - .06, 'x', .012); A.p('pan', [[z - .30, .42], [z - .08, .42], [z - .08, .98], [z - .13, .98]], .02, s * .385, .004, 1); }
     A.b('pan', .79, .10, .20, 0, 2.30, z, .012); A.b('pan', .79, .07, .20, 0, .235, z, .012); A.b('pan', .72, .16, .03, 0, 1.70, z - .10, .008); A.b('pan', .72, .16, .03, 0, .75, z - .10, .008); for (const s of [-1, 1]) A.b('travail', .13, .06, .05, s * .25, 2.385, z + .02, .012, .35); A.b('noir', .58, .025, .06, 0, 2.375, z, .004); G.add(A.fin(M, { h: .5 })); poser(G, texte('PANIER 22,5 T', .56, .085, { c: '#fff' }), 0, 2.30, z + .1015, 0); }
@@ -83,6 +83,6 @@ export function panier(M) {
   const N = 48, pas = .0625, RC = .058, XC = .208, lien = new THREE.InstancedMesh(new THREE.BoxGeometry(.055, .034, .052), M.porteF, N), mt = new THREE.Matrix4(), qt = new THREE.Quaternion(), ex = new V3(1, 0, 0), un = new V3(1, 1, 1), pv = new V3(); lien.castShadow = lien.receiveShadow = true; lien.frustumCulled = false; bras.add(lien); { const A = new Atelier(); A.b('galva', .07, .008, .95, XC, -.143, .80, .002); A.b('galva', .008, .06, .95, XC + .036, -.118, .80, .002); bras.add(A.fin(M, H)); }
   let ev = -1;
   const guide = e => { const zA = 1.30, zT = a0 + e * dx - .33, Lc = N * pas, zb = (zA + zT - Lc + PI * RC) / 2, l1 = zA - zb; for (let k = 0; k < N; k++) { const s = (k + .5) * pas; let y, z, t; if (s < l1) { y = -.118; z = zA - s; t = 0; } else if (s < l1 + PI * RC) { const u = (s - l1) / RC; y = -.118 + RC - Math.cos(u) * RC; z = zb - Math.sin(u) * RC; t = u; } else { y = -.118 + 2 * RC; z = zb + (s - l1 - PI * RC); t = 0; } mt.compose(pv.set(XC, y, z), qt.setFromAxisAngle(ex, t), un); lien.setMatrixAt(k, mt); } lien.instanceMatrix.needsUpdate = true; };
-  return { G, trav, maj(p, prise) { cha.position.set(0, p.h - BAS, Z); bras.rotation.x = -p.phi; s2.position.z = p.ext * dx * .5; s3.position.z = a0 + p.ext * dx; if (Math.abs(p.ext - ev) > 1e-4) { ev = p.ext; guide(ev); }
+  return { G, trav, maj(p, prise) { cha.position.set(0, p.h - BAS, Z); bras.rotation.x = -p.phi; s2.position.z = p.ext * dx * .5; s3.position.z = a0 + p.ext * dx; trav.rotation.y = p.ang || 0; if (Math.abs(p.ext - ev) > 1e-4) { ev = p.ext; guide(ev); }
     const c = Math.cos(p.phi), q = Math.sin(p.phi), ya = -.205, za = .085, yb = .62 * q - .205 * c, zb = .62 * c + .205 * q; for (const { v, s } of vb) tend(v, s * .12, ya, za, yb, zb); for (const { v, s } of vm) tend(v, s * .12, 2.27, Z - .265, p.h - BAS + .275, Z - .25); arr.visible = prise; } };
 }

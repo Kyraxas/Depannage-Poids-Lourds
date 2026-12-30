@@ -1,9 +1,9 @@
 {
- "numero": 8,
- "version": "0.3.5",
+ "numero": 9,
+ "version": "0.3.6",
  "date": "2026-12-30",
  "notes": [
-  "Câbles, treuils, crochets et guides refaits ; bras de panier sous le pare-chocs ; roues arrière et plaques corrigées."
+  "La traverse du panier pivote avec le camion remorqué."
  ],
  "web": [
   {
@@ -43,13 +43,13 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "809cf857e570b8808fda10f8224bb7aece28ff42a9972265eb15c6c12674a845",
-   "taille": 24479
+   "sha256": "b973accb0a73b6e7950bfdf715c578df222a02470bece391561d445245f37c8a",
+   "taille": 25240
   },
   {
    "nom": "equipement.js",
-   "sha256": "f728fd009680ca34f0c7168b37615683c60c562b945d6629cf48c58cd3e58275",
-   "taille": 19254
+   "sha256": "9bdd9c9b1dab4ff4a409d33340d811060421cbae6ce4d8344dede20c5ae7ad66",
+   "taille": 19299
   },
   {
    "nom": "foret.js",
@@ -68,8 +68,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "3ffcd5955cd01bc5006692371737b8e8d5c78885bd3dd736f01e5c291bd101f1",
-   "taille": 50591
+   "sha256": "7f724945e919f939622953e7bf35569c5ab9c7f6464ca671dff0a7340f6d624e",
+   "taille": 50659
   },
   {
    "nom": "lanceur.html",
@@ -293,8 +293,8 @@
   },
   {
    "nom": "m/c_Pneu_n.jpg",
-   "sha256": "5a1c635e4627433f0ae99c28d689faf705cf7f5cde2233bf56a6d98892db4fe8",
-   "taille": 455883
+   "sha256": "fa32a1e2284f15124377eb629d67bc70f8817dd2e35c5a3b2db703d1f1f8d8ee",
+   "taille": 366079
   },
   {
    "nom": "m/c_Retro_c.jpg",

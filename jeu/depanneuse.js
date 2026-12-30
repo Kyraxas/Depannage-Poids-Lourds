@@ -6,6 +6,7 @@ export const BOITE = [20.81, 15.4, 11.9, 9.23, 7.19, 5.57, 4.33, 3.36, 2.6, 2.02
 const COURBE = [[400, 0], [500, 1800], [700, 2700], [1000, 3700], [1450, 3700], [1800, 3003], [1950, 2700], [2100, 1500], [2300, 0]];
 export const couple = n => { for (let i = 1; i < COURBE.length; i++) if (n < COURBE[i][0]) { const [a, b] = COURBE[i - 1], [c, d] = COURBE[i]; return n < a ? 0 : lerp(b, d, (n - a) / (c - a)); } return 0; };
 export const GEO = { tour: [0, 2.6, 1.35], recul: 1, base: 5.7, sortie: 6.6, elMax: 66 * DEG, elMin: -2 * DEG, repos: 12 * DEG, poulie: .29, panier: [5.4, 1.8, 1.95], pieds: [[-1, -1.1, 1.12, 2.2], [1, -1.1, 1.12, 2.2], [-1, 4.98, 1, 1.8], [1, 4.98, 1, 1.8]], course: 1.05, haut: .62 };
+export const AXE_T = .25;
 const E1 = -4, E2 = -2.05, E3 = 2.35, E4 = 3.7, PIV = (E3 + E4) / 2, roue = (x, z, dir, mot, N) => ({ x, z, R: .522, N0: N * G, dir, mot, dbl: mot, f: .1 });
 const M0 = 25000, C0 = [0, 1.05, .4], MT = 1900, MB = 2500, MX = 1600;
 export const SPEC = {
@@ -36,7 +37,7 @@ export class Depanneuse extends Vehicule {
     super(monde, SPEC, pos, { x: 0, y: Math.sin(cap / 2), z: 0, w: Math.cos(cap / 2) });
     Object.assign(this, { marche: false, demarre: 0, regime: 0, gaz: 0, frein: 0, volant: 0, sens: 1, rapport: 3, passe: 0, ralenti: 0, air: 9.4, parc: true, blocage: false, pdf: false, asr: 1, feux: 0, gyro: false, klaxon: false, alarme: 0, hyd: 0, plaques: false, auto: null, km: 0 });
     this.g = { yaw: 0, el: GEO.repos, ext: 0, vy: 0, ve: 0, vx: 0 }; this.pieds = GEO.pieds.map(() => Object.assign(new Pied(this), { sort: 0, verin: 0 }));
-    this.pan = { h: .95, phi: 90 * DEG, ext: 0, vh: 0, vp: 0, vx: 0 }; this.remorque = null; this.rotule = null; this.pct = 0; this.charge_ = 0; this.cap = 50;
+    this.pan = { h: .95, phi: 90 * DEG, ext: 0, vh: 0, vp: 0, vx: 0, ang: 0 }; this.remorque = null; this.rotule = null; this.pct = 0; this.charge_ = 0; this.cap = 50;
     this.crochets = [new Crochet(monde, this, 0), new Crochet(monde, this, 1)];
     this.fl = [0, 1].map(() => monde.w.createCollider(RAPIER.ColliderDesc.cuboid(.27, .33, 2.2).setDensity(0).setFriction(.3).setCollisionGroups(monde.groupes('camion')), this.rb));
     this.cmd = { gaz: 0, frein: 0, volant: 0, rot: 0, lever: 0, tele: 0, t: [0, 0], vite: false, pieds: [0, 0, 0, 0], poutres: [0, 0, 0, 0], ph: 0, pp: 0, px: 0 }; this.equilibre();
@@ -47,7 +48,8 @@ export class Depanneuse extends Vehicule {
   pivot() { const { yaw } = this.g, t = GEO.tour; return [t[0] - Math.sin(yaw) * GEO.recul, t[1], t[2] - Math.cos(yaw) * GEO.recul]; }
   tete(i) { const p = this.pivot(), a = this.axe(), L = this.longueur, y = this.g.yaw, s = (i ? 1 : -1) * GEO.poulie; return [p[0] + a[0] * L + Math.cos(y) * s, p[1] + a[1] * L - .12, p[2] + a[2] * L - Math.sin(y) * s]; }
   rayonGrue() { return -Math.cos(this.g.el) * 0 + this.longueur * Math.cos(this.g.el) - GEO.recul; }
-  boutPanier() { const { h, phi, ext } = this.pan, [z, a, b] = GEO.panier, L = a + ext * b; return [0, h + Math.sin(phi) * L, z + Math.cos(phi) * L]; }
+  /* recul : distance avant le bout ; l'axe où pivote la traverse est à AXE_T de l'essieu porté */
+  boutPanier(recul = 0) { const { h, phi, ext } = this.pan, [z, a, b] = GEO.panier, L = a + ext * b - recul; return [0, h + Math.sin(phi) * L, z + Math.cos(phi) * L]; }
   range() { const g = this.g; return Math.abs(Math.sin(g.yaw / 2)) < .012 && g.el < GEO.repos + 1.2 * DEG && g.ext < .01; }
   cale() { return this.pieds.filter(p => p.kg > 800).length; }
   /* la grue bouge, le centre de gravité aussi */
@@ -112,9 +114,9 @@ export class Depanneuse extends Vehicule {
     }); bouge = Math.max(bouge, mp * .8);
     // panier
     const n = this.pan, L = GEO.panier[1] + n.ext * GEO.panier[2], cp = capPanier(n.ext), F = this.rotule ? this.rotule.F / G / 1000 : 0; this.pcp = F / cp; let ph = c.ph, pp = c.pp, px = c.px; if (F > cp) { ph = Math.min(0, ph); pp = Math.min(0, pp); px = Math.min(0, px); }
-    const b = this.boutPanier(), w = this.point(b), sol = this.monde.rayon([w[0], w[1] + .5, w[2]], { x: 0, y: -1, z: 0 }, 3), garde = (sol ? sol.d - .5 : 3) - .26; if (!this.rotule) { const p = this.prise(this.clients || []); if (p && p.h < .45 && Math.abs(p.y) < .2 && p.y < .03) { ph = Math.min(0, ph); pp = Math.min(0, pp); } } if (garde < .09) { ph = Math.max(0, ph); pp = Math.max(0, pp); }
+    const b = this.boutPanier(), w = this.point(b), sol = this.monde.rayon([w[0], w[1] + .5, w[2]], { x: 0, y: -1, z: 0 }, 3), garde = (sol ? sol.d - .5 : 3) - .26; if (this.rotule) n.ang = clamp(this.biais(this.remorque), -85 * DEG, 85 * DEG); if (!this.rotule) { const p = this.prise(this.clients || []); n.ang = vers(n.ang, p && p.h < 1.6 && n.phi < .5 ? p.ang : 0, dt * 45 * DEG); if (p && p.h < .45 && Math.abs(p.y) < .2 && p.y < .03) { ph = Math.min(0, ph); pp = Math.min(0, pp); } } if (garde < .09) { ph = Math.max(0, ph); pp = Math.max(0, pp); }
     n.vh = vers(n.vh, ph * .16 * vit, dt * .5); n.vp = vers(n.vp, pp * 13 * DEG * vit * (this.rotule ? .3 : 1), dt * 40 * DEG); n.vx = vers(n.vx, px * .24 * vit / GEO.panier[2], dt * .4); if (garde < .07) { n.vh = Math.max(0, n.vh); n.vp = Math.max(0, n.vp); }
-    n.h = clamp(n.h + n.vh * dt, .36, 1.4); n.phi = clamp(n.phi + n.vp * dt, -10 * DEG, (this.rotule ? 16 : 90) * DEG); n.ext = clamp(n.ext + n.vx * dt, 0, 1); bouge = Math.max(bouge, Math.abs(n.vh) / .16, Math.abs(n.vp) / (13 * DEG), Math.abs(n.vx) * GEO.panier[2] / .24); if (this.rotule) this.rotule.a = this.boutPanier();
+    n.h = clamp(n.h + n.vh * dt, .36, 1.4); n.phi = clamp(n.phi + n.vp * dt, -10 * DEG, (this.rotule ? 16 : 90) * DEG); n.ext = clamp(n.ext + n.vx * dt, 0, 1); bouge = Math.max(bouge, Math.abs(n.vh) / .16, Math.abs(n.vp) / (13 * DEG), Math.abs(n.vx) * GEO.panier[2] / .24); if (this.rotule) this.rotule.a = this.boutPanier(AXE_T);
     this.garde = garde; this.hyd += ((on ? clamp(bouge, 0, 1) : 0) - this.hyd) * Math.min(1, dt * 6);
   }
   /* Rangement automatique : crochets remontés, flèche rentrée, ramenée dans l'axe, puis couchée. */
@@ -130,8 +132,10 @@ export class Depanneuse extends Vehicule {
     const h = p.map(q => q.P[1] - q.l[1] * up[1]), max = Math.max(...h), moy = this.roues.reduce((a, r) => a + (r.ap.touche ? r.comp : 0), 0) / 8; let fini = true; p.forEach((q, i) => { const e = max - h[i]; if (e > .008) { P[i] = clamp(e * 20, .15, 1); fini = false; } else if (moy > .0005) { P[i] = .5; fini = false; } }); if (fini || p.some(q => q.verin >= 1)) this.auto = null;
   }
   /* L'essieu qu'on peut prendre avec le panier, s'il est bien placé. */
-  prise(l) { if (this.rotule) return null; const b = this.point(this.boutPanier()); let r = null; for (const v of l) { if (!v.essieu) continue; const p = v.point(v.essieu), h = Math.hypot(p[0] - b[0], p[2] - b[2]), y = p[1] - b[1]; const d = { v, h, y, ok: h < .32 && y > -.12 && y < .1 && this.pan.phi < 20 * DEG }; if (h < 6 && (!r || h < r.h)) r = d; } return r; }
-  verrouille(v) { this.rotule = new Rotule(this, v, this.boutPanier(), v.essieu); this.monde.liens.push(this.rotule); this.remorque = v; v.tire = true; }
+  /* de combien le camion pris est de travers par rapport à la dépanneuse */
+  biais(v) { const a = Math.atan2(v.R[2], v.R[8]) - Math.atan2(this.R[2], this.R[8]); return Math.atan2(Math.sin(a), Math.cos(a)); }
+  prise(l) { if (this.rotule) return null; const o = this.boutPanier(AXE_T); let r = null; for (const v of l) { if (!v.essieu) continue; const bi = this.biais(v), ang = clamp(bi, -75 * DEG, 75 * DEG), b = this.point([o[0] + Math.sin(ang) * AXE_T, o[1], o[2] + Math.cos(ang) * AXE_T]), p = v.point(v.essieu), h = Math.hypot(p[0] - b[0], p[2] - b[2]), y = p[1] - b[1], travers = Math.abs(bi) > 75 * DEG, d = { v, h, y, ang, travers, ok: h < .32 && y > -.12 && y < .1 && !travers && this.pan.phi < 20 * DEG }; if (h < 6 && (!r || h < r.h)) r = d; } return r; }
+  verrouille(v) { const e = v.essieu; this.rotule = new Rotule(this, v, this.boutPanier(AXE_T), [e[0], e[1], e[2] - AXE_T]); this.monde.liens.push(this.rotule); this.remorque = v; v.tire = true; }
   deverrouille() { const l = this.monde.liens, i = l.indexOf(this.rotule); if (i >= 0) l.splice(i, 1); this.rotule = null; if (this.remorque) { this.remorque.tire = false; this.remorque.airOK = false; } this.remorque = null; }
   avant(dt) { this.piloter(dt); this.equipement(dt); }
   prepare(dt) { super.prepare(dt); for (const p of this.pieds) p.prepare(dt, this.plaques); }
