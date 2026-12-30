@@ -20,7 +20,7 @@ kbd{display:inline-block;min-width:24px;padding:0 6px;border-radius:4px;backgrou
 #hud>*{position:fixed;zoom:var(--k)}.bloc{background:var(--fond);border-radius:6px;padding:14px 16px}
 .jau{height:8px;border-radius:2px;background:#0008;overflow:hidden}.jau i{display:block;height:100%;width:0;background:var(--ink)}.jau i.rouge{background:var(--rouge)}.jau i.jaune{background:var(--jaune)}.jau i#lmiB,.jau i#qB{background:var(--ok)}.jau i#lmiB.jaune,.jau i#qB.jaune{background:var(--jaune)}.jau i#lmiB.rouge,.jau i#qB.rouge{background:var(--rouge)}
 #volant{left:20px;bottom:20px;width:380px}#volant .haut{display:flex;align-items:flex-end;gap:14px;margin-bottom:10px}#vit{font:700 84px/.8 Condense}#volant .haut span{color:var(--doux)}#rap{margin-left:auto;font:700 52px/.85 Condense;min-width:62px;text-align:center;padding:9px 8px 5px;border-radius:4px;background:#0007}
-.ligne{display:grid;grid-template-columns:62px 1fr 92px;gap:10px;align-items:center;margin-top:7px;font-size:15px}.ligne b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.ligne{display:grid;grid-template-columns:92px 1fr 92px;gap:10px;align-items:center;margin-top:7px;font-size:15px}.ligne b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 #tem{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#tem span{padding:2px 8px;border-radius:3px;background:#0006;color:#80878a;font:600 14px/1.45 Condense}#tem .on{background:var(--ink);color:#17191a}#t-parc.on,#t-abs.on{background:var(--rouge)!important;color:#fff!important}#t-pdf.on{background:var(--jaune)!important}#charge:empty{display:none}#charge{margin:10px 0 0;font-size:15px}
 #tele{right:20px;bottom:20px;width:400px;padding:0;overflow:hidden}#onglets{display:grid;grid-template-columns:repeat(3,1fr);background:#0006}#onglets b{padding:10px 6px 8px;text-align:center;font:600 18px/1.1 Condense;color:var(--doux);border-bottom:4px solid #0000}#onglets b.on{color:#fff;border-color:var(--rouge)}#tele .corps{padding:14px 16px 16px}
 #pdfT{display:inline-block;margin-bottom:10px;padding:2px 9px;border-radius:3px;background:var(--rouge);font:600 15px/1.45 Condense}#pdfT.on{background:var(--jaune);color:#17191a}
@@ -52,7 +52,8 @@ input[type=range]{width:100%;height:30px;accent-color:#fff}.bas{display:flex;gap
   <div id="volant" class="bloc">
     <div class="haut"><b id="vit">0</b><span>km/h</span><b id="rap">N</b></div>
     <div class="ligne"><span>Moteur</span><div class="jau"><i id="reg"></i></div><b id="regT">0 tr/min</b></div>
-    <div class="ligne"><span>Air</span><div class="jau"><i id="air"></i></div><b id="airT">0 bar</b></div>
+    <div class="ligne"><span>Air circuit 1</span><div class="jau"><i id="air1"></i></div><b id="air1T">0 bar</b></div>
+    <div class="ligne"><span>Air circuit 2</span><div class="jau"><i id="air2"></i></div><b id="air2T">0 bar</b></div>
     <div id="tem"><span id="t-parc">Frein de parc</span><span id="t-pdf">Prise de force</span><span id="t-abs">ABS / ASR</span><span id="t-ral">Ralentisseur</span><span id="t-dif">Différentiels</span><span id="t-feu">Feux</span></div>
     <p id="charge"></p>
   </div>

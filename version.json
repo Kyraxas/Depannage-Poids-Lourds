@@ -1,9 +1,9 @@
 {
- "numero": 10,
- "version": "0.3.7",
+ "numero": 11,
+ "version": "0.3.8",
  "date": "2026-12-30",
  "notes": [
-  "Potence, essieux, volant et vraie trompe"
+  "Porteur refait, feux de détresse, ralentisseur, deux circuits d'air, câbles"
  ],
  "web": [
   {
@@ -18,8 +18,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "6e803bcafa76ae75a787e59da7b397af6462a2c6246ea57935fd3864853b1c01",
-   "taille": 28533
+   "sha256": "56cc7a531325fcddad6c2568f43d0ef2c48c3a052088ef418f720011bb5c1b37",
+   "taille": 32676
   },
   {
    "nom": "cond6.woff2",
@@ -43,8 +43,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "7d4c114e57d175678f1daa92c39a3913e67b6c401b69e825cf51e8f7171c2742",
-   "taille": 25242
+   "sha256": "555915d6267eb104e45568e83a610cc7ec560f30eb1a5ccb381cd1893956212c",
+   "taille": 26186
   },
   {
    "nom": "equipement.js",
@@ -63,13 +63,13 @@
   },
   {
    "nom": "index.html",
-   "sha256": "3983fd919d1f14c77e835649c90199daa481c5546d0b1a7364855218a0fa97d8",
-   "taille": 14419
+   "sha256": "01d658b33566e077ba24e9d77d80cd5da16b7fb31e96b99a67b91cc5ff3bd95a",
+   "taille": 14550
   },
   {
    "nom": "jeu.js",
-   "sha256": "c6fca4425ced9bcbc82203bd233fe2e5e0747455c5c24158c02c82e54da68cee",
-   "taille": 50829
+   "sha256": "658804ba9a8aaee2b8989824c2a7369cba8f16bc0a60954bfd305834144ff4b3",
+   "taille": 51113
   },
   {
    "nom": "lanceur.html",
@@ -808,8 +808,8 @@
   },
   {
    "nom": "son.js",
-   "sha256": "aa81a077f34dbd195268b62e914f45f3dfd7f124b07ef1b954bb4e2415ed3cde",
-   "taille": 7228
+   "sha256": "de6e9237456f2e2663d111f2ed72844c13dfcfcbb78d93103c600747ca37184f",
+   "taille": 7270
   },
   {
    "nom": "telecommande.js",

@@ -42,11 +42,14 @@ export class Depanneuse extends Vehicule {
     this.fl = [0, 1].map(() => monde.w.createCollider(RAPIER.ColliderDesc.cuboid(.27, .33, 2.2).setDensity(0).setFriction(.3).setCollisionGroups(monde.groupes('camion')), this.rb));
     this.cmd = { gaz: 0, frein: 0, volant: 0, rot: 0, lever: 0, tele: 0, t: [0, 0], vite: false, pieds: [0, 0, 0, 0], poutres: [0, 0, 0, 0], ph: 0, pp: 0, px: 0 }; this.equilibre();
   }
+  /* deux circuits de freinage : 1 à l'arrière, 2 à l'avant. air : le plus bas des deux. */
+  get air() { return Math.min(this.air1, this.air2); }
+  set air(v) { this.air1 = this.air2 = v; }
   get longueur() { return GEO.base + this.g.ext * GEO.sortie; }
   /* repère de la flèche : axe, pied et tête, dans le repère du camion */
   axe() { const { yaw, el } = this.g, s = Math.sin(yaw), c = Math.cos(yaw); return [s * Math.cos(el), Math.sin(el), c * Math.cos(el)]; }
   pivot() { const { yaw } = this.g, t = GEO.tour; return [t[0] - Math.sin(yaw) * GEO.recul, t[1], t[2] - Math.cos(yaw) * GEO.recul]; }
-  tete(i) { const p = this.pivot(), a = this.axe(), L = this.longueur, y = this.g.yaw, s = (i ? 1 : -1) * GEO.poulie; return [p[0] + a[0] * L + Math.cos(y) * s, p[1] + a[1] * L - .12, p[2] + a[2] * L - Math.sin(y) * s]; }
+  tete(i) { const p = this.pivot(), a = this.axe(), L = this.longueur, y = this.g.yaw, s = (i ? 1 : -1) * GEO.poulie; /* le câble sort par le bec du réa : 14 cm devant son axe, 25 cm plus bas */ const l = L + .04; return [p[0] + a[0] * l + Math.cos(y) * s + Math.sin(y) * .137, p[1] + a[1] * l - .23, p[2] + a[2] * l - Math.sin(y) * s + Math.cos(y) * .137]; }
   rayonGrue() { return -Math.cos(this.g.el) * 0 + this.longueur * Math.cos(this.g.el) - GEO.recul; }
   /* recul : distance avant le bout ; l'axe où pivote la traverse est à AXE_T de l'essieu porté */
   boutPanier(recul = 0) { const { h, phi, ext } = this.pan, [z, a, b] = GEO.panier, L = a + ext * b - recul; return [0, h + Math.sin(phi) * L, z + Math.cos(phi) * L]; }
@@ -62,7 +65,7 @@ export class Depanneuse extends Vehicule {
   demarrer() { if (this.marche) { this.marche = false; this.pdf = false; } else if (!this.demarre) this.demarre = 1.3; }
   /* Renvoie la raison du refus, ou rien si c'est fait. */
   prisedeforce() { if (this.pdf) { this.pdf = false; return; } if (!this.marche) return 'Démarre d\'abord le moteur.'; if (!this.parc) return 'Serre d\'abord le frein de parc.'; if (Math.abs(this.vz) > .3) return 'Arrête le camion.'; this.pdf = true; }
-  freinparc() { if (this.parc && this.air < 6) return 'Pas assez d\'air : laisse tourner le moteur.'; if (this.parc && this.cale()) return 'Remonte d\'abord les stabilisateurs.'; this.parc = !this.parc; this.air -= .35; this.souffle = 1; }
+  freinparc() { if (this.parc && this.air < 6) return 'Pas assez d\'air : laisse tourner le moteur.'; if (this.parc && this.cale()) return 'Remonte d\'abord les stabilisateurs.'; this.parc = !this.parc; this.air1 -= .34; this.air2 -= .16; this.souffle = 1; }
   piloter(dt) {
     const c = this.cmd, v = this.vz = this.vitesse(), av = Math.abs(v), R = this.roues, mot = R.slice(4);
     if (this.demarre) { this.demarre = Math.max(0, this.demarre - dt); this.regime = vers(this.regime, 190, dt * 900); if (!this.demarre) { this.marche = true; this.regime = 750; } }
@@ -73,21 +76,22 @@ export class Depanneuse extends Vehicule {
     // pédales : à l'arrêt, la pédale opposée change de sens
     let gaz = c.gaz, fr = c.frein; const pris = this.pdf || this.parc; if (av < .35 && !pris) { if (this.sens > 0 && c.frein > .1 && !c.gaz) this.arret = (this.arret || 0) + dt; else if (this.sens < 0 && c.gaz > .1 && !c.frein) this.arret = (this.arret || 0) + dt; else this.arret = 0; if (this.arret > .3) { this.sens *= -1; this.arret = 0; this.rapport = this.sens > 0 ? 3 : 0; } }
     if (this.sens < 0) [gaz, fr] = [fr, gaz]; if (c.frein && c.gaz) { gaz = 0; fr = 1; } if (pris) gaz = 0; if (av > 25.1) gaz = Math.min(gaz, clamp((25.6 - av) * 2, 0, 1));
-    this.gaz = vers(this.gaz, this.marche ? gaz : 0, dt * 2.4); const f1 = vers(this.frein, fr, dt * (fr > this.frein ? 2.6 : 4)); if (f1 > this.frein) this.air -= (f1 - this.frein) * .3; else if (f1 < this.frein && !f1) this.souffle = Math.max(this.souffle || 0, .6); this.frein = f1;
+    this.gaz = vers(this.gaz, this.marche ? gaz : 0, dt * 2.4); const f1 = vers(this.frein, fr, dt * (fr > this.frein ? 2.6 : 4)); if (f1 > this.frein) { this.air1 -= (f1 - this.frein) * .32; this.air2 -= (f1 - this.frein) * .21; } else if (f1 < this.frein && !f1) this.souffle = Math.max(this.souffle || 0, .6); this.frein = f1;
     // boîte robotisée 14 rapports
     const om = mot.reduce((a, r) => a + r.om, 0) / 4, rp = this.sens > 0 ? BOITE : ARRIERE; this.rapport = Math.min(this.rapport, rp.length - 1); let it = rp[this.rapport] * PONT; const rr = Math.abs(om) * 60 / (2 * Math.PI), nr = rr * it; let T = 0; const embraye = this.marche && !pris && !this.passe && (nr > 600 || this.gaz > .02);
-    if (this.passe) { this.passe = Math.max(0, this.passe - dt); } else if (this.marche && !pris && this.sens > 0) {
-      const haut = 1230 + 560 * this.gaz, bas = 840 + 260 * this.gaz; let g = this.rapport; if (nr > haut && g < 13) { while (g < 13 && rr * rp[g + 1] * PONT > 900 + 230 * this.gaz) g++; if (g === this.rapport) g++; } else if (nr < bas && g > 3) { while (g > 3 && rr * rp[g] * PONT < bas + 130) g--; }
+    this.retient = 0; if (this.ralenti && c.gaz < .05) this.retient = this.ralenti; if (this.passe) { this.passe = Math.max(0, this.passe - dt); } else if (this.marche && !pris && this.sens > 0) {
+      const rl = this.retient, bas = 840 + 260 * this.gaz + rl * 130, haut = Math.max(1230 + 560 * this.gaz, bas + 620); let g = this.rapport; if (nr > haut && g < 13) { while (g < 13 && rr * rp[g + 1] * PONT > 900 + 230 * this.gaz) g++; if (g === this.rapport) g++; } else if (nr < bas && g > 3) { while (g > 3 && rr * rp[g] * PONT < bas + 130) g--; }
       if (g !== this.rapport && !(nr > haut && av < 1)) { this.rapport = g; this.passe = .42; it = rp[g] * PONT; }
     } else if (this.sens < 0 && !pris) { if (nr > 1600 && this.rapport < 1) { this.rapport = 1; this.passe = .4; } else if (nr < 700 && this.rapport) { this.rapport = 0; this.passe = .4; } }
     const ral = this.pdf ? (this.hyd > .04 ? 1050 : 650) : 560; let cible = this.marche ? ral : 0;
-    if (embraye) { const nm = Math.max(nr, 600 + 500 * this.gaz); cible = nm; T = this.gaz * couple(nm); if (nr > 650) T -= (180 + .16 * nm) * (1 - this.gaz) + (this.ralenti ? 550 * nm / 1500 : 0); } else if (this.passe) cible = Math.max(ral, rr * rp[this.rapport] * PONT);
+    if (embraye) { const nm = Math.max(nr, 600 + 500 * this.gaz); cible = nm; T = this.gaz * couple(nm); if (nr > 650) T -= (180 + .16 * nm) * (1 - this.gaz) + (this.retient ? 260 * this.retient * nm / 1500 : 0); } else if (this.passe) cible = Math.max(ral, rr * rp[this.rapport] * PONT);
     if (!this.demarre) this.regime += (cible - this.regime) * Math.min(1, dt * (this.marche ? 9 : 2.2)); if (!this.marche && !this.demarre && this.regime < 30) this.regime = 0; this.puissance = clamp(T / 3700, 0, 1);
-    const arbre = rr * PONT, tr = this.ralenti ? -Math.min(4100, 850 * this.ralenti) * clamp(arbre / 420, 0, 1) : 0; let W = (T * it * .93 * this.sens + tr * PONT * Math.sign(om)) / 4;
+    const arbre = rr * PONT, tr = this.retient && !pris ? -1450 * this.retient * clamp(arbre / 150, 0, 1) : 0; this.retenue = tr ? this.retient / 5 * clamp(arbre / 150, 0, 1) : 0; let W = (T * it * .93 * this.sens + tr * PONT * Math.sign(om)) / 4;
     // antipatinage, puis blocage de différentiels
     const pat = Math.max(...mot.map(r => Math.abs(r.om) * r.R)) - av; this.asr = vers(this.asr, T > 0 && pat > Math.max(.7, av * .14) ? .04 : 1, dt * (pat > .7 ? 9 : 1.6)); if (T > 0) W *= this.asr; this.asrOn = this.asr < .6 && T > 0;
-    this.air = clamp(this.air + (this.marche ? dt * .16 * this.regime / 1000 : 0) * (this.air < 12.5 ? 1 : 0), 0, 12.6); const urg = this.air < 4.5; this.abs = false;
-    for (const r of R) { const N = r.ap.n / PAS, max = (r.sol?.mu ?? .7) * N * r.R; r.couple = r.mot ? W : 0; let f = this.frein * (r.mot ? 21000 : 20000) * clamp(this.air / 6, 0, 1); if (av > 1.4 && f > max * .93) { f = max * .93; if (this.frein > .2) this.abs = true; } if ((this.parc || urg) && r.z > -3) f = 9e4; r.frein = f; }
+    // le compresseur remplit d'abord le circuit le plus bas, puis les deux ensemble
+    { const q = this.marche ? dt * .32 * this.regime / 1000 : 0, e = clamp(.5 + (this.air2 - this.air1) * .9, .08, .92); this.air1 = clamp(this.air1 + (this.air1 < 12.5 ? q * e : 0), 0, 12.6); this.air2 = clamp(this.air2 + (this.air2 < 12.5 ? q * (1 - e) : 0), 0, 12.6); } const urg = this.air < 4.5; this.abs = false;
+    for (const r of R) { const N = r.ap.n / PAS, max = (r.sol?.mu ?? .7) * N * r.R; r.couple = r.mot ? (W * this.sens < 0 ? Math.sign(W) * Math.min(Math.abs(W), max * .7) : W) : 0; let f = this.frein * (r.mot ? 21000 * clamp(this.air1 / 6, 0, 1) : 20000 * clamp(this.air2 / 6, 0, 1)); if (av > 1.4 && f > max * .93) { f = max * .93; if (this.frein > .2) this.abs = true; } if ((this.parc || urg) && r.z > -3) f = 9e4; r.frein = f; }
     if (this.blocage && av < 9) { const m = om; for (const r of mot) r.om = m; }
     const t = this.remorque; if (t) t.piloter(dt, t.airOK ? this.frein * clamp(this.air / 6, 0, 1) : 0); this.km += av * dt;
   }
