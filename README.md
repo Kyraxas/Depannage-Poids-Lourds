@@ -1,6 +1,6 @@
 # Dépannage Poids Lourds
 
-Un simulateur de dépannage poids lourds en 3D : une dépanneuse 8x4 avec grue rotative, deux treuils, quatre stabilisateurs et un panier. Pour l'instant c'est un terrain d'essai, pour régler la physique avant les missions.
+Un simulateur de dépannage poids lourds en 3D, avec une flotte de trois 8x4 : grue rotative de 50 t, flèche fixe de 32 t et secours lourd de 25 t. Pour l'instant c'est un terrain d'essai, pour régler la physique avant les missions.
 
 ![Relevage d'un porteur couché sur la nationale](images/relevage.jpg)
 
@@ -14,7 +14,7 @@ Au premier lancement, il télécharge une fois les textures et les modèles (env
 
 Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique. Si Windows affiche « Windows a protégé votre ordinateur », c'est parce que le jeu n'est pas signé : clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
-![La dépanneuse 8x4](images/depanneuse.jpg)
+![Les trois camions au dépôt](images/flotte.jpg)
 
 ## Ce qui est simulé
 
@@ -27,7 +27,11 @@ Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique.
 
 ![Vue de la cabine](images/cabine.jpg)
 
+- **La partie :** elle s'enregistre toute seule, avec quatre emplacements en plus. La peinture se change à l'atelier, au fond du hangar.
+
 ## Commandes
+
+Toutes les touches se changent dans le menu, page Commandes. Voici celles d'origine.
 
 | Où | Touches | Action |
 | --- | --- | --- |
@@ -44,13 +48,13 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Une
 ## Pour modifier le jeu
 
 - `jeu/phys.js` : le moteur physique. `jeu/depanneuse.js` : la dépanneuse et les camions à dépanner. `jeu/monde.js` : le terrain.
-- `jeu/camion.js`, `jeu/equipement.js`, `jeu/modeles.js` : les camions, les stabilisateurs, les vérins et le panier. `jeu/homme.js`, `jeu/telecommande.js` : l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
+- `jeu/vehicules.js` : la fiche de chaque camion. `jeu/camion.js`, `jeu/flechefixe.js`, `jeu/equipement.js`, `jeu/modeles.js` : les camions, les stabilisateurs, les vérins et le panier. `jeu/homme.js`, `jeu/telecommande.js` : l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
 - `lanceur.go` et `fenetre_windows.go` : le launcher Windows et ses mises à jour.
 - `python3 outils/publier.py 0.4 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.
 
 ## Crédits
 
-Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « Truck Wheels » par HGowl, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
+Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « Truck Wheels » par HGowl, « MAN TGX 2010 V8 » par DevPoly3D, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
 
 Photos de sols, de ciels et de feuillages : [Poly Haven](https://polyhaven.com) (CC0). Corps de l'opérateur : MakeHuman (CC0). Trompe : Pierre Sibanarco, [LaSonothèque](https://bigsoundbank.com) (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
 

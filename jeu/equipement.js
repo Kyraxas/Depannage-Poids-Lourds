@@ -1,6 +1,6 @@
 // Dépannage Poids Lourds : stabilisateurs, vérins et panier. Chaque étage reste engagé dans le précédent, quelle que soit la sortie.
 import * as THREE from './three.module.min.js';
-import { GEO, AXE_T } from './depanneuse.js';
+import { AXE_T } from './vehicules.js';
 import { Atelier, std, salir, texte, poser, bandes } from './modeles.js';
 const V3 = THREE.Vector3, PI = Math.PI, grp = (...e) => { const g = new THREE.Group(); if (e.length) g.add(...e); return g; };
 /* boulons en cercle ou en grille, tête à six pans */
@@ -12,7 +12,7 @@ export function matieresEquip(M) {
 }
 
 /* ---------- Stabilisateur : poutre à deux étages, vérin vertical fermé en haut, patin sur rotule ---------- */
-export function stabilisateur(M, i) {
+export function stabilisateur(M, i, GEO) {
   const [s, z, x0, ext] = GEO.pieds[i], G = grp(), g = grp(), m = grp(), e1 = grp(), e2 = grp(), j = grp(), Y = .96, H = { h: .35 };
   // étage extérieur de la poutre : sort de la caisse à mi-course
   { const A = new Atelier(); A.b('grue', 1.3, .27, .29, -s * .65, Y, 0, .014); A.b('grue', .075, .32, .34, -s * .04, Y, 0, .012); for (const y of [-1, 1]) { A.b('patin', .05, .022, .2, s * .004, Y + y * .117, 0, .004); A.b('patin', .05, .16, .022, s * .004, Y, y * .126, .004); for (const q of [-.12, 0, .12]) boulon(A, -s * .04, Y + y * .163, q, 'y', .011); for (const q of [-.09, .09]) boulon(A, -s * .04, Y + q, y * .173, 'z', .011); } A.b('acier', 1.18, .003, .05, -s * .66, Y - .137, .08, .001); A.b('acier', 1.18, .003, .05, -s * .66, Y - .137, -.08, .001); m.add(A.fin(M, H)); }
@@ -35,6 +35,15 @@ export function stabilisateur(M, i) {
   return { G, maj(p, plaques) { g.position.x = s * (x0 + ext * p.sort); m.position.x = s * (x0 - .145 + ext * .5 * p.sort); const dq = plaques && p.sort > .3 ? .07 : 0, y = p.l[1] + dq, e = GEO.haut - y; e1.position.y = -e / 3; e2.position.y = -e * 2 / 3; j.position.y = y; Q.visible = dq > 0; } };
 }
 
+/* ---------- Bêche arrière des flèches fixes : fourreau soudé au châssis, jambe carrée, semelle à dents ---------- */
+export function beche(M, i, GEO) {
+  const [s, z, x0] = GEO.pieds[i], G = grp(), j = grp(), H = { h: .3 };
+  { const A = new Atelier(); A.b('grue', .235, .74, .235, 0, 1.06, 0, .016); A.b('grue', .275, .05, .275, 0, .715, 0, .010); A.b('grue', .255, .024, .255, 0, 1.44, 0, .008); A.c('pan', .06, .03, 'y', 0, 1.465, 0, 28); for (const x of [-1, 1]) for (const q of [-1, 1]) { boulon(A, x * .112, 1.458, q * .112, 'y', .011); boulon(A, x * .115, .745, q * .115, 'y', .011); } A.b('grue', .30, .30, .10, -s * .24, 1.10, -.05, .014); A.b('grue', .30, .12, .16, -s * .24, .88, -.04, .012); A.b('panR', .19, .34, .006, 0, 1.10, .1195, .002); A.b('gyro', .05, .03, .008, 0, 1.36, .1205, .003); raccord(A, -s * .06, 1.40, .125, 'z'); raccord(A, s * .06, 1.40, .125, 'z'); for (const q of [-1, 1]) A.t('flexible', [[q * .06, 1.40, .14], [q * .07, 1.50, .13], [q * .05 - s * .10, 1.56, .02], [-s * .30, 1.50, -.10], [-s * .42, 1.30, -.12]], .0105, 7, 30); A.c('grue', .055, .06, 'z', s * .02, .80, .135, 22); A.geo('acier', new THREE.TorusGeometry(.045, .013, 8, 22), s * .02, .76, .17); G.add(A.fin(M, H)); }
+  { const A = new Atelier(); A.b('frotte', .178, 1.02, .178, 0, .62, 0, .012); for (let k = 0; k < 6; k++) A.b('blanc', .06, .008, .002, 0, .34 + k * .1, .0897, .0005); A.b('grue', .52, .030, .40, 0, .125, .03, .008); for (const q of [-1, 1]) { A.p('grue', [[-.10, .13], [.20, .13], [.09, .34], [-.09, .34]], .018, q * .105, .003, 1); A.p('grue', [[-.17, .13], [.23, .13], [.23, .02], [-.17, .02]], .016, q * .252, .003, 1); } for (const y of [-.165, .225]) for (let k = 0; k < 8; k++) { const x = -.224 + k * .064, g = new THREE.ConeGeometry(.036, .13, 4); g.rotateX(PI); g.rotateY(PI / 4); g.scale(1, 1, .32); A.geo('acier', g, x, .062, y); } A.b('larmes', .46, .008, .34, 0, .144, .03, .002); A.b('grue', .5, .05, .02, 0, .115, .235, .004); j.add(A.fin(M, { h: .1 })); }
+  const pl = new Atelier(); pl.b('plaque', .95, .07, .80, 0, -.035, .03, .02); const Q = pl.fin({ ...M, plaque: std(0x1d1f21, .85) }); Q.visible = false; j.add(Q); G.add(j); G.position.set(s * x0, 0, z);
+  return { G, maj(p, plaques) { const dq = plaques ? .07 : 0; j.position.y = p.l[1] + dq; Q.visible = plaques && p.verin > .02; } };
+}
+
 /* ---------- Vérin complet : corps soudé, tête boulonnée, alimentation, tige à chape. L'axe est Z ; a au pied, b au bout de la tige. ---------- */
 export function verin(M, { R = .1, L = 1, Lt = L, r = R * .62, m = 'grue', oeil = R * .95, l = .14, tuyau = 1, h = 1.6 } = {}) {
   const a = grp(), b = grp(), A = new Atelier(), B = new Atelier();
@@ -49,11 +58,13 @@ const tend = (v, x, y0, z0, y1, z1) => { const t = Math.atan2(-(y1 - y0), z1 - z
 
 /* ---------- Panier : mât, chariot, bras à trois étages, tête pivotante, traverse et fourches ---------- */
 const BAS = .16; // le bras passe sous le pare-chocs : il est plus bas que l'essieu, et les fourches remontent jusqu'à lui
-export function panier(M) {
+export function panier(M, GEO, { tonnes = '22,5', colonne = false } = {}) {
   const [Z, a0, dx] = GEO.panier, G = grp(), cha = grp(), bras = grp(), s2 = grp(), s3 = grp(), H = { h: 1.35 }, DZ = -AXE_T - .02;
   // mât : deux montants en U avec leurs glissières, traverses et marchepied
-  { const A = new Atelier(), z = Z - .27; for (const s of [-1, 1]) { A.b('pan', .035, 2.10, .20, s * .375, 1.25, z, .008); for (const q of [-1, 1]) A.b('pan', .10, 2.10, .022, s * .335, 1.25, z + q * .089, .006); A.b('frotte', .004, 2.04, .11, s * .3555, 1.25, z, .001); A.b('panR', .012, .62, .12, s * .3985, 1.05, z, .002); A.b('stop', .035, .16, .012, s * .335, 2.12, z + .106, .004); for (let k = 0; k < 6; k++) boulon(A, s * .3965, .52 + k * .32, z - .06, 'x', .012); A.p('pan', [[z - .30, .42], [z - .08, .42], [z - .08, .98], [z - .13, .98]], .02, s * .385, .004, 1); }
-    A.b('pan', .79, .10, .20, 0, 2.30, z, .012); A.b('pan', .79, .07, .20, 0, .235, z, .012); A.b('pan', .72, .16, .03, 0, 1.70, z - .10, .008); A.b('pan', .72, .16, .03, 0, .75, z - .10, .008); for (const s of [-1, 1]) A.b('travail', .13, .06, .05, s * .25, 2.385, z + .02, .012, .35); A.b('noir', .58, .025, .06, 0, 2.375, z, .004); G.add(A.fin(M, { h: .5 })); poser(G, texte('PANIER 22,5 T', .56, .085, { c: '#fff' }), 0, 2.30, z + .1015, 0); }
+  if (colonne) { const A = new Atelier(), z = Z - .27; for (const s of [-1, 1]) { A.p('mat', [[z - .30, .30], [z + .12, .20], [z + .13, 1.9], [z + .06, 2.36], [z - .10, 2.42], [z - .26, 2.10], [z - .44, 1.15], [z - .42, .62]], .040, s * .385, .008, 2); for (const q of [-1, 1]) A.b('mat', .10, 2.02, .024, s * .325, 1.24, z + q * .089, .006); A.b('frotte', .004, 1.96, .11, s * .3625, 1.24, z, .001); A.c('mat', .085, .05, 'x', s * .415, 2.24, z - .02, 26); A.c('acier', .045, .07, 'x', s * .425, 2.24, z - .02, 20); for (let k = 0; k < 7; k++) boulon(A, s * .4075, .48 + k * .24, z - .10, 'x', .013); A.b('panR', .008, .42, .17, s * .4095, .62, z + .02, .002); A.b('stop', .035, .15, .012, s * .33, 1.92, z + .108, .004); A.p('mat', [[z - .42, .66], [z - .62, .74], [z - .62, 1.0], [z - .43, 1.10]], .05, s * .30, .008, 2); }
+    A.b('mat', .81, .16, .22, 0, 2.31, z - .02, .016); A.b('mat', .81, .10, .30, 0, .245, z - .06, .014); A.b('mat', .74, .20, .03, 0, 1.72, z - .12, .008); A.b('mat', .74, .24, .03, 0, .80, z - .13, .008); for (const s of [-1, 1]) A.b('travail', .13, .06, .05, s * .25, 2.425, z + .06, .012, .35); A.b('noir', .58, .03, .07, 0, 2.395, z + .03, .004); G.add(A.fin(M, { h: .5 })); poser(G, texte('PANIER ' + tonnes + ' T', .56, .09, { c: '#fff' }), 0, 2.31, z + .0915, 0); }
+  else   { const A = new Atelier(), z = Z - .27; for (const s of [-1, 1]) { A.b('pan', .035, 2.10, .20, s * .375, 1.25, z, .008); for (const q of [-1, 1]) A.b('pan', .10, 2.10, .022, s * .335, 1.25, z + q * .089, .006); A.b('frotte', .004, 2.04, .11, s * .3555, 1.25, z, .001); A.b('panR', .012, .62, .12, s * .3985, 1.05, z, .002); A.b('stop', .035, .16, .012, s * .335, 2.12, z + .106, .004); for (let k = 0; k < 6; k++) boulon(A, s * .3965, .52 + k * .32, z - .06, 'x', .012); A.p('pan', [[z - .30, .42], [z - .08, .42], [z - .08, .98], [z - .13, .98]], .02, s * .385, .004, 1); }
+    A.b('pan', .79, .10, .20, 0, 2.30, z, .012); A.b('pan', .79, .07, .20, 0, .235, z, .012); A.b('pan', .72, .16, .03, 0, 1.70, z - .10, .008); A.b('pan', .72, .16, .03, 0, .75, z - .10, .008); for (const s of [-1, 1]) A.b('travail', .13, .06, .05, s * .25, 2.385, z + .02, .012, .35); A.b('noir', .58, .025, .06, 0, 2.375, z, .004); G.add(A.fin(M, { h: .5 })); poser(G, texte('PANIER ' + tonnes + ' T', .56, .085, { c: '#fff' }), 0, 2.30, z + .1015, 0); }
   const vm = [-1, 1].map(s => { const v = verin(M, { R: .046, L: 1.09, Lt: 1.14, m: 'pan', l: .06, oeil: .045, tuyau: 0 }); G.add(v.a, v.b); return { v, s }; });
   // chariot : plaque, galets, chapes de l'axe
   { const A = new Atelier(), z = -.27; A.b('grue', .58, .50, .05, 0, .02, z + .065, .012); for (const s of [-1, 1]) { for (const y of [-.06, .21]) { A.c('acier', .050, .05, 'x', s * .312, y, z, 26); A.c('pan', .024, .07, 'x', s * .305, y, z, 18); } A.b('grue', .04, .46, .13, s * .268, .02, z, .010); A.p('grue', [[-.205, -.24], [-.205, .22], [-.09, .20], [.062, .085], [.088, 0], [.062, -.085], [.02, -.13], [.13, -.20], [.10, -.262], [-.05, -.27]], .036, s * .232, .008, 2); A.c('grue', .098, .058, 'x', s * .238, 0, 0, 32); A.c('acier', .056, .022, 'x', s * .272, 0, 0, 26); for (let k = 0; k < 4; k++) { const q = (k + .5) / 4 * 2 * PI; boulon(A, s * .286, Math.cos(q) * .036, Math.sin(q) * .036, 'x', .007); } A.c('laiton', .007, .022, 'x', s * .290, 0, 0, 8); for (const q of [-1, 1]) A.b('grue', .014, .095, .13, s * .12 + q * .040, -.150, z - .005, .004); A.c('acier', .021, .115, 'x', s * .12, -.155, z - .022, 18); for (const y of [-.14, .16]) boulon(A, s * .20, y, z + .092, 'z', .013); }

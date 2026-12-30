@@ -1,6 +1,5 @@
 // Dépannage Poids Lourds : les camions, construits pièce par pièce. Aucune marque réelle.
 import * as THREE from './three.module.min.js';
-import { GEO, SPEC, CLIENTS } from './depanneuse.js';
 import { DEG, clamp } from './phys.js';
 import { LOIN } from './ombre.js';
 const V3 = THREE.Vector3, M4 = THREE.Matrix4, PI = Math.PI;
@@ -95,7 +94,6 @@ function rideau(A, s, z, y, w, h, m = 'caisse') { const x = s * 1.252; A.b('plas
 function trappe(A, s, z, y, w, h) { const x = s * 1.2545; for (const [a, b, c, d] of [[0, h / 2, .009, w], [0, -h / 2, .009, w], [w / 2, 0, h, .009], [-w / 2, 0, h, .009]]) A.b('plast', .005, c, d, x, y + b, z + a, .001); A.b('laque', .02, .08, .12, x, y - h * .12, z, .012); A.b('chrome', .012, .02, .08, x + s * .01, y - h * .12, z, .004); }
 export function chaine(A, x, y, z, L, m = 'acier') { for (let i = 0; i * .07 < L; i++) A.geo(m, new THREE.TorusGeometry(.028, .009, 5, 9), x, y - i * .07, z, 0, i % 2 ? PI / 2 : 0, 0); }
 export const manille = (A, m, x, y, z, r = .06, rx = 0, ry = 0) => { A.geo(m, new THREE.TorusGeometry(r, r * .28, 8, 18), x, y, z, rx, ry, 0); };
-const ZT = GEO.tour[2];
 const X = new V3(1, 0, 0), BAS = new V3(0, -1, 0);
 
 /* Crochet de treuil avec sa boule et son linguet */

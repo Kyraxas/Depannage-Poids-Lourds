@@ -53,7 +53,7 @@ export function creer() {
   // l'ensemble garé sous la neige : ses volumes ne comptent que par ce temps
   S.neige = [B(3.2, 1.5, 1.2, NEIGE.x + 4.6, 1.6, NEIGE.z), B(5.15, 2, 1.35, NEIGE.x - 2.9, 2.05, NEIGE.z)]; S.neige.forEach(c => c.setEnabled(false));
   // conteneurs et pile de pneus contre le hangar
-  S.boites = [[-31, 0, -34, 0, 0x2d5f7a], [-31, 0, -30.8, 0, 0x8c3b22], [-31, 2.6, -33.9, .03, 0x5d6b38]]; for (const [x, y, z, a] of S.boites) B(3.03, 1.3, 1.22, x, y + 1.3, z, a); B(1.2, .8, 1.2, 22, .8, -33);
+  S.boites = [[-31, 0, -34, 0, 0x2d5f7a], [-31, 0, -30.8, 0, 0x8c3b22], [-31, 2.6, -33.9, .03, 0x5d6b38]]; for (const [x, y, z, a] of S.boites) B(3.03, 1.3, 1.22, x, y + 1.3, z, a); B(1.2, .8, 1.2, 22, .8, -33); B(1.3, 1.05, .3, -13.2, 1.05, z0 + .55); B(.85, .6, .35, -10.85, .6, z0 + .6);
   // cônes, légers, qu'on peut renverser
   S.cones = []; const cone = (x, z) => { const b = W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(x, hauteur(x, z) + .02, z).setLinearDamping(.3).setAngularDamping(.6)); W.createCollider(RAPIER.ColliderDesc.cylinder(.03, .2).setTranslation(0, .03, 0).setMass(4).setFriction(.8).setCollisionGroups(S.groupes('charge')), b); W.createCollider(RAPIER.ColliderDesc.cone(.34, .14).setTranslation(0, .4, 0).setMass(1.2).setFriction(.5).setCollisionGroups(S.groupes('charge')), b); S.cones.push(b); };
   for (let i = 0; i < 6; i++) cone(-20 + i * 8, 14); for (const [x, z] of [[62, 47.2], [66, 48.4], [70, 49.8], [74, 51.4], [104, 47], [104, 50], [104, 53]]) cone(x, z);

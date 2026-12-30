@@ -1,9 +1,9 @@
 {
- "numero": 12,
- "version": "0.3.9",
+ "numero": 13,
+ "version": "0.4.0",
  "date": "2026-12-30",
  "notes": [
-  "Feux du garde-boue retirés sur le porteur"
+  "Trois camions, vrai menu, touches modifiables, sauvegardes, atelier peinture"
  ],
  "web": [
   {
@@ -18,8 +18,13 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "2bb0c53b9e5da510305a5635bf49353a5df4a4ae6f96ff99fbe651710f9ab9c0",
-   "taille": 32748
+   "sha256": "988e0241ac911312162eb5b8dc8f77422685e2c8a650c1d3c10a054db8f102a5",
+   "taille": 33395
+  },
+  {
+   "nom": "commandes.js",
+   "sha256": "d27eef2d4dc3a26a0b4acb99965638f74154a94afeee02b04283b5c3c1c8f585",
+   "taille": 5875
   },
   {
    "nom": "cond6.woff2",
@@ -38,18 +43,28 @@
   },
   {
    "nom": "decor.js",
-   "sha256": "e1bbe320f6e84370218aa40d34aceb7456bd40a8f805ee51638bdc98eedcb5a3",
-   "taille": 40427
+   "sha256": "c8e48730c369a959381c7d42a38ed981ae543e9bb0496143e802edbb9aa9728c",
+   "taille": 42300
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "555915d6267eb104e45568e83a610cc7ec560f30eb1a5ccb381cd1893956212c",
-   "taille": 26186
+   "sha256": "18f1b5e1e58e387d4de745844c894a0cf0a2109f4ab256bef4649cadb04755e3",
+   "taille": 26830
   },
   {
    "nom": "equipement.js",
-   "sha256": "d3688a617fb18dd69b51765382c0bf17893e69b4d9ff24fa4707ab4e28de9ced",
-   "taille": 19403
+   "sha256": "aa8e7277a45222fe920ee746d8cf5dd066bf3ebd504afcf728a52c1d2e76c14b",
+   "taille": 23110
+  },
+  {
+   "nom": "fige.js",
+   "sha256": "e8b2eb1cafe709a6b27eec06fc2e3af2529c5307f48cb6f91363cba557ad30ef",
+   "taille": 3481
+  },
+  {
+   "nom": "flechefixe.js",
+   "sha256": "d59592c03a189e85fb0208fd940c4ca7fac44d88926c4447dfe2b5f3ead60a2d",
+   "taille": 26729
   },
   {
    "nom": "foret.js",
@@ -63,13 +78,13 @@
   },
   {
    "nom": "index.html",
-   "sha256": "01d658b33566e077ba24e9d77d80cd5da16b7fb31e96b99a67b91cc5ff3bd95a",
-   "taille": 14550
+   "sha256": "20ef7ee8f9f1fdb341bf0ba89e929e280227e97c15dad6dd9d1d1b51757e1878",
+   "taille": 15345
   },
   {
    "nom": "jeu.js",
-   "sha256": "658804ba9a8aaee2b8989824c2a7369cba8f16bc0a60954bfd305834144ff4b3",
-   "taille": 51113
+   "sha256": "3023a57d80c4c08f6a22ac98fcd0e5117895e4625f7029ae31622cc1b180b2c3",
+   "taille": 56403
   },
   {
    "nom": "lanceur.html",
@@ -472,6 +487,16 @@
    "taille": 844246
   },
   {
+   "nom": "m/cabines.bin",
+   "sha256": "fab869f8445307a894c9426a02d50a1cd3e10551ce404ac35e9570285c9ab14a",
+   "taille": 512088
+  },
+  {
+   "nom": "m/cabines.json",
+   "sha256": "c589c004fec4e55f1c65e75bb03b3c1c4ef7681e8b5c1b2078133c61ba8c6d50",
+   "taille": 471
+  },
+  {
    "nom": "m/camion.bin",
    "sha256": "ba306a8ac33c672b83e58c628cb99504f19f61668e23db5ddf7f8b6a6d68fdbe",
    "taille": 15184272
@@ -777,14 +802,19 @@
    "taille": 5287
   },
   {
+   "nom": "menu.js",
+   "sha256": "ebe061f925c12c6c8b9ebd43fab4d4f7ae058ec9d34aabe7d6286c545a5525dc",
+   "taille": 10081
+  },
+  {
    "nom": "modeles.js",
-   "sha256": "69623fbbb4ed3b38fca4072277f6a37c96ef2147ab81b90686870c9ac91ad4e8",
-   "taille": 25806
+   "sha256": "4f2397c860851be2a684312953c4539b8c66d77e936f01d492a65c3a3bc180d1",
+   "taille": 25728
   },
   {
    "nom": "monde.js",
-   "sha256": "7584fd280071518c56a376090028823ebf743a19ef0d11c2f59269dbc2729c87",
-   "taille": 9280
+   "sha256": "75a2e0cd76157ac8b6d7dccb779cb3230b5caecb20a74b51fabfd5b915447151",
+   "taille": 9359
   },
   {
    "nom": "ombre.js",
@@ -807,25 +837,35 @@
    "taille": 2059590
   },
   {
+   "nom": "sauve.js",
+   "sha256": "aa0d80dfa57030b6191baf8e89cfd81749651a95c4b2d4cd85b0331cdc839d3b",
+   "taille": 4281
+  },
+  {
    "nom": "son.js",
    "sha256": "de6e9237456f2e2663d111f2ed72844c13dfcfcbb78d93103c600747ca37184f",
    "taille": 7270
   },
   {
    "nom": "telecommande.js",
-   "sha256": "cf5e337ab8ee2d6d512132fd20b0e8a89bf56b8b4abbb4a99957f4399f04a3da",
-   "taille": 12110
+   "sha256": "447dd44c53e1abe3acd404f7ba21da27fe6eae0c24163c5425ec0c7fa2c431f1",
+   "taille": 12170
   },
   {
    "nom": "three.module.min.js",
    "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
    "taille": 691648
+  },
+  {
+   "nom": "vehicules.js",
+   "sha256": "38556a6da12635263d69d0c3c9b3c8f48c172edf15abdfd052cc9683e65c1234",
+   "taille": 4671
   }
  ],
  "exe": {
-  "build": 4,
-  "sha256": "64dc591bc1f7ad1737248030fd984c5a74ed88ff494962eb111cbc9ecf68d10f",
-  "taille": 4961088,
-  "source": "9ba45dddda9f68408fae9d42e7909d38b8046140856ae94f4e76f4ce72828f21"
+  "build": 5,
+  "sha256": "c4bc4cc92cfa52fe22b0496c5496854ae6cbcca26d6e08341e8ce5bb0b5882ce",
+  "taille": 4990903,
+  "source": "176f2a988daef0f88a2398efa94a41be8bcfb57277a279ba8ebd90a6d6c43ccc"
  }
 }

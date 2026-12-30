@@ -34,10 +34,17 @@ dl{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}dl di
 #agir{left:50%;bottom:24%;transform:translateX(-50%);padding:9px 16px;font-size:18px;white-space:nowrap}#agir kbd{margin-right:9px;font-size:17px;line-height:26px}
 #msg{left:50%;top:13%;transform:translateX(-50%);max-width:680px;padding:10px 20px;font:600 23px/1.25 Condense;text-align:center;text-wrap:balance}#msg.non{background:#a5161ced}#msg.bien{background:#24703aee}
 #pip{left:50%;top:20px;transform:translateX(-50%);width:400px;height:225px;border-radius:6px;box-shadow:0 0 0 4px #1c1f21}
-#menu{position:fixed;inset:0 auto 0 0;width:min(500px,100%);padding:36px 38px 30px 62px;overflow:auto;scrollbar-width:thin;background:#c3161c;display:flex;flex-direction:column;gap:20px;zoom:var(--k)}#menu::before{content:'';position:fixed;left:0;top:0;bottom:0;width:28px;background:repeating-linear-gradient(-45deg,#fff 0 26px,#a10f14 26px 52px)}
-#menu h1{font-size:62px;font-weight:700;line-height:.92}#menu>p{margin:0;max-width:36ch}#jouer{min-height:70px;border:0;border-radius:6px;background:#fff;color:#a10f14;font:700 38px/1 Condense;cursor:pointer}#jouer:hover{background:#ffe9e6}
-#menu fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}#menu label,.rang{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}.opt{display:flex;gap:6px;flex-wrap:wrap}.opt button{min-height:38px;padding:4px 15px;border:0;border-radius:4px;background:#00000038;cursor:pointer;font-weight:600}.opt button:hover{background:#0005}.opt [aria-pressed=true]{background:#fff;color:#a10f14}.opt .pastille{width:34px;min-height:34px;padding:0;background:var(--c)!important;box-shadow:inset 0 0 0 2px #ffffff80}.opt .pastille[aria-pressed=true]{box-shadow:0 0 0 3px #c3161c,0 0 0 6px #fff}
-input[type=range]{width:100%;height:30px;accent-color:#fff}.bas{display:flex;gap:8px;flex-wrap:wrap}.bas button{min-height:42px;padding:6px 16px;border:0;border-radius:4px;background:#00000038;cursor:pointer;font-weight:600}.bas button:hover{background:#0005}:focus-visible{outline:3px solid #fff;outline-offset:2px}#qNote{margin:0;font-size:15px}
+#menu{position:fixed;inset:0 auto 0 0;width:min(560px,100%);background:#c3161c;zoom:var(--k)}#menu::before{content:'';position:absolute;left:0;top:0;bottom:0;width:28px;background:repeating-linear-gradient(-45deg,#fff 0 26px,#a10f14 26px 52px)}
+#menuC{position:absolute;inset:0 0 0 28px;padding:34px 36px 30px;overflow:auto;scrollbar-width:thin;scrollbar-color:#fff8 #0000;display:flex;flex-direction:column;gap:18px}#menuC>*{flex:none}
+#menu h1{font-size:62px;font-weight:700;line-height:.92;margin-bottom:6px}#menu h2{font-size:42px;font-weight:700}#menu h3{margin:0;font:600 22px/1.15 Condense,'Arial Narrow',sans-serif}#menu p{margin:0;max-width:52ch}#menu .petit{font-size:15px;color:#ffe3e1}#menu header{display:flex;align-items:center;gap:16px;position:sticky;top:-34px;margin:-34px -36px 0;padding:26px 36px 14px;background:#c3161c;z-index:2}
+#menu button{border:0;border-radius:4px;background:#00000038;cursor:pointer;font-weight:600;min-height:40px;padding:6px 16px}#menu button:hover{background:#0006}#menu .jouer{min-height:72px;border-radius:6px;background:#fff;color:#a10f14;font:700 40px/1 Condense}#menu .jouer:hover{background:#ffe9e6}#menu .jouer+.petit{margin-top:-8px}
+#menu nav{display:grid;gap:7px}#menu nav button{min-height:50px;text-align:left;padding:8px 18px;font:600 24px/1.1 Condense}
+#menu fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}#menu fieldset label,.rang{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center}.opt{display:flex;gap:6px;flex-wrap:wrap}#menu .opt [aria-pressed=true]{background:#fff;color:#a10f14}
+#menu ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.fiches li,.places li{background:#0000002e;border-radius:6px;padding:14px 16px;display:grid;gap:9px}.fiches .ici{box-shadow:inset 6px 0 #fff}.fiches p{font-size:15px}.fiches dl{margin:0;gap:2px 20px;font-size:15px}.fiches dl div{border-color:#ffffff30}.fiches dt{color:#ffd9d6}.fiches .etat{font-size:15px}#menu .fiches button{background:#fff;color:#a10f14}#menu .fiches button:hover{background:#ffe9e6}
+.places li{grid-template-columns:1fr auto;align-items:center}.places b{display:block;font:600 21px/1.2 Condense}.places span{font-size:15px;color:#ffe3e1}.act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#menu .touches{gap:0}.touches li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid #ffffff2b}#menu .touches button{min-width:86px;min-height:32px;padding:2px 12px;background:#f4f5f3;color:#17191a;font:600 16px/1.2 Condense}#menu .touches button:hover{background:#ffd9d6}#menu .touches .attend{background:#ffc400!important}#menu .note{background:#00000040;border-radius:4px;padding:8px 12px;font-weight:600}
+.nuances{display:flex;flex-wrap:wrap;gap:10px}#menu .nuances button,.libre{width:46px;height:46px;min-height:0;padding:0;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 2px #ffffff70}#menu .nuances button:hover{background:var(--c);box-shadow:inset 0 0 0 3px #fff}#menu .nuances [aria-pressed=true]{box-shadow:0 0 0 3px #c3161c,0 0 0 6px #fff}.libre{overflow:hidden;display:block;background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}.libre input{width:100%;height:100%;opacity:0;cursor:pointer}
+input[type=range]{width:100%;height:30px;accent-color:#fff}:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #charge0{position:fixed;inset:0;z-index:9;background:#c3161c;display:grid;place-content:center;gap:16px;padding:24px}#charge0::before,#charge0::after{content:'';position:absolute;left:0;right:0;height:34px;background:repeating-linear-gradient(-45deg,#fff 0 32px,#a10f14 32px 64px)}#charge0::before{top:0}#charge0::after{bottom:0}#charge0 h1{font-size:clamp(44px,8vw,96px);font-weight:700;line-height:.9}#charge0 p{margin:0;font-size:18px}#charge0 .jau{background:#0004;height:10px}#chargeB{background:#fff!important;transition:width .2s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #credits{max-width:min(620px,88vw);max-height:84vh;overflow:auto;border:0;border-radius:8px;padding:26px 30px;background:#17191b;color:#eef0f1;font:400 17px/1.5 Barlow,sans-serif}#credits::backdrop{background:#000a}#credits h2{margin:0 0 8px;font:700 32px/1 Condense,sans-serif}#credits ul{margin:0;padding-left:20px}#credits button{margin-top:6px;border:0;border-radius:6px;padding:12px 22px;background:#fff;color:#a10f14;font:600 17px Barlow,sans-serif;cursor:pointer}
@@ -58,7 +65,7 @@ input[type=range]{width:100%;height:30px;accent-color:#fff}.bas{display:flex;gap
     <p id="charge"></p>
   </div>
   <div id="tele" class="bloc" hidden>
-    <div id="onglets"><b data-p="1">1. Grue</b><b data-p="2">2. Stabilisateurs</b><b data-p="3">3. Panier</b></div>
+    <div id="onglets"><b data-p="1">1. Grue</b><b data-p="2" id="ong2">2. Stabilisateurs</b><b data-p="3">3. Panier</b></div>
     <div class="corps"><span id="pdfT">Prise de force coupée</span>
       <div id="p1"><div class="gros"><b id="lmi">0 %</b><span>de la charge permise</span></div><div class="jau"><i id="lmiB"></i></div>
         <dl><div><dt>Charge</dt><dd id="g-charge"></dd></div><div><dt>Permise</dt><dd id="g-cap"></dd></div><div><dt>Portée</dt><dd id="g-ray"></dd></div><div><dt>Angle</dt><dd id="g-ang"></dd></div><div><dt>Flèche</dt><dd id="g-lon"></dd></div><div><dt>Rotation</dt><dd id="g-rot"></dd></div></dl>
@@ -70,25 +77,10 @@ input[type=range]{width:100%;height:30px;accent-color:#fff}.bas{display:flex;gap
   <div id="agir" class="bloc" hidden><kbd id="agirK">E</kbd><span id="agirT"></span></div>
   <div id="msg" class="bloc" role="status" hidden></div>
 </div>
-<div id="menu" hidden>
-  <h1>Dépannage Poids Lourds</h1>
-  <p>Terrain d'essai de la 8x4 : grue rotative de 50 t, deux treuils, quatre stabilisateurs et panier.</p>
-  <button id="jouer">Jouer</button>
-  <fieldset>
-    <div class="rang"><span>Heure</span><div class="opt" id="o-heure"></div></div>
-    <div class="rang"><span>Temps</span><div class="opt" id="o-temps"></div></div>
-    <div class="rang"><span>Camion</span><div class="opt" id="o-coul"></div></div>
-    <div class="rang"><span>Grue</span><div class="opt" id="o-grue"></div></div>
-    <div class="rang"><span>Images</span><div class="opt" id="o-q"></div></div>
-    <p id="qNote" hidden>Les textures, les arbres et les ombres changeront au prochain lancement.</p>
-    <label for="o-son"><span>Son</span><input type="range" id="o-son" min="0" max="1" step=".05"></label>
-    <label for="o-sens"><span>Souris</span><input type="range" id="o-sens" min=".3" max="2.5" step=".1"></label>
-  </fieldset>
-  <div class="bas"><button id="zero">Tout remettre en place</button><button id="plein">Plein écran</button><button id="merci">Crédits</button><button id="quitter">Quitter</button></div>
-</div>
+<div id="menu" hidden><div id="menuC"></div></div>
 <dialog id="credits"><h2>Crédits</h2>
   <p>Modèles 3D, adaptés pour le jeu, licence CC BY 4.0 :</p>
-  <ul><li>Cabine et châssis : <b>Max</b> (« Truck DAF CF 75.310 »)</li><li>Équipement de dépannage : <b>tspielman10</b> (« Vulcan-V70 »)</li><li>Roues : <b>HGowl</b> (« Truck Wheels »)</li><li>Couronne de grue : <b>Valery</b> (« Kalmar DRU450 »)</li><li>Semi-remorque plateau : <b>Arsen Ismailov</b> (« Flatbed Trailer »)</li><li>Camion sous la neige : <b>Stefan Vermeulen</b> (« Truck covered in snow »)</li></ul>
+  <ul><li>Cabine et châssis : <b>Max</b> (« Truck DAF CF 75.310 »)</li><li>Équipement de dépannage : <b>tspielman10</b> (« Vulcan-V70 »)</li><li>Grande cabine : <b>DevPoly3D</b> (« MAN TGX 2010 V8 »)</li><li>Roues : <b>HGowl</b> (« Truck Wheels »)</li><li>Couronne de grue : <b>Valery</b> (« Kalmar DRU450 »)</li><li>Semi-remorque plateau : <b>Arsen Ismailov</b> (« Flatbed Trailer »)</li><li>Camion sous la neige : <b>Stefan Vermeulen</b> (« Truck covered in snow »)</li></ul>
   <p>Photos de sols, de ciels et de feuillages : <b>Poly Haven</b> (CC0). Corps de l'opérateur : <b>MakeHuman</b> (CC0). Trompe : <b>Pierre Sibanarco</b>, LaSonothèque (CC0). Arbres : <b>ez-tree</b> de Daniel Greenheck (MIT). Moteurs : <b>three.js</b> et <b>Rapier</b>.</p>
   <p>Jeu inventé, sans lien avec les marques des modèles d'origine. Créé avec Claude.</p>
   <button id="fermer">Fermer</button></dialog>

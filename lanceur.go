@@ -523,6 +523,45 @@ func (j *jeu) servir(port string, quitter func()) http.Handler {
 			w.WriteHeader(http.StatusNoContent)
 			go j.mettreAJour()
 			return
+		case "/_/parties": // les parties enregistrées, une par fichier, à l'abri d'un nettoyage du navigateur
+			d := filepath.Join(filepath.Dir(j.dossier), "parties")
+			if r.Method == "GET" {
+				t := map[string]json.RawMessage{}
+				l, _ := os.ReadDir(d)
+				for _, f := range l {
+					if n := strings.TrimSuffix(f.Name(), ".json"); n != f.Name() && nomDePartie(n) {
+						if b, err := os.ReadFile(filepath.Join(d, f.Name())); err == nil && json.Valid(b) {
+							t[n] = b
+						}
+					}
+				}
+				b, _ := json.Marshal(t)
+				w.Header().Set("Content-Type", "application/json")
+				w.Write(b)
+				return
+			}
+			n := r.URL.Query().Get("n")
+			if (r.Method != "POST" && r.Method != "DELETE") || r.Header.Get("Origin") != "http://"+hote || !nomDePartie(n) {
+				http.Error(w, "refusé", http.StatusForbidden)
+				return
+			}
+			if r.Method == "DELETE" {
+				os.Remove(filepath.Join(d, n+".json"))
+				w.WriteHeader(http.StatusNoContent)
+				return
+			}
+			b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 2<<20))
+			if err != nil || !json.Valid(b) {
+				http.Error(w, "illisible", http.StatusBadRequest)
+				return
+			}
+			os.MkdirAll(d, 0o755)
+			if ecrire(filepath.Join(d, n+".json"), b) != nil {
+				http.Error(w, "disque", http.StatusInternalServerError)
+				return
+			}
+			w.WriteHeader(http.StatusNoContent)
+			return
 		case "/etat.json":
 			j.mu.RLock()
 			b, _ := json.Marshal(j.e)
@@ -555,6 +594,19 @@ func (j *jeu) servir(port string, quitter func()) http.Handler {
 		}
 		w.Write(d)
 	})
+}
+
+/* Un nom de partie : quelques lettres ou chiffres, rien d'autre. */
+func nomDePartie(n string) bool {
+	if n == "" || len(n) > 12 {
+		return false
+	}
+	for _, c := range n {
+		if (c < 'a' || c > 'z') && (c < '0' || c > '9') {
+			return false
+		}
+	}
+	return true
 }
 
 func (j *jeu) vivant() bool {

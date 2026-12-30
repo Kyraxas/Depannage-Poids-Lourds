@@ -18,6 +18,8 @@ allégés, repeints, et leurs logos retirés.
 - « Truck covered in snow », par Stefan Vermeulen (Sketchfab) : camion
   garé au dépôt quand il neige.
   https://sketchfab.com/3d-models/truck-covered-in-snow-acef5e5d307348629217ddafe0f1dabf
+- « MAN TGX 2010 V8 – High-Detail Semi-Truck », par DevPoly3D
+  (Sketchfab) : grande cabine des 8x4 à flèche fixe.
 - « Kalmar DRU450 », par Valery (Fab) : couronne et pignons de la grue.
 
 Le jeu n'a aucun lien avec les marques des modèles d'origine.
