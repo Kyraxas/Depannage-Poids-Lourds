@@ -1,0 +1,29 @@
+DÉPANNAGE POIDS LOURDS
+======================
+
+LANCER LE JEU
+Extrais d'abord le zip (clic droit, « Extraire tout »), puis double-clique
+sur « Depannage Poids Lourds.exe » et sur « Jouer ». Il faut Windows 10 ou 11
+(64 bits) et de préférence une vraie carte graphique.
+
+Au premier lancement, Windows peut afficher « Windows a protégé votre
+ordinateur », parce que le programme n'a pas de signature payante.
+Clique sur « Informations complémentaires », puis « Exécuter quand même ».
+
+LES MISES À JOUR
+Garde ce programme : au démarrage, il met à jour le jeu et se remplace
+lui-même quand il le faut, depuis
+https://github.com/Kyraxas/Depannage-Poids-Lourds
+Sans Internet, il lance la version que tu as déjà.
+
+POUR COMMENCER
+M démarre le moteur, Espace desserre le frein de parc, Z accélère.
+Pour la grue : arrête-toi, appuie sur 2 puis Z (calage automatique), puis
+sur 1 pour la flèche et les treuils. Tab range la télécommande. À pied, E
+prend un crochet et l'accroche. Les touches s'affichent à l'écran, F1 les
+cache.
+
+ÇA RAME ?
+Échap, puis Images « Normale » ou « Légère », et relance le jeu.
+
+Jeu créé avec Claude. Licences des composants libres : voir LICENCES.txt.

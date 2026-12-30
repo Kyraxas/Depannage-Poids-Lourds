@@ -1,0 +1,103 @@
+{
+ "numero": 1,
+ "version": "0.1",
+ "date": "2026-12-30",
+ "notes": [
+  "Première version : terrain d'essai de la dépanneuse 8x4.",
+  "Conduite, grue rotative, deux treuils, stabilisateurs et panier.",
+  "Trois camions à dépanner, des blocs à lever, et le temps au choix."
+ ],
+ "web": [
+  {
+   "nom": "barlow5.woff2",
+   "sha256": "2bb52fb4fc06f72bb4207d0ef3961530ae27fb9cddbda5581d70b14ba44e3d4e",
+   "taille": 21796
+  },
+  {
+   "nom": "barlow6.woff2",
+   "sha256": "87bea23eaaaeb69ed2a687734cdb54e8dd37f9abd02b19501d744a20e154e77a",
+   "taille": 22724
+  },
+  {
+   "nom": "cond6.woff2",
+   "sha256": "1db1bfc7c7e6edde1d77eadf04a87b4faa074e79a3b3cf8134fa6d1e0553e3a7",
+   "taille": 22264
+  },
+  {
+   "nom": "cond7.woff2",
+   "sha256": "7b0a1a64379e090390b827e6ec2a31d8829e4cba228c5d779184edb73bad8edf",
+   "taille": 22388
+  },
+  {
+   "nom": "couverture.jpg",
+   "sha256": "d566599c6fbdd1452da2c76b7df2e10e41a33b97b40f59f6a1eba322820611d4",
+   "taille": 437288
+  },
+  {
+   "nom": "decor.js",
+   "sha256": "b6585e9e1f3cf64df34b9e23dbd95abdf4c72b433e274961eb5596f28941e1b5",
+   "taille": 34814
+  },
+  {
+   "nom": "depanneuse.js",
+   "sha256": "2550399df00c1bdc7517927fd1cc5ca1f42c3840a469d8d12782acb0b996f87f",
+   "taille": 23282
+  },
+  {
+   "nom": "index.html",
+   "sha256": "fdc1136d1b49a88603bf7c5408dfc42bf956dd8c287ee25233fcf4b1b85afe69",
+   "taille": 12706
+  },
+  {
+   "nom": "jeu.js",
+   "sha256": "a13bbe7eb32406060273910c8d685e42ed83eea61427f14122254c8db4bc37a4",
+   "taille": 43141
+  },
+  {
+   "nom": "lanceur.html",
+   "sha256": "fd100c334db55b6fd3be12ccf2b6811dfb3231230485186904b1a133f818c776",
+   "taille": 6010
+  },
+  {
+   "nom": "modeles.js",
+   "sha256": "5cb7eebd0a9ba415296f845e010fa6a438c4d543703a870a7b2bd15e5f95a022",
+   "taille": 42907
+  },
+  {
+   "nom": "monde.js",
+   "sha256": "c3a91e5925e9a2dcca37ad91aa44ae92ceac36228eff15b0d662edf2c04f67b6",
+   "taille": 9008
+  },
+  {
+   "nom": "phys.js",
+   "sha256": "dafbe136d57c2fcb2f6400c4ca76d0af0516cce1cf9ce8771424e39ef7915281",
+   "taille": 15846
+  },
+  {
+   "nom": "post.js",
+   "sha256": "347b2cd47f9140bb5a806e2da8672bc0036865f751784103bb03fb865b84af22",
+   "taille": 10050
+  },
+  {
+   "nom": "rapier.js",
+   "sha256": "5283e715dfa09351c0bf02fa3f7416e443999455022735c4cb80d2c679a3f399",
+   "taille": 2059590
+  },
+  {
+   "nom": "son.js",
+   "sha256": "3bd756b58d363b4b40683b63e0646c02a3bbefecf0d7590830579fc32b739cb2",
+   "taille": 6621
+  },
+  {
+   "nom": "three.module.min.js",
+   "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+   "taille": 691648
+  }
+ ],
+ "exe": {
+  "build": 1,
+  "sha256": "74ebd232d1715016e639bb362d9621fc3234bc33f47dcf4c84527158c77bd642",
+  "taille": 4865973,
+  "source": "c50dcda60a06f23a28e80ee684a597ff51db80bfba886dea5fe0faf2caa11e65"
+ }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dépannage Poids Lourds</title>
+<meta name="claude:search" content="Jeu de simulation en 3D dans le navigateur, sur ordinateur : on conduit une dépanneuse poids lourd 8x4 avec grue rotative à 360 degrés, deux treuils, quatre stabilisateurs et un panier de remorquage. Terrain d'essai avec physique réaliste : camion couché à relever, tracteur au fossé, blocs de béton à lever, pluie, neige et nuit. Simulateur de dépannage, rotator, grue.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Condense;src:url(cond6.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Condense;src:url(cond7.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Barlow;src:url(barlow5.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Barlow;src:url(barlow6.woff2) format('woff2');font-weight:600}
+:root{--rouge:#d11f25;--fond:#1c1f21e8;--ligne:#ffffff24;--ink:#f4f5f3;--doux:#b9bfc1;--ok:#5fc46a;--jaune:#f2c230;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fa3b3;color:var(--ink);font:500 16px/1.4 Barlow,'Segoe UI',sans-serif;user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+button,input{font:inherit;color:inherit}h1,h2{margin:0;font-family:Condense,'Arial Narrow',sans-serif;line-height:1.05}
+kbd{display:inline-block;min-width:24px;padding:0 6px;border-radius:4px;background:#f4f5f3;color:#17191a;font:600 14px/22px Condense,sans-serif;text-align:center}
+#hud>*{position:fixed;zoom:var(--k)}.bloc{background:var(--fond);border-radius:6px;padding:14px 16px}
+.jau{height:8px;border-radius:2px;background:#0008;overflow:hidden}.jau i{display:block;height:100%;width:0;background:var(--ink)}.jau i.rouge{background:var(--rouge)}.jau i.jaune{background:var(--jaune)}.jau i#lmiB,.jau i#qB{background:var(--ok)}.jau i#lmiB.jaune,.jau i#qB.jaune{background:var(--jaune)}.jau i#lmiB.rouge,.jau i#qB.rouge{background:var(--rouge)}
+#volant{left:20px;bottom:20px;width:380px}#volant .haut{display:flex;align-items:flex-end;gap:14px;margin-bottom:10px}#vit{font:700 84px/.8 Condense}#volant .haut span{color:var(--doux)}#rap{margin-left:auto;font:700 52px/.85 Condense;min-width:62px;text-align:center;padding:9px 8px 5px;border-radius:4px;background:#0007}
+.ligne{display:grid;grid-template-columns:62px 1fr 92px;gap:10px;align-items:center;margin-top:7px;font-size:15px}.ligne b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#tem{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#tem span{padding:2px 8px;border-radius:3px;background:#0006;color:#80878a;font:600 14px/1.45 Condense}#tem .on{background:var(--ink);color:#17191a}#t-parc.on,#t-abs.on{background:var(--rouge)!important;color:#fff!important}#t-pdf.on{background:var(--jaune)!important}#charge:empty{display:none}#charge{margin:10px 0 0;font-size:15px}
+#tele{right:20px;bottom:20px;width:400px;padding:0;overflow:hidden}#onglets{display:grid;grid-template-columns:repeat(3,1fr);background:#0006}#onglets b{padding:10px 6px 8px;text-align:center;font:600 18px/1.1 Condense;color:var(--doux);border-bottom:4px solid #0000}#onglets b.on{color:#fff;border-color:var(--rouge)}#tele .corps{padding:14px 16px 16px}
+#pdfT{display:inline-block;margin-bottom:10px;padding:2px 9px;border-radius:3px;background:var(--rouge);font:600 15px/1.45 Condense}#pdfT.on{background:var(--jaune);color:#17191a}
+.gros{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}.gros b{font:700 54px/.9 Condense;font-variant-numeric:tabular-nums}.gros span{color:var(--doux)}
+dl{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}dl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ligne);padding:3px 0}dt{color:var(--doux)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.treuils{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.treuils div{background:#0005;border-radius:4px;padding:8px 10px}.treuils b{display:block;font:700 28px/1 Condense}.treuils span{color:var(--doux);font-size:15px}
+#plan{display:grid;grid-template-columns:1fr 96px 1fr;gap:10px 12px;align-items:center}.pied{padding:9px 10px;border-radius:4px;background:#0005;font-size:15px;color:var(--doux)}.pied b{display:block;font:700 26px/1 Condense;color:var(--ink)}.pied.ok{box-shadow:inset 0 -4px var(--ok)}.pied.non{box-shadow:inset 0 -4px var(--rouge)}#cam8{grid-row:1/3;grid-column:2;height:172px;border-radius:9px 9px 4px 4px;background:var(--rouge);position:relative}#cam8::before{content:'';position:absolute;left:8px;right:8px;top:9px;height:20px;border-radius:4px;background:#14181a}#niveau{position:absolute;left:12px;top:62px;width:72px;height:72px;border-radius:50%;background:#dfe9a8;box-shadow:inset 0 0 0 3px #17191a}#niveau::after{content:'';position:absolute;inset:23px;border-radius:50%;border:2px solid #17191a}#bulle{position:absolute;left:25px;top:25px;width:22px;height:22px;border-radius:50%;background:#7d9a2c}#p2 p,#p3 p{margin:10px 0 0;font-size:15px}
+#aide{left:20px;top:20px;padding:12px 14px;display:grid;gap:5px;font-size:15px}#aide div{display:flex;gap:10px;align-items:center}#aide span{display:flex;gap:3px;min-width:104px}
+#essais{right:20px;top:20px;width:310px;font-size:15px}#essais h2{font-size:21px;font-weight:600;margin-bottom:7px}#essais ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}#essais li{padding-left:24px;position:relative;line-height:1.3}#essais li::before{content:'';position:absolute;left:1px;top:3px;width:13px;height:13px;border:2px solid var(--doux);border-radius:3px}#essais li.ok{color:var(--doux)}#essais li.ok::before{background:var(--ok);border-color:var(--ok)}
+#agir{left:50%;bottom:24%;transform:translateX(-50%);padding:9px 16px;font-size:18px;white-space:nowrap}#agir kbd{margin-right:9px;font-size:17px;line-height:26px}
+#msg{left:50%;top:13%;transform:translateX(-50%);max-width:680px;padding:10px 20px;font:600 23px/1.25 Condense;text-align:center;text-wrap:balance}#msg.non{background:#a5161ced}#msg.bien{background:#24703aee}
+#pip{left:50%;top:20px;transform:translateX(-50%);width:400px;height:225px;border-radius:6px;box-shadow:0 0 0 4px #1c1f21}
+#menu{position:fixed;inset:0 auto 0 0;width:min(500px,100%);padding:36px 38px 30px 62px;overflow:auto;scrollbar-width:thin;background:#c3161c;display:flex;flex-direction:column;gap:20px;zoom:var(--k)}#menu::before{content:'';position:fixed;left:0;top:0;bottom:0;width:28px;background:repeating-linear-gradient(-45deg,#fff 0 26px,#a10f14 26px 52px)}
+#menu h1{font-size:62px;font-weight:700;line-height:.92}#menu>p{margin:0;max-width:36ch}#jouer{min-height:70px;border:0;border-radius:6px;background:#fff;color:#a10f14;font:700 38px/1 Condense;cursor:pointer}#jouer:hover{background:#ffe9e6}
+#menu fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}#menu label,.rang{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}.opt{display:flex;gap:6px;flex-wrap:wrap}.opt button{min-height:38px;padding:4px 15px;border:0;border-radius:4px;background:#00000038;cursor:pointer;font-weight:600}.opt button:hover{background:#0005}.opt [aria-pressed=true]{background:#fff;color:#a10f14}.opt .pastille{width:38px;padding:0;background:var(--c)!important;box-shadow:inset 0 0 0 2px #ffffff80}.opt .pastille[aria-pressed=true]{box-shadow:0 0 0 3px #c3161c,0 0 0 6px #fff}
+input[type=range]{width:100%;height:30px;accent-color:#fff}.bas{display:flex;gap:8px;flex-wrap:wrap}.bas button{min-height:42px;padding:6px 16px;border:0;border-radius:4px;background:#00000038;cursor:pointer;font-weight:600}.bas button:hover{background:#0005}:focus-visible{outline:3px solid #fff;outline-offset:2px}#qNote{margin:0;font-size:15px}
+#charge0{position:fixed;inset:0;z-index:9;background:#c3161c;display:grid;place-content:center;gap:16px;padding:24px}#charge0::before,#charge0::after{content:'';position:absolute;left:0;right:0;height:34px;background:repeating-linear-gradient(-45deg,#fff 0 32px,#a10f14 32px 64px)}#charge0::before{top:0}#charge0::after{bottom:0}#charge0 h1{font-size:clamp(44px,8vw,96px);font-weight:700;line-height:.9}#charge0 p{margin:0;font-size:18px}#charge0 .jau{background:#0004;height:10px}#chargeB{background:#fff!important;transition:width .2s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1" aria-label="Vue du jeu"></canvas>
+<div id="hud" hidden>
+  <div id="aide" class="bloc"></div>
+  <div id="essais" class="bloc"></div>
+  <div id="pip" hidden></div>
+  <div id="volant" class="bloc">
+    <div class="haut"><b id="vit">0</b><span>km/h</span><b id="rap">N</b></div>
+    <div class="ligne"><span>Moteur</span><div class="jau"><i id="reg"></i></div><b id="regT">0 tr/min</b></div>
+    <div class="ligne"><span>Air</span><div class="jau"><i id="air"></i></div><b id="airT">0 bar</b></div>
+    <div id="tem"><span id="t-parc">Frein de parc</span><span id="t-pdf">Prise de force</span><span id="t-abs">ABS / ASR</span><span id="t-ral">Ralentisseur</span><span id="t-dif">Différentiels</span><span id="t-feu">Feux</span></div>
+    <p id="charge"></p>
+  </div>
+  <div id="tele" class="bloc" hidden>
+    <div id="onglets"><b data-p="1">1. Grue</b><b data-p="2">2. Stabilisateurs</b><b data-p="3">3. Panier</b></div>
+    <div class="corps"><span id="pdfT">Prise de force coupée</span>
+      <div id="p1"><div class="gros"><b id="lmi">0 %</b><span>de la charge permise</span></div><div class="jau"><i id="lmiB"></i></div>
+        <dl><div><dt>Charge</dt><dd id="g-charge"></dd></div><div><dt>Permise</dt><dd id="g-cap"></dd></div><div><dt>Portée</dt><dd id="g-ray"></dd></div><div><dt>Angle</dt><dd id="g-ang"></dd></div><div><dt>Flèche</dt><dd id="g-lon"></dd></div><div><dt>Rotation</dt><dd id="g-rot"></dd></div></dl>
+        <div class="treuils"><div><span>Treuil 1</span><b id="c0"></b><span id="l0"></span></div><div><span>Treuil 2</span><b id="c1"></b><span id="l1"></span></div></div></div>
+      <div id="p2" hidden><div id="plan"><div class="pied">Avant gauche<b id="s0"></b></div><div id="cam8"><div id="niveau"><i id="bulle"></i></div></div><div class="pied">Avant droit<b id="s1"></b></div><div class="pied">Arrière gauche<b id="s2"></b></div><div class="pied">Arrière droit<b id="s3"></b></div></div><p id="niv"></p><p id="sol"></p></div>
+      <div id="p3" hidden><div class="gros"><b id="q-charge">0 t</b><span>sur les fourches</span></div><div class="jau"><i id="qB"></i></div><dl><div><dt>Permise</dt><dd id="q-cap"></dd></div><div><dt>Sortie</dt><dd id="q-sort"></dd></div><div><dt>Garde au sol</dt><dd id="q-haut"></dd></div></dl><p id="q-etat"></p></div>
+    </div>
+  </div>
+  <div id="agir" class="bloc" hidden><kbd id="agirK">E</kbd><span id="agirT"></span></div>
+  <div id="msg" class="bloc" role="status" hidden></div>
+</div>
+<div id="menu" hidden>
+  <h1>Dépannage Poids Lourds</h1>
+  <p>Terrain d'essai de la 8x4 : grue rotative de 50 t, deux treuils, quatre stabilisateurs et panier.</p>
+  <button id="jouer">Jouer</button>
+  <fieldset>
+    <div class="rang"><span>Heure</span><div class="opt" id="o-heure"></div></div>
+    <div class="rang"><span>Temps</span><div class="opt" id="o-temps"></div></div>
+    <div class="rang"><span>Couleur</span><div class="opt" id="o-coul"></div></div>
+    <div class="rang"><span>Images</span><div class="opt" id="o-q"></div></div>
+    <p id="qNote" hidden>L'herbe et les ombres changeront au prochain lancement.</p>
+    <label for="o-son"><span>Son</span><input type="range" id="o-son" min="0" max="1" step=".05"></label>
+    <label for="o-sens"><span>Souris</span><input type="range" id="o-sens" min=".3" max="2.5" step=".1"></label>
+  </fieldset>
+  <div class="bas"><button id="zero">Tout remettre en place</button><button id="plein">Plein écran</button><button id="quitter">Quitter</button></div>
+</div>
+<div id="charge0"><h1>Dépannage<br>Poids Lourds</h1><div class="jau"><i id="chargeB"></i></div><p id="chargeT">Chargement</p></div>
+<script>addEventListener('error', e => { const t = document.getElementById('chargeT'); if (t && !window.__pret) t.textContent = 'Le jeu n\'a pas pu démarrer : ' + (e.message || 'fichier manquant') + '. Il faut une carte graphique avec WebGL 2.'; }); addEventListener('unhandledrejection', e => { const t = document.getElementById('chargeT'); if (t && !window.__pret) t.textContent = 'Le jeu n\'a pas pu démarrer : ' + (e.reason?.message || e.reason); });</script>
+<script type="module" src="jeu.js"></script>
+</body>
+</html>

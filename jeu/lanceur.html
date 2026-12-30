@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dépannage Poids Lourds</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Condense;src:url(cond6.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Condense;src:url(cond7.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Barlow;src:url(barlow5.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Barlow;src:url(barlow6.woff2) format('woff2');font-weight:600}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#c3161c;color:#fff;font:500 17px/1.45 Barlow,'Segoe UI',sans-serif;user-select:none}
+#fond{position:fixed;inset:0;background:url(couverture.jpg) 70% 50%/cover}
+main{position:fixed;inset:0 auto 0 0;width:min(500px,100%);padding:44px 38px 34px 70px;background:#c3161c;display:flex;flex-direction:column;gap:22px;overflow:auto;zoom:var(--k);scrollbar-width:thin}
+main::before{content:'';position:fixed;left:0;top:0;bottom:0;width:32px;background:repeating-linear-gradient(-45deg,#fff 0 28px,#a10f14 28px 56px)}
+h1{margin:0;font:700 76px/.9 Condense,'Arial Narrow',sans-serif}h2{margin:0 0 8px;font:600 25px/1.1 Condense,sans-serif}ul{margin:0;padding:0 0 0 20px;display:grid;gap:6px}
+#bas{margin-top:auto;display:grid;gap:12px}#etat{margin:0}#barre{height:10px;border-radius:2px;background:#0004;overflow:hidden}#barre i{display:block;height:100%;width:0;background:#fff;transition:width .25s}#barre.va i{width:35%;animation:va 1.2s ease-in-out infinite alternate}@keyframes va{to{transform:translateX(186%)}}
+button{min-height:50px;border:0;border-radius:6px;background:#00000038;color:#fff;font:600 18px/1.2 Barlow,sans-serif;padding:10px 18px;cursor:pointer;text-align:left}button:hover{background:#0005}#jouer{min-height:78px;background:#fff;color:#a10f14;font:700 42px/1 Condense,sans-serif}#jouer:hover{background:#ffe9e6}#jouer:disabled{opacity:.45;cursor:default;background:#fff}
+#sans{background:none;text-decoration:underline;min-height:0;padding:2px 0}:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#barre.va i{animation:none}#barre i{transition:none}}
+</style>
+<script>/* L'affichage suit la taille de la fenêtre */ const taille = () => { const w = innerWidth, h = innerHeight; document.documentElement.style.setProperty('--k', (w && h ? Math.max(.4, Math.min(1.2, h / 860, w / 1200)) : 1).toFixed(4)); }; taille(); addEventListener('resize', taille);</script>
+</head>
+<body>
+<div id="fond"></div>
+<main>
+  <h1>Dépannage Poids Lourds</h1>
+  <section><h2 id="nt">Nouveautés</h2><ul id="notes"></ul></section>
+  <div id="bas">
+    <p id="etat" role="status">Recherche d'une mise à jour</p>
+    <div id="barre" class="va" role="progressbar" aria-label="Mise à jour" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <button id="jouer" disabled>Jouer</button>
+    <button id="sans" hidden>Jouer sans attendre la mise à jour</button>
+    <button id="quitter">Quitter</button>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), t0 = performance.now(); let fini = false, vu = '', page;
+const natif = m => { try { if (window.chrome?.webview) { window.chrome.webview.postMessage(m); return true; } } catch { } if (m === 'full') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => { }); return true; } fetch('/_/quitter', { method: 'POST' }).catch(() => window.close()); return true; };
+const partir = () => { if (fini) return; fini = true; $('jouer').disabled = true; $('jouer').textContent = 'En route'; location.replace('index.html'); };
+setInterval(() => fetch('etat.json', { cache: 'no-store' }).catch(() => { }), 4000);
+$('jouer').onclick = $('sans').onclick = partir; $('quitter').onclick = () => natif('quit');
+addEventListener('keydown', e => { if (e.code === 'F11') { e.preventDefault(); natif('full'); } });
+const libre = () => { if ($('jouer').disabled) { $('jouer').disabled = false; $('jouer').focus({ preventScroll: true }); } };
+function montre(e) {
+  if (page === undefined) page = e.page; else if (e.page !== page && !e.relance) { location.reload(); return true; }
+  const c = e.version + (e.notes || []).join(); if (c !== vu) { vu = c; $('nt').textContent = 'Nouveautés de la version ' + e.version; $('notes').textContent = ''; for (const n of e.notes || []) { const l = document.createElement('li'); l.textContent = n; $('notes').append(l); } }
+  const b = $('barre'), charge = e.phase === 'charge'; b.classList.toggle('va', e.phase === 'cherche'); b.hidden = !charge && e.phase !== 'cherche'; b.setAttribute('aria-valuenow', e.pct); b.firstElementChild.style.width = charge ? e.pct + '%' : ''; $('sans').hidden = !(charge && !e.relance && performance.now() - t0 > 6000);
+  $('etat').textContent = e.phase === 'cherche' ? 'Recherche d\'une mise à jour' : e.relance ? 'Nouveau lanceur installé, il redémarre tout seul' : charge ? 'Mise à jour ' + e.version + ' : ' + e.pct + ' % sur ' + e.mo + ' Mo' : e.phase === 'pret' ? (e.avant ? 'Mise à jour installée. Version ' : 'Le jeu est à jour. Version ') + e.version + (e.coince ? '. Pour que le lanceur se mette à jour aussi, sors-le du zip.' : '') : e.phase === 'horsligne' ? 'Pas de mise à jour trouvée. Version ' + e.version : 'La mise à jour n\'a pas marché, elle reprendra au prochain démarrage. Version ' + e.version;
+  if (e.phase !== 'cherche' && !charge) { libre(); return false; } return true;
+}
+(async () => { let rate = 0; for (; !fini;) { try { const r = await fetch('etat.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; if (!montre(await r.json())) break; rate = 0; } catch { if (++rate > 8) { $('etat').textContent = 'Prêt à jouer.'; $('barre').hidden = true; libre(); break; } } await new Promise(r => setTimeout(r, 160)); } })();
+</script>
+</body>
+</html>

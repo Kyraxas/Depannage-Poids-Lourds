@@ -1,0 +1,49 @@
+# Dépannage Poids Lourds
+
+Un simulateur de dépannage poids lourds en 3D : une dépanneuse 8x4 avec grue rotative, deux treuils, quatre stabilisateurs et un panier. Cette première version est un terrain d'essai, pour régler la physique avant les missions.
+
+![Relevage d'un porteur couché sur la nationale](images/relevage.jpg)
+
+## Installer
+
+1. Télécharge **[Depannage-Poids-Lourds-Windows.zip](https://github.com/Kyraxas/Depannage-Poids-Lourds/raw/main/Depannage-Poids-Lourds-Windows.zip)**.
+2. Fais un clic droit dessus, puis « Extraire tout ».
+3. Lance `Depannage Poids Lourds.exe` et clique sur « Jouer ».
+
+Tu ne télécharges le jeu qu'une fois. À chaque démarrage, le launcher cherche les nouveautés ici, sur GitHub, et met à jour le jeu et lui-même. Il fonctionne aussi sans Internet.
+
+Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique. Si Windows affiche « Windows a protégé votre ordinateur », c'est parce que le jeu n'est pas signé : clique sur « Informations complémentaires », puis « Exécuter quand même ».
+
+## Ce qui est simulé
+
+- **Le camion :** 31 t, 8 roues avec suspension et adhérence propres, deux essieux directeurs, moteur de 770 ch et 3700 Nm, boîte robotisée 14 rapports, ralentisseur, freins à air, ABS, antipatinage, blocage de différentiels.
+- **La grue :** flèche de 6,2 à 12,5 m, rotation complète, angle jusqu'à 66°, 50 t rentrée et 5,9 à 12,5 t sortie, limiteur de charge. Sans calage, le camion bascule pour de vrai.
+- **Les treuils :** deux câbles de 60 m tirant 22,5 t. À pied, tu prends le crochet et tu vas l'accrocher où tu veux.
+- **Les stabilisateurs :** réglables un par un ou calage automatique, charge affichée sur chaque patin, plaques pour les sols mous.
+- **Le panier :** 22,5 t rentré, 5,6 t sorti. Sans l'air branché, les roues du camion remorqué restent bloquées.
+- **Le temps :** sec, pluie ou neige, de jour, le soir ou la nuit. L'adhérence change.
+
+![Vue de la cabine](images/cabine.jpg)
+
+## Commandes
+
+| Où | Touches | Action |
+| --- | --- | --- |
+| Au volant | Z, S, Q, D | accélérer, freiner puis reculer, tourner |
+| | M, Espace, R, B | moteur, frein de parc, ralentisseur, différentiels |
+| | G, L, T, V, K | gyrophares, feux, projecteurs, détresse, trompe |
+| | C, E | cabine ou extérieur, descendre |
+| À pied | Z, Q, S, D, Maj | marcher, courir |
+| | E, Tab, P | agir, télécommande, prise de force |
+| Télécommande | 1, 2, 3 | grue, stabilisateurs, panier |
+
+Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Une manette marche aussi pour conduire.
+
+## Pour modifier le jeu
+
+- `jeu/phys.js` : le moteur physique. `jeu/depanneuse.js` : la dépanneuse et les camions à dépanner. `jeu/monde.js` : le terrain.
+- `jeu/modeles.js`, `jeu/decor.js` : les camions et le paysage. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
+- `lanceur.go` et `fenetre_windows.go` : le launcher Windows et ses mises à jour.
+- `python3 outils/publier.py 0.2 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.
+
+Jeu créé avec Claude. Les licences des composants libres (three.js, Rapier, go-webview2, polices) sont dans `LICENCES.txt`.
