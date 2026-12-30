@@ -28,6 +28,7 @@ Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique.
 ![Vue de la cabine](images/cabine.jpg)
 
 - **Le plateau :** le plancher recule de 2,6 m et bascule jusqu'au sol, un treuil de 3,6 t monte la voiture, quatre sangles la tiennent.
+- **Le porte-engins :** tracteur et semi surbaissée à trois essieux, doubles rampes hydrauliques, treuil de 12 t, 30 t de charge.
 - **La carrière :** les clients appellent, tu choisis l'intervention, tu es payé selon l'heure, le temps, la rapidité et les dégâts. L'argent sert à acheter des camions, à les améliorer et à construire le dépôt : nettoyeur, cuve, abri, hangar, travée en plus.
 - **La partie :** elle s'enregistre toute seule, avec quatre emplacements en plus. La peinture se change à l'atelier, au fond du hangar.
 

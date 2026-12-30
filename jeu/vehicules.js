@@ -61,4 +61,15 @@ export const FICHES = {
     spec: { m: 4700, com: [0, .8, 0], I: [1.15e4, 1.2e4, 2.6e3], groupe: 'camion', trainee: 4.6, roues: [[-.87, -2.2, 1, 0, 1250], [.87, -2.2, 1, 0, 1250], [-.80, 2.0, 0, 1, 1500], [.80, 2.0, 0, 1, 1500]].map(([x, z, dir, mot, N]) => ({ x, z, R: .354, N0: N * G, dir, mot: !!mot, dbl: !!mot, f: .09, Iw: mot ? 4.4 : 2.3 })),
       boites: [[.95, .16, 3.4, 0, .62, .35], [.98, .82, .95, 0, 1.24, -1.95]] },
   },
+  porte: {
+    id: 'porte', nom: 'Tracteur et porte-engins 3 essieux', court: 'Porte-engins', texte: 'Semi surbaissée avec col de cygne et doubles rampes hydrauliques. Pour les engins de chantier et les camions qui ne roulent plus.', prix: 118000, coul: 0xb3141a, grue: 0xb3141a, essieux: '4x2 + 3', dz: 2, cuve: 700, charge: 30,
+    carac: [['Plancher', '8,6 m'], ['Charge utile', '30 t'], ['Treuil', '12 t'], ['Longueur', '17 m']],
+    geo: { fixe: true, pieds: [], repos: 0 }, masses: { m0: 7900, c0: [0, .98, -.75] }, treuil: 12000, e1: -2, piv: 1.775, pont: 2.95, moteur: 1.0, freins: [20000, 21000], sellette: [0, 1.22, 1.22],
+    spec: { m: 7900, com: [0, .98, -.75], I: [2.1e4, 2.2e4, 6.6e3], groupe: 'camion', trainee: 7.6, roues: [...[-1.04, 1.04].map(x => roue(x, -2, 1, false, 2850)), ...[-.93, .93].map(x => roue(x, 1.775, 0, true, 3300))], boites: [[1.05, .20, 2.75, 0, .92, -.30], [1.22, 1.35, 1.1, 0, 2.3, -2.4]] },
+    remorque: {
+      geo: { y: .90, l: 1.27, z0: -5.15, z1: 3.15, yc: 1.48, c0: -10.35, c1: -6.35, pivot: [0, 1.22, -9.35], r: [.38, 1.24], lr: 3.55, leve: -88 * DEG, basse: 17 * DEG },
+      spec: { m: 10400, com: [0, .72, -2.1], I: [1.35e5, 1.4e5, 8.8e3], groupe: 'charge', trainee: 1.2, fr: .5, roues: [.9, 2.25, 3.6].flatMap(z => [-1, 1].map(s => ({ x: s * .96, z: z - 2.25, R: .40, N0: 2700 * G, dir: false, mot: true, dbl: true, f: .1, Iw: 14 }))),
+        boites: [[1.25, .13, 4.1, 0, .72, -1.0], [1.25, .10, 1.95, 0, 1.36, -8.35]] },
+    },
+  },
 };

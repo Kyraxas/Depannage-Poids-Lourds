@@ -1,9 +1,9 @@
 {
- "numero": 16,
- "version": "0.6.0",
- "date": "2026-12-30",
+ "numero": 17,
+ "version": "0.7.0",
+ "date": "2026-12-31",
  "notes": [
-  "Plateau coulissant jaune, dix voitures à dépanner, autobus, benne et pompiers"
+  "Tracteur et porte-engins, chargeuse à transporter, départs plus francs"
  ],
  "web": [
   {
@@ -18,18 +18,18 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "54a2827765772b603d8a765c50d6ee6166166e689ced1226cd2f3fa7104ca9f1",
-   "taille": 33572
+   "sha256": "94000e3fa94b318d61a82d1d0fbf79dee1d2eb0885225c90b89f4a2190c3d987",
+   "taille": 33711
   },
   {
    "nom": "carriere.js",
-   "sha256": "c2fa23a4ce51aff0d9a48c20919e145eedd77cf255adc6b60c548f718563233b",
-   "taille": 10507
+   "sha256": "4cae72e43c65ec49e4f476ad57cabcabb616b4db0679b31b990ed77a29dbd7f1",
+   "taille": 11669
   },
   {
    "nom": "clients.js",
-   "sha256": "e3ffaa2f3da6a2877441dd00e45994665666e8847d7fe44f006b9179d711dd85",
-   "taille": 2508
+   "sha256": "2e72a08d222bca2236bbda0822ad60f7db4f51d696d5c12c8efde7dd896c56dd",
+   "taille": 3169
   },
   {
    "nom": "commandes.js",
@@ -58,13 +58,18 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "c28917d37184dfca77805bb466a0912ded63fce4e782a5effaf54a90b9a26450",
-   "taille": 27392
+   "sha256": "098b6ba28c838ee316bdb27f09fc60aa334e0b063415d50d77da858079e52bea",
+   "taille": 27595
   },
   {
    "nom": "depot.js",
    "sha256": "4ccc62d6074ee75c0eea74d40e4297f6c6b9071a1084377a959c70a725df7d13",
    "taille": 23814
+  },
+  {
+   "nom": "engins.js",
+   "sha256": "4ca122feb3b9033fb633d51f4bb590e9f09d90096a839884c94ce3bef7bae20b",
+   "taille": 7986
   },
   {
    "nom": "equipement.js",
@@ -93,18 +98,18 @@
   },
   {
    "nom": "index.html",
-   "sha256": "d6cf7f991be9649152b1a76a27612dc33fcb3eb1a8ce160749a9787a3cbe8871",
-   "taille": 18713
+   "sha256": "3e341145d89890fbe0e0c973c860aff2565b1d09e31d607d67ed83be1f0971ff",
+   "taille": 18723
   },
   {
    "nom": "interventions.js",
-   "sha256": "6fdc701ca384e07c2b318a708b159b4c829a46491c805907077e5acf076f884d",
-   "taille": 7657
+   "sha256": "cc1d423428f1d36632e31613ad966a8696a36031a87ac11c0460cba8ad44d062",
+   "taille": 7664
   },
   {
    "nom": "jeu.js",
-   "sha256": "526c9a6ddc08e570d6df5baa7a7ce41c547cb391014e0d304c28bffa07ba68c4",
-   "taille": 84990
+   "sha256": "131d4453f621daad0cdcbd6cac8fed46d3ddaf5db5f5129fbdb4a803264d203c",
+   "taille": 86062
   },
   {
    "nom": "lanceur.html",
@@ -817,6 +822,16 @@
    "taille": 2890446
   },
   {
+   "nom": "m/tracteur.bin",
+   "sha256": "7470ca94ca07a6e0df64f6ed46ffabcb77ae0324fbefa4d65864aacb53119dc6",
+   "taille": 400848
+  },
+  {
+   "nom": "m/tracteur.json",
+   "sha256": "71db96ecc8321d880c245f0d86d4448cdecb68f487bfefb91bb49f786b7b81a4",
+   "taille": 392
+  },
+  {
    "nom": "m/v_benne.bin",
    "sha256": "7bdfff3364f9cde5d6bbb90a0b83ad5448e3af72525f7ce91c8181917e7671fd",
    "taille": 399084
@@ -1243,13 +1258,23 @@
   },
   {
    "nom": "plateau.js",
-   "sha256": "d0e40b3b06f2a6cab1428baac2ac967f2923fff9b17f67ab5987764229fdcbc2",
-   "taille": 6574
+   "sha256": "0dcb03dae13f2f7d2a25573ed5262477e33ecd6a0915e40b71d5242d6be801dd",
+   "taille": 7062
   },
   {
    "nom": "plateauvue.js",
    "sha256": "e26b1c883136666ff9541e89b05c85ba366a41012c96f26024dc4831a0ed9d72",
    "taille": 15870
+  },
+  {
+   "nom": "porteengins.js",
+   "sha256": "7945288b1bd4edc148f28a62e7a5559fc2d9bbb27c85231c1227ac1928430c5e",
+   "taille": 8847
+  },
+  {
+   "nom": "porteenginsvue.js",
+   "sha256": "2d8633476d3f39fc058df9215a63af6bcdd47eb49a0cd5b79aedca5b85663023",
+   "taille": 13619
   },
   {
    "nom": "post.js",
@@ -1263,8 +1288,8 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "07cea1400fa520392f06400da9ec91c74807eeb0052e0bc7263034b6b72726ca",
-   "taille": 4450
+   "sha256": "fabe4c16589ec7de5a45128563844bb313a500ce1f5ca6f26e7c815fcc03d2af",
+   "taille": 4774
   },
   {
    "nom": "son.js",
@@ -1283,8 +1308,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "5377e6b2624342cc1d0eb8888a499534ae3430a3354be50c06b82c64a9e98b5b",
-   "taille": 8449
+   "sha256": "a2e390a2e574e9e296a70f5a01d73ff47266975d3fe9cf432e672fec738c21e4",
+   "taille": 9937
   },
   {
    "nom": "voitures.js",

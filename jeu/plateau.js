@@ -42,6 +42,9 @@ export class Plateau extends Camion {
     this.charge_ = this.porte ? this.porte.m / 1000 : 0; this.pct = Math.max(this.charge_ / this.f.charge, w.T / this.f.treuil / G); this.hyd += ((on ? clamp(bouge, 0, 1) : 0) - this.hyd) * Math.min(1, dt * 6);
   }
   avant(dt) { this.piloter(dt); this.equipement(dt); }
+  /* pour dessiner le câble, et pour l'écran de la télécommande */
+  ancrage() { const P = this.geo.plat; return { a: this.plan.monde(0, .13, P.z0 + .06), t: this.point(this.tete()), repos: this.plan.monde(0, P.treuil[1] - .02, P.z0 + P.treuil[2] + .22), plans: [this.plan], k: .42 }; }
+  infos() { const p = this.plat; return [['Recul', p.av * this.geo.plat.course, 1, 'm'], ['Bascule', p.inc / DEG, 1, '°'], ['Bout au sol', p.av > .5 ? Math.max(0, this.bout()) : null, 2, 'm']]; }
   /* le bout du plancher s'appuie au sol quand la charge fait descendre l'arrière */
   prepare(dt) { super.prepare(dt); const P = this.geo.plat; this.talons.forEach((t, i) => { t.l = this.plan.local(i ? P.l * .9 : -P.l * .9, 0, P.z1); if (this.plat.av > .3 && this.plat.inc > .05) t.prepare(dt, true); else { t.ap.touche = false; t.ap.n = t.ap.a = t.ap.b = 0; } }); }
   resous() { super.resous(); for (const t of this.talons) t.resous(); }
