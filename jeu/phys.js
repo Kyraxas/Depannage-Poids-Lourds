@@ -152,6 +152,9 @@ export class Cable {
   apres(dt) { const T = this.actif ? this.lam / dt : 0; this.T += (T - this.T) * .06; }
 }
 
+/* couple pur autour d'un axe : résistance et impulsion */
+const tourne = (c, n) => { const J = c.J; return n[0] * (J[0] * n[0] + J[1] * n[1] + J[2] * n[2]) + n[1] * (J[3] * n[0] + J[4] * n[1] + J[5] * n[2]) + n[2] * (J[6] * n[0] + J[7] * n[1] + J[8] * n[2]); };
+const vrille = (c, n, k) => { const J = c.J, w = c.w; w[0] += (J[0] * n[0] + J[1] * n[1] + J[2] * n[2]) * k; w[1] += (J[3] * n[0] + J[4] * n[1] + J[5] * n[2]) * k; w[2] += (J[6] * n[0] + J[7] * n[1] + J[8] * n[2]) * k; };
 /* Le verrouillage du panier : un point du porteur suit un point de l'essieu, avec un effort vertical limité. */
 export class Rotule {
   constructor(A, B, a, b) { Object.assign(this, { A, B, a, b }); this.l = [0, 0, 0]; this.pa = [0, 0, 0]; this.pb = [0, 0, 0]; this.F = 0; this.k = 5e6; this.doux = 0; }
@@ -159,8 +162,11 @@ export class Rotule {
     const { A, B } = this, p = A.point(this.a, this.pa), q = B.point(this.b, this.pb); this.doux = Math.min(1, this.doux + dt / 1.5); this.r = [0, 1, 2].map(i => {
       const n = [AX, UP, AZ][i], C = clamp(q[i] - p[i], -.25, .25), K = A.K(p, n) + B.K(q, n), k = this.k * (.05 + .95 * this.doux), c = 1.6 * Math.sqrt(k / K), g = mou(k, c, dt); A.pousse(p, n, this.l[i]); B.pousse(q, n, -this.l[i]); return { n, g, b: dt * k * g * C, K: 1 / (K + g) };
     });
+    /* les deux fourches retiennent le roulis : un couple autour de l'axe long du camion pris, limité par la charge */
+    const a = A.R, b = B.R, f = this.ax ||= [0, 0, 0], u = [a[1], a[4], a[7]], v = [b[1], b[4], b[7]]; f[0] = b[2]; f[1] = b[5]; f[2] = b[8]; const C = (u[1] * v[2] - u[2] * v[1]) * f[0] + (u[2] * v[0] - u[0] * v[2]) * f[1] + (u[0] * v[1] - u[1] * v[0]) * f[2], Kr = tourne(A, f) + tourne(B, f), kr = 3.5e5 * this.doux + 1, cr = 1.2 * Math.sqrt(kr / Kr); this.gr = mou(kr, cr, dt); this.br = dt * kr * this.gr * C; this.Kr = 1 / (Kr + this.gr); this.mr = .47 * Math.max(0, -this.l[1]) * 1.1; this.lr = clamp((this.lr || 0), -this.mr, this.mr); vrille(A, f, this.lr); vrille(B, f, -this.lr);
   }
-  resous() { const { A, B, pa, pb, r, l } = this; for (let i = 0; i < 3; i++) { const o = r[i], d = (B.vit(pb, o.n) - A.vit(pa, o.n) + o.b - o.g * l[i]) * o.K; l[i] += d; A.pousse(pa, o.n, d); B.pousse(pb, o.n, -d); } }
+  resous() { const { A, B, pa, pb, r, l } = this; for (let i = 0; i < 3; i++) { const o = r[i], d = (B.vit(pb, o.n) - A.vit(pa, o.n) + o.b - o.g * l[i]) * o.K; l[i] += d; A.pousse(pa, o.n, d); B.pousse(pb, o.n, -d); }
+    const f = this.ax, w = (B.w[0] - A.w[0]) * f[0] + (B.w[1] - A.w[1]) * f[1] + (B.w[2] - A.w[2]) * f[2], n = clamp(this.lr + (w + this.br - this.gr * this.lr) * this.Kr, -this.mr, this.mr), d = n - this.lr; this.lr = n; if (d) { vrille(A, f, d); vrille(B, f, -d); } }
   apres(dt) { this.F += (-this.l[1] / dt - this.F) * .05; }
 }
 

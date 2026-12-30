@@ -1,9 +1,9 @@
 {
- "numero": 13,
- "version": "0.4.0",
+ "numero": 14,
+ "version": "0.4.1",
  "date": "2026-12-30",
  "notes": [
-  "Trois camions, vrai menu, touches modifiables, sauvegardes, atelier peinture"
+  "6x4 à flèche fixe et 4x2 courte, remorquage plus stable"
  ],
  "web": [
   {
@@ -63,8 +63,8 @@
   },
   {
    "nom": "flechefixe.js",
-   "sha256": "d59592c03a189e85fb0208fd940c4ca7fac44d88926c4447dfe2b5f3ead60a2d",
-   "taille": 26729
+   "sha256": "e6d52d885dbbdd0d6736e25cc9d70ac9fa8ed3feb5fb484bfc7cf1d7ee94bed0",
+   "taille": 28971
   },
   {
    "nom": "foret.js",
@@ -83,8 +83,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "3023a57d80c4c08f6a22ac98fcd0e5117895e4625f7029ae31622cc1b180b2c3",
-   "taille": 56403
+   "sha256": "7757d21e6b1ba76fb075d493ecc5ba29422317bfdb9f9d462424d2865043848e",
+   "taille": 56656
   },
   {
    "nom": "lanceur.html",
@@ -803,8 +803,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "ebe061f925c12c6c8b9ebd43fab4d4f7ae058ec9d34aabe7d6286c545a5525dc",
-   "taille": 10081
+   "sha256": "b50c697fb8ee687117be9323e021f9214d5d51641b56d6eb1cbfa3a5c3f3ac9c",
+   "taille": 10129
   },
   {
    "nom": "modeles.js",
@@ -823,8 +823,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "dafbe136d57c2fcb2f6400c4ca76d0af0516cce1cf9ce8771424e39ef7915281",
-   "taille": 15846
+   "sha256": "e31b921e2ea11ce18a13907ca688c33e882c892a4b10c670e788f68a869342f8",
+   "taille": 17311
   },
   {
    "nom": "post.js",
@@ -858,8 +858,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "38556a6da12635263d69d0c3c9b3c8f48c172edf15abdfd052cc9683e65c1234",
-   "taille": 4671
+   "sha256": "869aee29e87b7684e2c29be1c2231c5236235da30d302b951154f79438a18efa",
+   "taille": 7309
   }
  ],
  "exe": {
