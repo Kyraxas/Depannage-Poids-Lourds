@@ -1,9 +1,9 @@
 {
- "numero": 11,
- "version": "0.3.8",
+ "numero": 12,
+ "version": "0.3.9",
  "date": "2026-12-30",
  "notes": [
-  "Porteur refait, feux de détresse, ralentisseur, deux circuits d'air, câbles"
+  "Feux du garde-boue retirés sur le porteur"
  ],
  "web": [
   {
@@ -18,8 +18,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "56cc7a531325fcddad6c2568f43d0ef2c48c3a052088ef418f720011bb5c1b37",
-   "taille": 32676
+   "sha256": "2bb0c53b9e5da510305a5635bf49353a5df4a4ae6f96ff99fbe651710f9ab9c0",
+   "taille": 32748
   },
   {
    "nom": "cond6.woff2",
