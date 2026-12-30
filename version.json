@@ -1,9 +1,9 @@
 {
- "numero": 4,
- "version": "0.3.1",
+ "numero": 5,
+ "version": "0.3.2",
  "date": "2026-12-30",
  "notes": [
-  "Launcher simplifié."
+  "Prise de force (touche P) ajoutée dans l'aide à gauche."
  ],
  "web": [
   {
@@ -53,13 +53,13 @@
   },
   {
    "nom": "index.html",
-   "sha256": "71df1b6f8269390f84e0b37ed8a4b6024ad8bc4c4ce62da473515b59450f79d1",
-   "taille": 14173
+   "sha256": "6eea9376f985e01f7e0f9da556ebf80ea1751349226842a64caab0affb21403a",
+   "taille": 14316
   },
   {
    "nom": "jeu.js",
-   "sha256": "709cb9789c5bf63d63b44b9b068b6ec8f27d866fc1bd7e88c0c7704b6df2f47d",
-   "taille": 49260
+   "sha256": "0bb32e33f596e28bce66f57533278f3d45769fe82cca0d32a47237e07ac19a5b",
+   "taille": 49510
   },
   {
    "nom": "lanceur.html",
