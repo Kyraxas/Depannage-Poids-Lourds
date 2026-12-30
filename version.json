@@ -1,13 +1,9 @@
 {
- "numero": 3,
- "version": "0.3",
+ "numero": 4,
+ "version": "0.3.1",
  "date": "2026-12-30",
  "notes": [
-  "Images refaites avec de vraies photos : route, herbe, boue, neige, ciels, et une forêt de vrais arbres.",
-  "Nouvelle dépanneuse et camions en panne en vrais modèles 3D, avec cabine intérieure complète.",
-  "Vraie télécommande : manettes que tu bouges, écran avec la charge en direct. Touche C pour la vue de l'opérateur.",
-  "Semi-remorque plateau à prendre au panier, et camion garé au dépôt quand il neige.",
-  "Le launcher télécharge les textures une seule fois et reprend après une coupure."
+  "Launcher simplifié."
  ],
  "web": [
   {
@@ -22,8 +18,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "47590041901a52e8102a795e6dee64f14b1902efa2a04dcf7b279648f0499e17",
-   "taille": 27316
+   "sha256": "77975de5011236e46338194696a6736a62b141c637b96c74afc29c5fd93685da",
+   "taille": 27318
   },
   {
    "nom": "cond6.woff2",
@@ -67,8 +63,8 @@
   },
   {
    "nom": "lanceur.html",
-   "sha256": "99d7dfc6021967da325f72b86043677e15971b6b2461c4c29e39ae01ce1e6fb9",
-   "taille": 6597
+   "sha256": "c09c4c9e2ab47388d52725ec92bd6f267f8db1ade787ac627907d939b64d0038",
+   "taille": 6127
   },
   {
    "nom": "m/autres.bin",
@@ -351,17 +347,17 @@
    "taille": 454094
   },
   {
-   "nom": "m/c_jante_c.jpg",
+   "nom": "m/c_jantes_c.jpg",
    "sha256": "0b6a30547e70f4a393b255d2a546152f97cbca73d0dba229c2a39a729d57fee4",
    "taille": 161463
   },
   {
-   "nom": "m/c_jante_m.jpg",
+   "nom": "m/c_jantes_m.jpg",
    "sha256": "09f0cd0f9f4fb3ca23c4b0580e13429ff31f420a6480dd8193f9ad4a605f545d",
    "taille": 42128
   },
   {
-   "nom": "m/c_jante_n.jpg",
+   "nom": "m/c_jantes_n.jpg",
    "sha256": "1aac8a7e6e5722c148f7102cc58f3f08f871cd7221721ef40ce37b6551133b4b",
    "taille": 89445
   },
@@ -787,9 +783,9 @@
   }
  ],
  "exe": {
-  "build": 3,
-  "sha256": "3b72d10690750aa9486501b44476a2847c7e3cda634111bc95244569957714e8",
-  "taille": 4961635,
+  "build": 4,
+  "sha256": "64dc591bc1f7ad1737248030fd984c5a74ed88ff494962eb111cbc9ecf68d10f",
+  "taille": 4961088,
   "source": "9ba45dddda9f68408fae9d42e7909d38b8046140856ae94f4e76f4ce72828f21"
  }
 }

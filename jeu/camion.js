@@ -6,8 +6,8 @@ import { LOIN } from './ombre.js';
 import { octets, texture } from './matieres.js';
 import { Atelier, matieres, peinture, salir, std, texte, poser, chaine, arche, SALE, NEIGE, POUDRE, modeleHomme, bandes } from './modeles.js';
 const V3 = THREE.Vector3, PI = Math.PI, P = {}, MT = {};
-const PBR = ['Pneu', 'Jante', 'Jante_2', 'Chassis', 'Chassis_2', 'Barre', 'Cr_Exterieur', 'Retro', 'Cr_Interieur', 'Interieur_2', 'Interieur_3', 'Interieur_4', 'Cordon', 'Phare', 'Sige', 'Par_boue', 'flanc', 'bande', 'jante', 'moyeu', 'kalmar', 'plateau'];
-const NOM = { Tyre_sidewalls: 'flanc', Tyre_tread: 'bande', Rims: 'jante', Hubs: 'moyeu' };
+const PBR = ['Pneu', 'Jante', 'Jante_2', 'Chassis', 'Chassis_2', 'Barre', 'Cr_Exterieur', 'Retro', 'Cr_Interieur', 'Interieur_2', 'Interieur_3', 'Interieur_4', 'Cordon', 'Phare', 'Sige', 'Par_boue', 'flanc', 'bande', 'jantes', 'moyeu', 'kalmar', 'plateau'];
+const NOM = { Tyre_sidewalls: 'flanc', Tyre_tread: 'bande', Rims: 'jantes', Hubs: 'moyeu' };
 const BRUIT = 'float hS(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float nS(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hS(i),hS(i+vec3(1,0,0)),f.x),mix(hS(i+vec3(0,1,0)),hS(i+vec3(1,1,0)),f.x),f.y),mix(mix(hS(i+vec3(0,0,1)),hS(i+vec3(1,0,1)),f.x),mix(hS(i+vec3(0,1,1)),hS(i+vec3(1,1,1)),f.x),f.y),f.z);}';
 /* Matière photo : couleur, puis relief (RV) et rugosité (B), puis métal (R) et zone peinte (V). La boue monte du bas. */
 function pbr(n, o = {}, sale = .9) {
