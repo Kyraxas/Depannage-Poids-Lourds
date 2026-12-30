@@ -1,9 +1,9 @@
 {
- "numero": 6,
- "version": "0.3.3",
+ "numero": 7,
+ "version": "0.3.4",
  "date": "2026-12-30",
  "notes": [
-  "Stabilisateurs, vérins et panier refaits, opérateur en vrai corps humain, moins de boue."
+  "Étiquettes plus nettes."
  ],
  "web": [
   {
@@ -768,8 +768,8 @@
   },
   {
    "nom": "modeles.js",
-   "sha256": "e02817a88178a482aaa8c5b73bdf9075eaa65be48ef1832731a7e20df76953dc",
-   "taille": 23807
+   "sha256": "828b375c8880da9ea9da8b48b4a2d07c9340d4e383ebe033460c1d029df8635c",
+   "taille": 23825
   },
   {
    "nom": "monde.js",
