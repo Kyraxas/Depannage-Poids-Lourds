@@ -1,12 +1,11 @@
 {
- "numero": 21,
- "version": "0.9.8",
+ "numero": 22,
+ "version": "0.9.9",
  "date": "2026-12-31",
  "notes": [
-  "Nouveau : plateau-grue 19 t, avec une grue repliée derrière la cabine qui soulève les voitures et les pose sur le plancher",
-  "Nouveau : plateau alu à cabine avancée, plus long et plus fort",
-  "Sangles de levage aux roues, la voiture suspendue se met dans l'axe toute seule",
-  "Corrigé : des pièces des camions garés pouvaient se retrouver éparpillées au sol"
+  "Quatre dépannages sur place : crevaison, batterie à plat, moteur qui chauffe et panne sèche. À pied, tiens la touche E près de la roue ou du capot.",
+  "L'outillage est posé au sol et le véhicule réagit : pneu à plat, levage au cric, vapeur sous le capot.",
+  "Ces missions se font avec n'importe quel camion, parfait pour débuter."
  ],
  "web": [
   {
@@ -26,8 +25,8 @@
   },
   {
    "nom": "carriere.js",
-   "sha256": "2cdf684aec94e0ca402bf377a51f3df67cd572ea47d2b794cde17508709e710e",
-   "taille": 12423
+   "sha256": "821431935180b7b06d7522af31a3b05f3785fdba2ed8e1236a880f89dc374c88",
+   "taille": 14249
   },
   {
    "nom": "clients.js",
@@ -76,8 +75,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "b64b8ae223a41dbf2f2c4496d3ea910f3117d2b2bb98650ffa51222a289f46f6",
-   "taille": 23454
+   "sha256": "cac2ba85c371dd8fb3f10a6957cbfb04c3469719dabdf81081872bbeb178044a",
+   "taille": 23644
   },
   {
    "nom": "equipement.js",
@@ -106,18 +105,18 @@
   },
   {
    "nom": "index.html",
-   "sha256": "7cbe5233a9a202e880187331a73f3ca90563042bb96a65fc61f9e6d6f3cc35c7",
-   "taille": 19821
+   "sha256": "86dfad681a4f353c58c1ed55aca50891c57c3d3bb4af6854448c6e5531c27130",
+   "taille": 19949
   },
   {
    "nom": "interventions.js",
-   "sha256": "7bd1f01337e2ab11dade90cd51840dcf14c2b94e7ac93b50d274734af526bc77",
-   "taille": 8003
+   "sha256": "f867b984ed29c18c3c18d85e4017b630708c751bfa276683f4d4677a8470703a",
+   "taille": 9429
   },
   {
    "nom": "jeu.js",
-   "sha256": "c5599138c3240e7a299c968ca1e9acc2391b7572201d55602dfe62053fbaff67",
-   "taille": 106289
+   "sha256": "f852d2858fd9c03602a64632be00815c7fd7a33e3c9f84c3d8bd5312fbe54a0d",
+   "taille": 111687
   },
   {
    "nom": "lanceur.html",

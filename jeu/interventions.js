@@ -22,10 +22,18 @@ export const ETAPES = {
   lever: { t: 'Lève le bloc', a: () => 'Cale le camion, accroche l\'anneau et lève.', ou: (m, c, j) => j.corps(m, 1).p, ok: (m, c, j) => { const b = j.corps(m, 1); return j.accroche(b) && b.p[1] - b.h[1] - hauteur(b.p[0], b.p[2]) > .5; } },
   charger: { t: 'Pose-le sur le plateau, puis décroche', a: () => 'Bien au milieu, et sans choc.', ou: (m, c) => c.p, ok: (m, c, j) => { const b = j.corps(m, 1); return surPlateau(b, c) && !j.accroche(b) && vl(b.v) < .12; }, retour: (m, c, j) => { const b = j.corps(m, 1); return !j.accroche(b) && !surPlateau(b, c) && vl(b.v) < .1 && 'lever'; } },
 };
+/* ---------- Réparer sur place : on tient la touche près du bon endroit ---------- */
+const nez = c => Math.min(...c.s.boites.map(b => b[5] - b[2])), capot = (m, c) => c.point([0, .9, nez(c) - .25]), roue = (m, c) => { const r = c.roues[m.roue % c.roues.length]; return c.point([r.x + Math.sign(r.x) * .45, r.R, r.z]); }, trappe = (m, c) => c.point([1.25, .8, c.leger ? 1.2 : .6]), portiere = (m, c) => c.point([c.leger ? -1.15 : -1.5, .9, c.leger ? -.3 : nez(c) + 1.3]);
+const REPARE = {
+  cric: [roue, 6, 'desserrer les écrous et lever au cric', 'Desserre et lève au cric'], roue: [roue, 8, 'changer la roue', 'Change la roue'], boulons: [roue, 5, 'redescendre et serrer les écrous', 'Redescends et serre les écrous'],
+  capot: [capot, 2.5, 'ouvrir et regarder', 'Ouvre et regarde'], booster: [capot, 5, 'brancher le booster', 'Branche le booster'], lancer: [portiere, 3, 'essayer de démarrer', 'Essaie de démarrer'],
+  refroidir: [capot, 9, 'arroser le radiateur', 'Fais refroidir le moteur'], liquide: [capot, 5, 'remplir le liquide de refroidissement', 'Refais le niveau du liquide'], bidon: [trappe, 7, 'verser le bidon', 'Verse le bidon dans le réservoir'],
+};
+for (const k in REPARE) { const [ou, s, geste, t] = REPARE[k]; ETAPES[k] = { t, a: () => `À pied, près du repère : tiens ${touche('agir')}. Le camion doit rester à moins de 30 m.`, ou, tenir: s, geste, ok: m => m.avance >= 1 }; }
 /* fait avancer la mission ; renvoie 'pas' si une étape est franchie, 'fin' si tout est fait */
 export function suivre(m, j) {
   const c = j.corps(m, 0); if (!c) return ''; const e = ETAPES[m.etapes[m.etape]]; if (!e) return 'fin'; const r = e.retour?.(m, c, j); if (r) { const i = m.etapes.indexOf(r); if (i >= 0 && i < m.etape) { m.etape = i; return 'retour'; } }
-  if (!e.ok(m, c, j)) return ''; m.etape++; return m.etape >= m.etapes.length ? 'fin' : 'pas';
+  if (!e.ok(m, c, j)) return ''; m.etape++; m.avance = 0; return m.etape >= m.etapes.length ? 'fin' : 'pas';
 }
 export const cible = (m, j) => { const c = j.corps(m, 0), e = ETAPES[m.etapes[Math.min(m.etape, m.etapes.length - 1)]]; return c && e ? e.ou(m, c, j) : null; };
 

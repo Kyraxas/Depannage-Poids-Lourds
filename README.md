@@ -1,6 +1,6 @@
 # Dépannage Poids Lourds
 
-Un simulateur de dépannage poids lourds en 3D, avec une flotte de trois 8x4 : grue rotative de 50 t, flèche fixe de 32 t et secours lourd de 25 t. Pour l'instant c'est un terrain d'essai, pour régler la physique avant les missions.
+Un simulateur de dépannage poids lourds en 3D. Tu réponds aux appels des clients, seul ou jusqu'à quatre : camions couchés, au fossé ou en panne, voitures, engins de chantier. L'argent gagné sert à agrandir la flotte : grues rotatives, flèche fixe, secours lourd, dépanneuses 6x4 et 4x2, plateaux et porte-engins.
 
 ![Relevage d'un porteur couché sur la nationale](images/relevage.jpg)
 
@@ -35,6 +35,7 @@ Menu, puis Multijoueur. L'un ouvre sa partie et reçoit un code de cinq caractè
 - **Le plateau :** le plancher recule de 2,6 m et bascule jusqu'au sol, un treuil de 3,6 t monte la voiture, quatre sangles la tiennent.
 - **Le porte-engins :** tracteur et semi surbaissée à trois essieux, doubles rampes hydrauliques, treuil de 12 t, 30 t de charge.
 - **La carrière :** les clients appellent, tu choisis l'intervention, tu es payé selon l'heure, le temps, la rapidité et les dégâts. L'argent sert à acheter des camions, à les améliorer et à construire le dépôt : nettoyeur, cuve, abri, hangar, travée en plus.
+- **Les dépannages sur place :** crevaison, batterie à plat, moteur qui chauffe, panne sèche. On répare au bord de la route avec l'outillage du camion, sans remorquer.
 - **La partie :** elle s'enregistre toute seule, avec quatre emplacements en plus. La peinture se change à l'atelier, au fond du hangar.
 
 ## Commandes

@@ -92,6 +92,7 @@ export function creerEquipe(j) {
   Eq.porte = P => { if (Eq.on) R.dit({ k: 'po', c: P.c, b: P.but }); };
   Eq.facture = f => { if (Eq.on && Eq.hote) R.dit({ k: 'fac', f }); };
   Eq.degats = v => { if (Eq.invite) R.dit({ k: 'deg', v, h: 1 }); };
+  Eq.repare = v => { avR += v; if (avR > .04) { R.dit({ k: 'rep', v: avR, h: 1 }); avR = 0; } }; let avR = 0;
   Eq.accepter = i => R.dit({ k: 'acc', i, h: 1 });
   Eq.parle = t => { t = String(t).trim().slice(0, 160); if (!t || !Eq.on) return; R.dit({ k: 'dit', t }); j.salon(Eq.nom, t, TEINTES[Eq.num]); };
   Eq.camion = () => { if (Eq.on) R.dit({ k: 'cam', c: j.carte() }); };
@@ -118,6 +119,7 @@ export function creerEquipe(j) {
       case 'aj': if (deHote && Eq.valide(m.d)) { const v = j.ajoute({ ...m.d, p: [0, -40, 0], q: { x: 0, y: 0, z: 0, w: 1 } }); Eq.poser(v, m.d); } break; case 're': if (deHote) { const v = par(m.i); if (v) j.retire(v); } break;
       case 'pr': { const v = par(m.i); if (!v) break; if (Eq.hote) { if (!occupe(v, num)) devenir(v, num); R.dit({ k: 'pr', i: v.ido, n: v.maitre }); } else if (deHote && Number.isInteger(m.n) && m.n >= 0 && m.n < MAX) devenir(v, m.n); break; }
       case 'po': j.porteRecue(String(m.c), m.b ? 1 : 0); break; case 'fac': if (deHote && Eq.invite) j.factureRecue(m.f); break; case 'deg': if (Eq.hote && m.v > 0 && m.v < 1e5) j.degatsRecus(m.v); break;
+      case 'rep': if (Eq.hote && m.v > 0 && m.v < .5) j.repareRecu(m.v); break;
       case 'acc': if (Eq.hote) { const r = j.accepter(m.i); if (r) fil.dit(0, { k: 'mot', t: r }); } break; case 'mot': if (deHote) j.dire(String(m.t), 3.5, 'non'); break;
       case 'dit': if (q && typeof m.t === 'string') { j.salon(q.nom, m.t.slice(0, 160), TEINTES[q.num]); j.sonne(1); } break; case 'cam': if (q) habille(q, m.c); break;
     }
