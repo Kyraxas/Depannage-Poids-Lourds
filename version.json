@@ -1,11 +1,12 @@
 {
- "numero": 20,
- "version": "0.9.5",
+ "numero": 21,
+ "version": "0.9.8",
  "date": "2026-12-31",
  "notes": [
-  "Circulation sur les routes : voitures, autobus et benne freinent, laissent passer et doublent ton intervention",
-  "Phares et feux la nuit, bruit de passage",
-  "Trafic réglable dans les options"
+  "Nouveau : plateau-grue 19 t, avec une grue repliée derrière la cabine qui soulève les voitures et les pose sur le plancher",
+  "Nouveau : plateau alu à cabine avancée, plus long et plus fort",
+  "Sangles de levage aux roues, la voiture suspendue se met dans l'axe toute seule",
+  "Corrigé : des pièces des camions garés pouvaient se retrouver éparpillées au sol"
  ],
  "web": [
   {
@@ -20,8 +21,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "cf071de2977fe6681ea802502810e1a51088f1071dc2ba1e85680d5420f2edd7",
-   "taille": 33721
+   "sha256": "d6902107c6fd40793ff3b40dc8d968643cab1f57060356cac653745ce5cbb50d",
+   "taille": 33736
   },
   {
    "nom": "carriere.js",
@@ -30,8 +31,8 @@
   },
   {
    "nom": "clients.js",
-   "sha256": "2e72a08d222bca2236bbda0822ad60f7db4f51d696d5c12c8efde7dd896c56dd",
-   "taille": 3169
+   "sha256": "8afb17e9ff5d31f5ef068beac7da73044612f79d469c045f297b057231289685",
+   "taille": 3228
   },
   {
    "nom": "commandes.js",
@@ -75,8 +76,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "cc24b5a145cba72878270a6f59a16fdedcd0f8e386c15dc8911128c69d717e62",
-   "taille": 23144
+   "sha256": "b64b8ae223a41dbf2f2c4496d3ea910f3117d2b2bb98650ffa51222a289f46f6",
+   "taille": 23454
   },
   {
    "nom": "equipement.js",
@@ -85,13 +86,13 @@
   },
   {
    "nom": "fige.js",
-   "sha256": "e8b2eb1cafe709a6b27eec06fc2e3af2529c5307f48cb6f91363cba557ad30ef",
-   "taille": 3481
+   "sha256": "3f56817c1c12e3cdbedb879f1998397ec29790d00dbf2ede57bb19c042861e01",
+   "taille": 3548
   },
   {
    "nom": "flechefixe.js",
-   "sha256": "e6d52d885dbbdd0d6736e25cc9d70ac9fa8ed3feb5fb484bfc7cf1d7ee94bed0",
-   "taille": 28971
+   "sha256": "6a217a0f65b21f80b2005eb6382609c4a050fd22a7a4b1e125a72ed124afc61c",
+   "taille": 29013
   },
   {
    "nom": "foret.js",
@@ -105,8 +106,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "863c54873e898362186e8126a4b59fe7d6c691cb4257b7ca8632b6165217d5b0",
-   "taille": 19704
+   "sha256": "7cbe5233a9a202e880187331a73f3ca90563042bb96a65fc61f9e6d6f3cc35c7",
+   "taille": 19821
   },
   {
    "nom": "interventions.js",
@@ -115,8 +116,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "505d78803e0419458abcf5a2cdc44fef0be8267f1d47e1a2e8318d6be4facf99",
-   "taille": 100286
+   "sha256": "c5599138c3240e7a299c968ca1e9acc2391b7572201d55602dfe62053fbaff67",
+   "taille": 106289
   },
   {
    "nom": "lanceur.html",
@@ -704,6 +705,16 @@
    "taille": 45925
   },
   {
+   "nom": "m/lct.bin",
+   "sha256": "b824203885c2e138f157d076ee1b95ad50d48fd6ad688e21a0da0fae00ee5f21",
+   "taille": 209304
+  },
+  {
+   "nom": "m/lct.json",
+   "sha256": "3e004ba9c37e62f9e194abf26ea5e6cc1afb3141cf1fcb0e6e79fb3f1a71b682",
+   "taille": 474
+  },
+  {
    "nom": "m/loin.json",
    "sha256": "54ab37fe693501bcb1c381e642cb79f8d8035d110de0d226e87c3d230604d608",
    "taille": 329
@@ -1284,9 +1295,19 @@
    "taille": 7062
   },
   {
+   "nom": "plateaugrue.js",
+   "sha256": "e409bf3eb6446e3546cfda927de43e946db098b0b3014bfff23c5d799b136a43",
+   "taille": 7861
+  },
+  {
+   "nom": "plateaugruevue.js",
+   "sha256": "b2027238f0fef4dc8169c433a6553e7dd5e63476ee2b8066e068950902d70a03",
+   "taille": 13424
+  },
+  {
    "nom": "plateauvue.js",
-   "sha256": "e26b1c883136666ff9541e89b05c85ba366a41012c96f26024dc4831a0ed9d72",
-   "taille": 15870
+   "sha256": "1857aceb81c49247ee92a921b7ee4494a567578cfcea256a685d69a04f3899d3",
+   "taille": 23490
   },
   {
    "nom": "porteengins.js",
@@ -1315,8 +1336,8 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "fabe4c16589ec7de5a45128563844bb313a500ce1f5ca6f26e7c815fcc03d2af",
-   "taille": 4774
+   "sha256": "e17e1f3dc88d3ef4cb45f2277d80d31de71ec166ef202ea2a8576fe0c5021a3d",
+   "taille": 4971
   },
   {
    "nom": "son.js",
@@ -1325,8 +1346,8 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "447dd44c53e1abe3acd404f7ba21da27fe6eae0c24163c5425ec0c7fa2c431f1",
-   "taille": 12170
+   "sha256": "560161865690ebcfaf80885071a10ffeaace1850bf315efd7e2bb20d3e26a7fd",
+   "taille": 12709
   },
   {
    "nom": "three.module.min.js",
@@ -1340,8 +1361,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "a2e390a2e574e9e296a70f5a01d73ff47266975d3fe9cf432e672fec738c21e4",
-   "taille": 9937
+   "sha256": "45ac1ca385fc2710fb1fbcfa254104efb5fba1b790cdf2f37d041bb291534c0b",
+   "taille": 12370
   },
   {
    "nom": "voitures.js",

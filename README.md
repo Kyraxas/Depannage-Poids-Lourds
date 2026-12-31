@@ -62,7 +62,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Une
 
 ## Crédits
 
-Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « Truck Wheels » par HGowl, « MAN TGX 2010 V8 » par DevPoly3D, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery, « GAZelle Next » par Savelliy 07, « Generic passenger car pack » et « Generic civil service vehicles pack » par Comrade1280. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
+Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « Truck Wheels » par HGowl, « MAN TGX 2010 V8 » par DevPoly3D, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery, « GAZelle Next » par Savelliy 07, « LCT 3000 '07 » par Daniel Zhabotinsky, « Generic passenger car pack » et « Generic civil service vehicles pack » par Comrade1280. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
 
 Photos de sols, de ciels et de feuillages : [Poly Haven](https://polyhaven.com) (CC0). Corps de l'opérateur : MakeHuman (CC0). Trompe : Pierre Sibanarco, [LaSonothèque](https://bigsoundbank.com) (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
 

@@ -1,8 +1,8 @@
 // Dépannage Poids Lourds : un camion garé devient un seul bloc. Ses centaines de pièces mobiles sont fondues par matière, un petit morceau par image, puis rendues au réveil.
 import * as THREE from './three.module.min.js';
-const V = new THREE.Vector3(), N3 = new THREE.Matrix3(), M4 = new THREE.Matrix4(), I4 = new THREE.Matrix4();
+const V = new THREE.Vector3(), N3 = new THREE.Matrix3(), M4 = new THREE.Matrix4();
 function* fondre(v) {
-  const G = v.G, l = new Map(), caches = []; G.updateMatrixWorld(true); I4.copy(G.matrixWorld).invert();
+  const G = v.G, l = new Map(), caches = [], I4 = new THREE.Matrix4(); /* propre à chaque camion : plusieurs se figent en même temps */ G.updateMatrixWorld(true); I4.copy(G.matrixWorld).invert();
   const va = o => { if (!o.visible) return; if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !Array.isArray(o.material) && o.geometry.attributes.position) { const k = o.material.uuid + o.castShadow + o.receiveShadow + o.renderOrder + (o.geometry.attributes.haut ? 1 : 0); (l.get(k) || l.set(k, []).get(k)).push(o); } for (const c of o.children) va(c); }; for (const c of G.children) if (!c.isLight) va(c);
   const S = new THREE.Group(); yield;
   for (const ms of l.values()) {

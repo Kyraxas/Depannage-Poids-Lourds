@@ -61,6 +61,23 @@ export const FICHES = {
     spec: { m: 4700, com: [0, .8, 0], I: [1.15e4, 1.2e4, 2.6e3], groupe: 'camion', trainee: 4.6, roues: [[-.87, -2.2, 1, 0, 1250], [.87, -2.2, 1, 0, 1250], [-.80, 2.0, 0, 1, 1500], [.80, 2.0, 0, 1, 1500]].map(([x, z, dir, mot, N]) => ({ x, z, R: .354, N0: N * G, dir, mot: !!mot, dbl: !!mot, f: .09, Iw: mot ? 4.4 : 2.3 })),
       boites: [[.95, .16, 3.4, 0, .62, .35], [.98, .82, .95, 0, 1.24, -1.95]] },
   },
+  alu: {
+    id: 'alu', nom: 'Plateau alu 8,5 t, cabine avancée', court: 'Plateau alu', texte: 'Cabine courte, plancher en alu plus long et treuil plus fort : il prend aussi les gros 4x4 et les fourgons.', prix: 43000, coul: 0xe9ebea, grue: 0xb3141a, essieux: '4x2', dz: 2.25, cuve: 150, charge: 3.9,
+    carac: [['Plancher', '6,2 m'], ['Charge utile', '3,9 t'], ['Treuil', '4,5 t'], ['Course', '2,7 m']],
+    geo: { fixe: true, alu: true, pieds: [], repos: 0, plat: { y: .97, l: 1.10, z0: -1.24, z1: 4.93, course: 2.7, piv: [.74, 3.02], incMax: 17 * DEG, treuil: [0, .17, .16] } },
+    masses: { m0: 4250, c0: [0, .76, -.85], mp: 900 }, treuil: 4500, e1: -2.2, piv: 1.75, pont: 2.7, moteur: .31, freins: [7000, 7400],
+    spec: { m: 5150, com: [0, .8, 0], I: [1.3e4, 1.35e4, 2.8e3], groupe: 'camion', trainee: 5.2, roues: [[-.87, -2.2, 1, 0, 1420], [.87, -2.2, 1, 0, 1420], [-.80, 1.75, 0, 1, 1750], [.80, 1.75, 0, 1, 1750]].map(([x, z, dir, mot, N]) => ({ x, z, R: .354, N0: N * G, dir, mot: !!mot, dbl: !!mot, f: .09, Iw: mot ? 4.4 : 2.3 })),
+      boites: [[.95, .16, 3.2, 0, .62, .05], [.98, .84, .84, 0, 1.36, -2.35]] },
+  },
+  bras: {
+    id: 'bras', nom: 'Plateau-grue 19 t', court: 'Plateau-grue', texte: 'Un grand plateau coulissant et une grue repliée derrière la cabine : il va chercher une voiture au fossé, la soulève et la pose sur son plancher.', prix: 98000, coul: 0xf2b705, grue: 0xf2b705, essieux: '4x2', dz: 1.0, cuve: 300, charge: 7.5, plaque: 'DP-719-PG',
+    carac: [['Plancher', '6,7 m'], ['Charge utile', '7,5 t'], ['Grue', '4,2 t'], ['Portée', '8,3 m']],
+    geo: { fixe: true, lourd: true, repos: 0, pieds: [[-1, -1.62, .98, .85], [1, -1.62, .98, .85]], course: 1.0, haut: .84, plat: { y: 1.27, l: 1.22, z0: -1.12, z1: 5.58, course: 2.9, piv: [1.02, 3.95], incMax: 19 * DEG, treuil: [0, .19, .18] },
+      bras: { p: [-.86, 2.62, -1.62], l1: 2.10, l2: 2.05, d: .155, sortie: 4.1, elMin: -2 * DEG, elMax: 78 * DEG, plMin: -78 * DEG, max: 4.2, moment: 12.5, cab: -2.02, toit: 3.45 } },
+    masses: { m0: 7600, c0: [0, .98, -.75], mp: 1350, mg: 1450 }, treuil: 6500, e1: -3.0, piv: 2.65, pont: 3.9, moteur: .50, freins: [16500, 18500],
+    spec: { m: 10400, com: [0, 1.15, 0], I: [6.2e4, 6.5e4, 1.15e4], groupe: 'camion', trainee: 6.4, roues: essieux([-3.0], [2.65], 2700, 2600),
+      boites: [[1.15, .24, 4.4, 0, .86, .6], [1.22, 1.3, 1.1, 0, 2.05, -3.32], [.30, .70, .30, -.70, 1.75, -1.62]] },
+  },
   porte: {
     id: 'porte', nom: 'Tracteur et porte-engins 3 essieux', court: 'Porte-engins', texte: 'Semi surbaissée avec col de cygne et doubles rampes hydrauliques. Pour les engins de chantier et les camions qui ne roulent plus.', prix: 118000, coul: 0xb3141a, grue: 0xb3141a, essieux: '4x2 + 3', dz: 2, cuve: 700, charge: 30,
     carac: [['Plancher', '8,6 m'], ['Charge utile', '30 t'], ['Treuil', '12 t'], ['Longueur', '17 m']],

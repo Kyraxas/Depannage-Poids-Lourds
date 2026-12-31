@@ -30,7 +30,7 @@ async function pieces(f) { const j = JSON.parse(new TextDecoder().decode(await o
 /* une matière photo complète : couleur, relief et rugosité, métal et peinture */
 async function photo(n) { const t = QT === 2 ? 0 : [512, 1024][QT], an = [2, 8, 16][QT], [c, r, m] = await Promise.all([texture(`c_${n}_c.jpg`, { srgb: true, rep: true, t, an }), texture(`c_${n}_n.jpg`, { rep: true, t, an }), texture(`c_${n}_m.jpg`, { rep: true, t: t && t / 2, an })]); MT[n] = { c, n: r, m }; }
 export async function charger(Q, avance = () => { }) {
-  await Promise.all([pieces('camion'), pieces('autres'), pieces('cabines'), pieces('gaz'), pieces('tracteur'), chargerVoitures(Q)]); avance(.2); QT = Q;
+  await Promise.all([pieces('camion'), pieces('autres'), pieces('cabines'), pieces('gaz'), pieces('lct'), pieces('tracteur'), chargerVoitures(Q)]); avance(.2); QT = Q;
   let f = 0; await Promise.all(PBR.map(async n => { await photo(n); avance(.2 + .8 * ++f / PBR.length); }));
   const [c, m] = await Promise.all([texture('c_palette_c.png', { srgb: true, mip: false }), texture('c_palette_m.png', { mip: false })]); for (const x of [c, m]) x.magFilter = x.minFilter = THREE.NearestFilter; MT.palette = { c, m };
 }

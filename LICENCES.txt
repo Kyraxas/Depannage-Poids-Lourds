@@ -24,6 +24,10 @@ allégés, repeints, et leurs logos retirés.
 - « GAZelle Next », par Savelliy 07 (Sketchfab) : cabine et roues du
   plateau coulissant.
   https://sketchfab.com/3d-models/gazelle-next-12ee8c3a0c294f21ab26e306d8217a60
+- « LCT 3000 '07 », par Daniel Zhabotinsky (Sketchfab) : cabine avancée du
+  plateau alu, sans la caisse, le badge ni les plaques ; intérieur, phares et
+  calandre refaits pour le jeu.
+  https://sketchfab.com/3d-models/lct-3000-07-low-poly-model-3be03b6a43aa41898c9ca806b8787052
 - « Generic passenger car pack », par Comrade1280 (Sketchfab) : les
   voitures à dépanner.
   https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5
