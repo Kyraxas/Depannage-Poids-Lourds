@@ -1,13 +1,12 @@
 {
- "numero": 25,
- "version": "1.2.0",
+ "numero": 26,
+ "version": "1.2.1",
  "date": "2026-12-31",
  "notes": [
-  "Une vraie télécommande par équipement : deux manches, sept manettes, six interrupteurs, ou petit boîtier à touches",
-  "Le plateau-grue en a deux : une pour le plateau, une pour la grue",
-  "Les mains vont sur la manette ou la touche utilisée",
-  "En vue libre, la télécommande se voit en bas à gauche",
-  "Gyrophares et projecteurs sur la télécommande du plateau alu et du porte-engins"
+  "Les neuf camions revus un par un : plus aucune pièce qui flotte (lettrage, rails, feux, coffres, garde-boue, feux de travail)",
+  "Grandes cabines : intérieur sombre au lieu de la couleur de carrosserie, chauffeur assis à la bonne hauteur, passages de roue fermés",
+  "Plus de détails sur toutes les dépanneuses : calandre, essuie-glaces, crochets de remorquage, ouïes, bandes et feux à LED, moyeux, lames de ressort",
+  "Compteur du plateau léger de nouveau lisible, salissures moins marquées sur les plastiques noirs"
  ],
  "web": [
   {
@@ -27,8 +26,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "be92d25da5ced9d28834d2d5991efc616bd76b3d743c2ccd77838c65c06b9c25",
-   "taille": 33794
+   "sha256": "f1851c168a695dfa44c9ee04fd0ff860193627f46dce9b33621eda24aef7df3c",
+   "taille": 33982
   },
   {
    "nom": "carriere.js",
@@ -87,8 +86,8 @@
   },
   {
    "nom": "equipement.js",
-   "sha256": "aa8e7277a45222fe920ee746d8cf5dd066bf3ebd504afcf728a52c1d2e76c14b",
-   "taille": 23110
+   "sha256": "caef2b3e38243dd7c4a3f013e5c6d5373d645d2c91095d2b01bbb324ac380752",
+   "taille": 24801
   },
   {
    "nom": "fige.js",
@@ -97,8 +96,8 @@
   },
   {
    "nom": "flechefixe.js",
-   "sha256": "6a217a0f65b21f80b2005eb6382609c4a050fd22a7a4b1e125a72ed124afc61c",
-   "taille": 29013
+   "sha256": "ace889ee911ef311c99981c2aa416cf07a0085db00d17c2d723b220ea64becd6",
+   "taille": 33407
   },
   {
    "nom": "foret.js",
@@ -127,8 +126,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "133f478fbcb2babd3738e94d032aa7447cab4488a7730ed1995c0dc300e9d911",
-   "taille": 126366
+   "sha256": "b5e64aeab58ab7819a7696a1aa1b97981551ce017c6612708368ae50a41cea9c",
+   "taille": 126393
   },
   {
    "nom": "lanceur.html",
@@ -542,13 +541,13 @@
   },
   {
    "nom": "m/cabines.bin",
-   "sha256": "fab869f8445307a894c9426a02d50a1cd3e10551ce404ac35e9570285c9ab14a",
-   "taille": 512088
+   "sha256": "a5da45730eaed722be0ec9769e2290649e41f65fd8ea0e7cdd5744ba12154dd7",
+   "taille": 522528
   },
   {
    "nom": "m/cabines.json",
-   "sha256": "c589c004fec4e55f1c65e75bb03b3c1c4ef7681e8b5c1b2078133c61ba8c6d50",
-   "taille": 471
+   "sha256": "3901afb57fb8b82f06f4042f328e0b8f39cc7d5c4526b280d433e019681949de",
+   "taille": 647
   },
   {
    "nom": "m/camion.bin",
@@ -712,13 +711,13 @@
   },
   {
    "nom": "m/gaz.bin",
-   "sha256": "1cd288790fabc187fe4c8257be22c876c81b481ea92e9ee9d0d279f463db068e",
+   "sha256": "29193fe8738b517ab9f828792592c09e9ed0b8b6797f65010f6ba4a7e55286f7",
    "taille": 3046008
   },
   {
    "nom": "m/gaz.json",
-   "sha256": "20e7121f97677892344178d0971450c9dd6ca57387604fadd9ba96400067d5ad",
-   "taille": 863
+   "sha256": "868c896440e87cf0736a237a1981f10c285c2362510a75bed907ebaa8b2a9501",
+   "taille": 1047
   },
   {
    "nom": "m/homme.bin",
@@ -1342,8 +1341,8 @@
   },
   {
    "nom": "modeles.js",
-   "sha256": "b99c32d8a3a2ffb3bb86020e33d48820927a469a754359e3c0665d1146e5a560",
-   "taille": 25990
+   "sha256": "a15a58a89365a045fcc4a55d842c8483e1238055d12df425c598864d9ce3f811",
+   "taille": 26063
   },
   {
    "nom": "monde.js",
@@ -1382,13 +1381,13 @@
   },
   {
    "nom": "plateaugruevue.js",
-   "sha256": "b2027238f0fef4dc8169c433a6553e7dd5e63476ee2b8066e068950902d70a03",
-   "taille": 13424
+   "sha256": "4faba046c53d3365271e6238415cd5c824d761688647a8100543443fccdc2dd8",
+   "taille": 14265
   },
   {
    "nom": "plateauvue.js",
-   "sha256": "1857aceb81c49247ee92a921b7ee4494a567578cfcea256a685d69a04f3899d3",
-   "taille": 23490
+   "sha256": "89920e67a3052b4952185c175bbcb0b0f5e4393d8065aee59aded33cdabe79c0",
+   "taille": 25574
   },
   {
    "nom": "porteengins.js",
@@ -1397,8 +1396,8 @@
   },
   {
    "nom": "porteenginsvue.js",
-   "sha256": "2d8633476d3f39fc058df9215a63af6bcdd47eb49a0cd5b79aedca5b85663023",
-   "taille": 13619
+   "sha256": "e0dd5e34833441b82e85e4ffba2613760dfb94ba298430acb3d02ca956526a92",
+   "taille": 14789
   },
   {
    "nom": "post.js",

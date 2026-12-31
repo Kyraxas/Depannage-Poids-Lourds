@@ -97,3 +97,14 @@ export function panier(M, GEO, { tonnes = '22,5', colonne = false } = {}) {
   return { G, trav, maj(p, prise) { cha.position.set(0, p.h - BAS, Z); bras.rotation.x = -p.phi; s2.position.z = p.ext * dx * .5; s3.position.z = a0 + p.ext * dx; trav.rotation.y = p.ang || 0; if (Math.abs(p.ext - ev) > 1e-4) { ev = p.ext; guide(ev); }
     const c = Math.cos(p.phi), q = Math.sin(p.phi), ya = -.205, za = .085, yb = .62 * q - .205 * c, zb = .62 * c + .205 * q; for (const { v, s } of vb) tend(v, s * .12, ya, za, yb, zb); for (const { v, s } of vm) tend(v, s * .12, 2.265, Z - .292, p.h - BAS - .155, Z - .292); arr.visible = prise; } };
 }
+
+/* ---------- Petites pièces de carrosserie, communes à tous les camions ---------- */
+/* feu à diodes dans son cadre chromé. face : 'x' sur un flanc, 'z' à l'arrière */
+export function diodes(A, m, x, y, z, face = 'x', c = 4, r = 2, p = .026) {
+  const w = c * p + .016, h = r * p + .014, s = Math.sign(x) || 1, met = (k, a, b, e, da, db, de, bev) => face === 'x' ? A.b(k, e, b, a, x + s * de, y + db, z + da, bev) : A.b(k, a, b, e, x + da, y + db, z + de, bev);
+  met('chrome', w + .014, h + .014, .010, 0, 0, 0, .004); met('noir', w, h, .014, 0, 0, .002, .004); for (let i = 0; i < c; i++) for (let k = 0; k < r; k++) met(m, .017, .017, .010, (i - (c - 1) / 2) * p, (k - (r - 1) / 2) * p, .006, .003);
+}
+/* bas de caisse en alu et ses feux à diodes */
+export function basAlu(A, s, z0, z1, y, x, h = .085) { A.b('alu', .012, h, z1 - z0, s * (x + .004), y, (z0 + z1) / 2, .004); A.b('alu', .018, .012, z1 - z0, s * (x + .007), y + h / 2, (z0 + z1) / 2, .003); const n = Math.max(2, Math.round((z1 - z0) / 1.5)); for (let i = 0; i < n; i++) diodes(A, 'gyro', s * (x + .010), y, z0 + .16 + (z1 - z0 - .32) * i / (n - 1), 'x', 5, 2, .022); }
+/* bavette pendue à sa barre, elle-même tenue au longeron */
+export function bavette(A, s, x, y, z, w, h, xl = .42, yl = y + h / 2 + .02) { A.b('gomme', w, h, .014, s * x, y, z, .004, .05); A.b('galva', w - .04, .04, .022, s * x, y + h / 2 - .012, z, .003); A.c('chassis', .016, x + w / 2 - xl, 'x', s * (xl + (x + w / 2 - xl) / 2), yl - .01, z - .012, 12); A.b('chassis', .05, .10, .05, s * (xl + .01), yl + .02, z - .012, .008); for (const e of [-.3, 0, .3]) A.c('galva', .009, .03, 'z', s * (x + e * w), y + h / 2 - .012, z + .008, 6); }
