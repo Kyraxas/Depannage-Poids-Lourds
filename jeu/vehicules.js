@@ -85,19 +85,41 @@ export const FICHES = {
     spec: { m: 7900, com: [0, .98, -.75], I: [2.1e4, 2.2e4, 6.6e3], groupe: 'camion', trainee: 7.6, roues: [...[-1.04, 1.04].map(x => roue(x, -2, 1, false, 2850)), ...[-.93, .93].map(x => roue(x, 1.775, 0, true, 3300))], boites: [[1.05, .20, 2.75, 0, .92, -.30], [1.22, 1.35, 1.1, 0, 2.3, -2.4]] },
   },
   torpedo: {
-    id: 'torpedo', nom: 'Tracteur torpédo V8 6x4', court: 'Torpédo V8', texte: 'Capot long, V8 de 650 ch et deux ponts moteurs. Il s\'attelle au porte-engins, livré avec si tu n\'en as pas.', prix: 164000, coul: 0x9d1218, grue: 0xb3141a, essieux: '6x4', dz: 1.4, pz: -1.65, cuve: 900, charge: 30, ech: [1.0, 4.14, -.20], flex: .80,
+    id: 'torpedo', nom: 'Tracteur torpédo V8 6x4', court: 'Torpédo V8', texte: 'Capot long, V8 de 650 ch et deux ponts moteurs. Il s\'attelle au porte-engins, livré avec si tu n\'en as pas.', prix: 164000, coul: 0x9d1218, grue: 0xb3141a, essieux: '6x4', dz: 1.4, pz: -1.65, cuve: 900, charge: 30, ech: [1.0, 4.14, -.20], fumee: 1, flex: .80,
     carac: [['Moteur', 'V8, 650 ch'], ['Charge utile', '30 t'], ['Treuil', '12 t sur la remorque']],
     geo: { fixe: true, pieds: [], repos: 0 }, masses: { m0: 10200, c0: [0, 1.04, -.95] }, treuil: 12000, e1: -2.6, piv: 1.81, pont: 2.95, moteur: 1.16, freins: [22000, 17500], sellette: [0, 1.22, 1.80],
     spec: { m: 10200, com: [0, 1.04, -.95], I: [3.4e4, 3.5e4, 7.4e3], groupe: 'camion', trainee: 7.2, roues: essieux([-2.6], [1.16, 2.46], 3700, 2500), boites: [[1.05, .20, 3.3, 0, .92, .15], [1.22, 1.22, 1.08, 0, 2.52, -1.10], [1.16, .62, .86, 0, 1.36, -3.05]] },
   },
   titan: {
-    id: 'titan', nom: '6x4 torpédo V8 grue rotative 50 t', court: 'Torpédo rotative', texte: 'La grue rotative de 50 t sur un torpédo V8 à deux ponts : la même force, avec un essieu de moins et un capot devant.', prix: 352000, coul: 0x17191d, grue: 0xe2560c, essieux: '6x4', torpedo: true, dz: -.335, pz: -3.385, ech: [1.0, 4.14, -1.93],
+    id: 'titan', nom: '6x4 torpédo V8 grue rotative 50 t', court: 'Torpédo rotative', texte: 'La grue rotative de 50 t sur un torpédo V8 à deux ponts : la même force, avec un essieu de moins et un capot devant.', prix: 352000, coul: 0x17191d, grue: 0xe2560c, essieux: '6x4', torpedo: true, dz: -.335, pz: -3.385, ech: [1.0, 4.14, -1.93], fumee: 1,
     geo: { tour: [0, 2.6, 1.35], recul: 1, base: 5.7, sortie: 6.6, elMax: 66 * DEG, elMin: -2 * DEG, repos: 12 * DEG, poulie: .29, panier: [5.4, 1.8, 1.95], pieds: [[-1, -1.1, 1.12, 2.2], [1, -1.1, 1.12, 2.2], [-1, 4.98, 1, 1.8], [1, 4.98, 1, 1.8]], course: 1.05, haut: .62 },
     masses: { m0: 25600, c0: [0, 1.06, .17], mt: 1900, yt: 1.9, mb: 2500, mx: 1600 }, fl: [.27, .33, 2.2], cap: capRot, capPan: pan(22.5, 5.6), treuil: 22.5e3, tPan: '22,5',
     e1: -4.335, piv: 3.1675, pont: 3.30, moteur: 1.16, freins: [26000, 21000],
     spec: { m: 31600, com: [0, 1.3, .65], I: [2.4e5, 2.45e5, 3.4e4], groupe: 'camion', trainee: 7.4, roues: essieux([-4.335], [2.48, 3.855], 5300, 5250), boites: null },
   },
 };
+/* ---------- Les voitures : pour se déplacer à plusieurs et, bientôt, tracter le porte-voiture ---------- */
+const vl = (x0, x1, z, R, av, ar, mot) => [[-x0, -z, 1, av], [x0, -z, 1, av], [-x1, z, 0, ar], [x1, z, 0, ar]].map(([x, z, dir, N], i) => ({ x, z, R, N0: N * G, dir: !!dir, mot: mot === 4 || (mot === 'av') === i < 2, dbl: false, f: .075, Iw: 1.1 }));
+const inertie = (m, L, l, h) => [m * (L * L + h * h) / 12, m * (L * L + l * l) / 12, m * (l * l + h * h) / 12];
+const auto = o => ({ voiture: true, geo: { fixe: true, pieds: [], repos: 0 }, grue: 0x17191b, treuil: 0, moteur: 1, son: 'essence', tb: .16, dz: 0, ...o });
+Object.assign(FICHES, {
+  golf: auto({
+    id: 'golf', nom: 'Compacte 5 portes turbo diesel', court: 'Compacte TDI', texte: 'Une vieille turbo diesel de 1999. Elle ne consomme rien, elle démarre toujours, et elle crache un gros nuage noir quand on appuie.', prix: 3200, coul: 0x7f0d12, essieux: '4x2', cuve: 55, fumee: 1, son: 'diesel',
+    carac: [['Moteur', '1.9 turbo diesel'], ['Puissance', '150 ch'], ['Places', '5']],
+    mot: { type: 'diesel', cv: 150, nm: 340, n0: 850, n1: 1850, n2: 2900, nmax: 4700 }, boite: [3.5, 1.94, 1.29, .97, .76, .62], pont: 3.45, vmax: 56, freins: [1500, 780], masses: { m0: 1380, c0: [0, .53, -.22] },
+    e1: -1.2675, piv: 1.2675, lum: [.60, .66, -1.95], ech: [-.42, .23, 1.98], pz: .12, attelage: [0, .42, 2.05],
+    hab: { c: .42, h: .06, s: .345, la: .625, sol: .255, toit: 1.40, zb: -1.02, yb: .915, ar: .86, fin: 1.72 },
+    spec: { m: 1380, com: [0, .53, -.22], I: inertie(1380, 4.15, 1.72, 1.4), groupe: 'camion', trainee: .75, roues: vl(.735, .728, 1.2675, .316, 405, 285, 'av'), boites: [[.82, .29, 2.0, 0, .56, -.05], [.60, .24, 1.12, 0, 1.12, .42]] },
+  }),
+  x6: auto({
+    id: 'x6', nom: 'SUV coupé V8 M', court: 'SUV V8', texte: 'V8 biturbo de 575 ch et quatre roues motrices. Cinq places, et 100 km/h en moins de cinq secondes.', prix: 68000, coul: 0x0b1f4a, jante: 0x1b1d20, essieux: '4x4', cuve: 85,
+    carac: [['Moteur', 'V8 biturbo'], ['Puissance', '575 ch'], ['Places', '5']],
+    mot: { type: 'essence', cv: 575, nm: 750, n0: 700, n1: 2200, n2: 5000, nmax: 6900 }, boite: [4.71, 3.14, 2.11, 1.67, 1.29, 1, .84, .67], pont: 3.15, vmax: 70, freins: [3300, 2300], masses: { m0: 2400, c0: [0, .66, 0] },
+    e1: -1.469, piv: 1.469, lum: [.72, .82, -2.10], ech: [-.62, .30, 2.50], pz: .15, attelage: [0, .45, 2.66],
+    hab: { c: .715, h: .13, s: .375, la: .735, sol: .43, toit: 1.70, zb: -1.04, yb: 1.215, ar: .98, fin: 2.0, siege: 0x6b4128, bord: 0x2a2c30, cuir: 1, ecran: 1, insert: 0x7d8388 },
+    spec: { m: 2400, com: [0, .66, 0], I: inertie(2400, 4.93, 1.96, 1.65), groupe: 'camion', trainee: 1.0, roues: vl(.835, .835, 1.469, .382, 600, 600, 4), boites: [[.94, .36, 2.36, 0, .70, .10], [.70, .28, 1.32, 0, 1.34, .45]] },
+  }),
+});
 /* la remorque : elle n'appartient à aucun tracteur */
 export const REMORQUE = {
       geo: { y: .90, l: 1.27, z0: -5.15, z1: 3.15, yc: 1.48, c0: -10.35, c1: -6.35, pivot: [0, 1.22, -9.35], r: [.38, 1.24], lr: 3.55, leve: -88 * DEG, basse: 17 * DEG },

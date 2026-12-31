@@ -21,7 +21,7 @@ Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique.
 
 Menu, puis Multijoueur. L'un ouvre sa partie et reçoit un code de cinq caractères, les autres (trois au plus) le tapent pour le rejoindre. Chacun garde ses camions et son argent, tout le monde répond aux mêmes appels et chaque entreprise touche la facture. La mise en relation passe par le serveur public de PeerJS, ensuite les ordinateurs se parlent directement.
 
-On peut aussi partir dans le même camion. À pied, près de la porte passager, la touche « agir » fait monter à bord : quatre places dans les gros camions, trois dans les deux petits plateaux. Sur place, un passager descend, prend la télécommande du camion de son ami, ou va tirer le câble et accrocher pendant que l'autre manœuvre. Le propriétaire du camion garde toujours la main : dès qu'il sort sa télécommande, l'autre se range.
+On peut aussi partir dans le même camion. À pied, près de la porte passager, la touche « agir » fait monter à bord : quatre places dans les gros camions, trois dans les deux petits plateaux, cinq dans les voitures avec le conducteur. Sur place, un passager descend, prend la télécommande du camion de son ami, ou va tirer le câble et accrocher pendant que l'autre manœuvre. Le propriétaire du camion garde toujours la main : dès qu'il sort sa télécommande, l'autre se range.
 
 ## Ce qui est simulé
 
@@ -81,7 +81,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Ave
 
 ## Crédits
 
-Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « MAN TGX 2010 V8 » par DevPoly3D, « scania Torpedo » par yarifmx, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery, « GAZelle Next » par Savelliy 07, « LCT 3000 '07 » par Daniel Zhabotinsky, « Generic passenger car pack » et « Generic civil service vehicles pack » par Comrade1280. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
+Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « MAN TGX 2010 V8 » par DevPoly3D, « scania Torpedo » par yarifmx, « Volkswagen VW Golf MK4 » par Jay-Artist (CC BY 3.0), « BMW X6 2014 M » par CVETKO (CC BY 3.0, usage non commercial seulement), « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery, « GAZelle Next » par Savelliy 07, « LCT 3000 '07 » par Daniel Zhabotinsky, « Generic passenger car pack » et « Generic civil service vehicles pack » par Comrade1280. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
 
 Photos de sols, de ciels et de feuillages, outillage et mobilier du dépôt : [Poly Haven](https://polyhaven.com) (CC0). Corps de l'opérateur : MakeHuman (CC0). Trompe : Pierre Sibanarco, [LaSonothèque](https://bigsoundbank.com) (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
 

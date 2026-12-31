@@ -1,13 +1,24 @@
 {
- "numero": 31,
- "version": "1.5.0",
+ "numero": 32,
+ "version": "1.6.0",
  "date": "2026-12-31",
  "notes": [
-  "Passagers dans tous les camions : à plusieurs, montez dans le même, jusqu'à quatre à bord",
-  "Un ami peut prendre la télécommande de ton camion ou accrocher le câble pendant que tu manœuvres",
-  "Le chauffeur est assis à la bonne hauteur, avec des jambes et une casquette ; le mot DÉPANNAGE dans le dos est remis à l'endroit"
+  "Deux voitures à conduire : une compacte 5 portes turbo diesel et un SUV coupé V8 de 575 ch",
+  "Cinq places dans les voitures : tes amis montent devant et derrière",
+  "La compacte crache une grosse fumée noire à l'accélération, et les cheminées des torpédos aussi",
+  "À plusieurs, tout le monde doit avoir cette version"
  ],
  "web": [
+  {
+   "nom": "autos.js",
+   "sha256": "4c893b91058293a871e2a97738429c5e71515aa7f384950394a453c90e76b78d",
+   "taille": 6164
+  },
+  {
+   "nom": "autosvue.js",
+   "sha256": "79bc04167eb63de9bd251fd00fd0e3f364ea7cddbce3a22ff909e4af88a82e25",
+   "taille": 24756
+  },
   {
    "nom": "barlow5.woff2",
    "sha256": "2bb52fb4fc06f72bb4207d0ef3961530ae27fb9cddbda5581d70b14ba44e3d4e",
@@ -60,8 +71,8 @@
   },
   {
    "nom": "decor.js",
-   "sha256": "0af6a617c1bf22009178e4d77893b041e98ea79e89ec612125903218762e6481",
-   "taille": 45727
+   "sha256": "da0fb0b2efaa726e1971495195c28caf4a13be8a81b0853222a66bb8cbbf5c5c",
+   "taille": 46247
   },
   {
    "nom": "depanneuse.js",
@@ -80,8 +91,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "1636c2ca10486322591723a7e4f8430fdd3ee4cd7739317d3cc7ce55bb7a3cea",
-   "taille": 28953
+   "sha256": "b1a73535fcb138fc15b8c11d18d335bedee6d5fa0e3f68f62881e9cb3e0ae094",
+   "taille": 29201
   },
   {
    "nom": "equipement.js",
@@ -110,13 +121,13 @@
   },
   {
    "nom": "homme.js",
-   "sha256": "55570ef024f03d660f7ba39b5ecdb920df9eb8298c40b619031064d9636891f9",
-   "taille": 17288
+   "sha256": "732cd85d20ecf92b72a915e7b8a8809cd6c7054a0cce42c0fc9ed1da84ca0eaf",
+   "taille": 17368
   },
   {
    "nom": "index.html",
-   "sha256": "ddd2d9c796241e6ad4825fb433f9b10aa44b079a8065d0c98c35677499178347",
-   "taille": 20320
+   "sha256": "dd4aedb64832e4dc80d6fa7852b56687debd5a3922783b1b244ab8b8a810ad6a",
+   "taille": 20501
   },
   {
    "nom": "interventions.js",
@@ -125,8 +136,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "b18bd23579aaaf3945ee8f0caf92d322e867b7405674ab169d1a532cc4ec4da1",
-   "taille": 146489
+   "sha256": "7ec21bdd16dce70576c00c6375a32b7c7f04b5068aaa4dea31538ccd688eb719",
+   "taille": 150612
   },
   {
    "nom": "lanceur.html",
@@ -142,6 +153,26 @@
    "nom": "lieuxvue.js",
    "sha256": "1bef98ab27320d30f8f530f83fe4cfa43a804d2b4cbaebd78e32d4f040c30fb8",
    "taille": 26631
+  },
+  {
+   "nom": "m/a_golf.bin",
+   "sha256": "b98be85ebedbaa0b41c282bc668ccf44d2d12f68007840f0c4ec12666d47b15a",
+   "taille": 8986024
+  },
+  {
+   "nom": "m/a_golf.json",
+   "sha256": "b92752faf9d18fe353c5b6a4fec2624413d0e200bace118975590ccbaac89d5c",
+   "taille": 1034
+  },
+  {
+   "nom": "m/a_x6.bin",
+   "sha256": "7d6dea3e64541ef6bd046bdb6d0fc4ad5a393737c594476f8da60ec0db312475",
+   "taille": 13265876
+  },
+  {
+   "nom": "m/a_x6.json",
+   "sha256": "ec837910fb9437349a5a72609f2a8c93910e9e90338a2f00ea7d86f295b152c2",
+   "taille": 1357
   },
   {
    "nom": "m/autres.bin",
@@ -1295,8 +1326,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "14873a1276fc1da16ad33e6e8a212fcb8f9869519ce986ffafa5df3a7896e71f",
-   "taille": 28502
+   "sha256": "0cd8b559fe887f6d80bbac74ad28a70659cd388b0cdd8363afff8c94d10dbffd",
+   "taille": 28768
   },
   {
    "nom": "modeles.js",
@@ -1320,8 +1351,8 @@
   },
   {
    "nom": "passagers.js",
-   "sha256": "cd9efe66ea35ecb82365d1f8b9d34c196749f4fb4d64dfc27e05e7f5039309c5",
-   "taille": 3766
+   "sha256": "6dc289723d08ee68825769c47a54a4e82c8c3bc49d1ff9131dfd8f8464a9cdd4",
+   "taille": 4376
   },
   {
    "nom": "peerjs.min.js",
@@ -1380,7 +1411,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "91858073823d365746ed81ffbd4694ca7455d49c9d3edec7f09005bb399b7f0d",
+   "sha256": "5937ecee380a677861146484ae45e277060aca2c6fcae04594a6c73bcc470545",
    "taille": 6893
   },
   {
@@ -1395,8 +1426,8 @@
   },
   {
    "nom": "son.js",
-   "sha256": "bb31f9e1fbd6753f7f342559f39ebe822eebb785cb1fc26f424fc423480bc7bc",
-   "taille": 9017
+   "sha256": "3a6e0276ef11ec460c76b546838f11e82a73a1c6fca9768323b1fbf8660f2ff4",
+   "taille": 11587
   },
   {
    "nom": "telecommande.js",
@@ -1420,8 +1451,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "6cb271d95baf521a0cffc596182b50b45ccaf562c641fc077cbfa0bfa85314c5",
-   "taille": 14693
+   "sha256": "ebf669db12e059ea846cdb88432ceee38758ae30cc65ee5486f3de99936447ed",
+   "taille": 17541
   },
   {
    "nom": "voitures.js",

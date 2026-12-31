@@ -64,17 +64,17 @@ let CASQ = null; function casquette() {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(X, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(X.length / 3 * 2), 2)); g.setIndex(I); g.computeVertexNormals(); return g;
 }
 const maille = (g, m) => { const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; return x; };
-/* assis : true pour le chauffeur, mains sur le volant ; { sol, th, ec } pour un passager. Sinon debout, télécommande en main. */
+/* assis : true pour le chauffeur, mains sur le volant (avec vol, il règle aussi ses jambes) ; { sol, th, ec } pour un passager. Sinon debout, télécommande en main. */
 export function modeleHomme(assis) {
   const M = matieresHomme(assis), G = new THREE.Group(), H = new THREE.Group(), T = new THREE.Group(), A = new Atelier(), nu = D.nuque; G.add(H);
-  const blouson = maille(!assis ? P.blouson : assis === true ? P.blouson_vol : P.blouson_pass, M.blouson); H.add(maille(P.gilet, M.gilet), blouson); T.position.set(...nu); H.add(T); const tete = new THREE.Group(); tete.position.set(-nu[0], -nu[1], -nu[2]); T.add(tete); tete.add(maille(P.tete, M.peau), maille(P.yeux, M.oeil));
+  const blouson = maille(!assis ? P.blouson : assis === true || assis.vol ? P.blouson_vol : P.blouson_pass, M.blouson); H.add(maille(P.gilet, M.gilet), blouson); T.position.set(...nu); H.add(T); const tete = new THREE.Group(); tete.position.set(-nu[0], -nu[1], -nu[2]); T.add(tete); tete.add(maille(P.tete, M.peau), maille(P.yeux, M.oeil));
   /* casque de chantier : calotte nervurée, visière, jugulaire */
   if (!assis) { const y = -.017, z = -.052, c = [[.1265, 1.735], [.128, 1.739], [.1255, 1.76], [.112, 1.812], [.082, 1.848], [.042, 1.866], [.001, 1.870]], k = lisser(new THREE.LatheGeometry(c.map(a => new THREE.Vector2(...a)), 48), 60); k.scale(.90, 1, 1.10); A.geo('casque', k, 0, y, z); const v = new THREE.CylinderGeometry(.1375, .1425, .010, 48); v.scale(.90, 1, 1.10); A.geo('casque', v, 0, 1.735 + y, z); const vi = new THREE.CylinderGeometry(.112, .118, .007, 36, 1, false, PI * .62, PI * .76); vi.scale(.90, 1, 1.0); A.geo('casque', vi, 0, 1.729 + y, z - .062, -.13); for (const x of [-.036, 0, .036]) A.t('casque', [[x, 1.800 + y, z - .115], [x * .95, 1.848 + y, z - .07], [x * .9, 1.868 - Math.abs(x) * .16 + y, z], [x * .95, 1.846 + y, z + .07], [x, 1.800 + y, z + .112]], .0065, 8, 28); A.b('stop', .058, .030, .004, 0, 1.783 + y, z - .137, .0015, .30); for (const s of [-1, 1]) A.t('sangle', [[s * .083, 1.722, z - .045], [s * .074, 1.66, z - .035], [s * .058, 1.59, z - .038], [s * .022, 1.553, z - .052], [0, 1.549, z - .056]], .0032, 6, 26); tete.add(A.fin(M)); }
   /* en cabine, le casque reste sur la couchette : une casquette */
   else { A.geo('casquette', CASQ ||= casquette(), 0, 0, 0); A.c('casquette', .0075, .006, 'y', 0, 1.802, -.048, 12); tete.add(A.fin(M)); }
   const main = (g, s) => { const x = maille(g, GANT.m); H.add(x); return x; }; let tc = null, os = null;
   if (assis) {
-    const v = assis === true, q = v ? {} : assis, m = v ? VOL : POSE, J = assoir(q.th ?? 1.5, q.sol ?? .33, q.ec ?? .14); H.add(maille(J.pantalon, M.pantalon), maille(J.bottes, M.bottes)); if (v) { H.position.set(...D3.dec); for (const g of [m.d, m.g]) G.add(maille(g, GANT.m)); } else { main(m.d); main(m.g); }
+    const v = assis === true || !!assis.vol, q = assis === true ? {} : assis, m = v ? VOL : POSE, J = assoir(q.th ?? 1.5, q.sol ?? .33, q.ec ?? .14); H.add(maille(J.pantalon, M.pantalon), maille(J.bottes, M.bottes)); if (v) { H.position.set(...D3.dec); for (const g of [m.d, m.g]) G.add(maille(g, GANT.m)); } else { main(m.d); main(m.g); }
   }
   else {
     tc = telecommande(false); H.add(tc.G);
