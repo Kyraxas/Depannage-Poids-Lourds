@@ -104,16 +104,16 @@ const inertie = (m, L, l, h) => [m * (L * L + h * h) / 12, m * (L * L + l * l) /
 const auto = o => ({ voiture: true, geo: { fixe: true, pieds: [], repos: 0 }, grue: 0x17191b, treuil: 0, moteur: 1, son: 'essence', tb: .16, dz: 0, ...o });
 Object.assign(FICHES, {
   golf: auto({
-    id: 'golf', nom: 'Compacte 5 portes turbo diesel', court: 'Compacte TDI', texte: 'Une vieille turbo diesel de 1999. Elle ne consomme rien, elle démarre toujours, et elle crache un gros nuage noir quand on appuie.', prix: 3200, coul: 0x7f0d12, essieux: '4x2', cuve: 55, fumee: 1, son: 'diesel',
-    carac: [['Moteur', '1.9 turbo diesel'], ['Puissance', '150 ch'], ['Places', '5']],
-    mot: { type: 'diesel', cv: 150, nm: 340, n0: 850, n1: 1850, n2: 2900, nmax: 4700 }, boite: [3.5, 1.94, 1.29, .97, .76, .62], pont: 3.45, vmax: 56, freins: [1500, 780], masses: { m0: 1380, c0: [0, .53, -.22] },
+    id: 'golf', nom: 'Compacte 5 portes turbo diesel préparée', court: 'Compacte TDI', texte: 'Une turbo diesel de 1999 au moteur gonflé à bloc : 400 ch et 900 Nm sur les roues avant. Elle a l\'air de rien, elle patine en troisième et elle crache un nuage noir quand on appuie.', prix: 16500, coul: 0x7f0d12, essieux: '4x2', cuve: 55, fumee: 1, son: 'diesel',
+    carac: [['Moteur', '1.9 turbo diesel'], ['Puissance', '400 ch'], ['Couple', '900 Nm'], ['Places', '5']],
+    mot: { type: 'diesel', cv: 400, nm: 900, n0: 850, n1: 2100, n2: 3100, nmax: 5000 }, boite: [3.5, 1.94, 1.29, .97, .76, .62], pont: 3.45, vmax: 76, patine: 1, adhV: 1.48, freins: [2500, 1250], masses: { m0: 1380, c0: [0, .53, -.22] },
     e1: -1.2675, piv: 1.2675, lum: [.60, .66, -1.95], ech: [-.42, .23, 1.98], pz: .12, attelage: [0, .42, 2.05],
     hab: { c: .42, h: .06, s: .345, la: .625, sol: .255, toit: 1.40, zb: -1.02, yb: .915, ar: .86, fin: 1.72 },
     spec: { m: 1380, com: [0, .53, -.22], I: inertie(1380, 4.15, 1.72, 1.4), groupe: 'camion', trainee: .75, roues: vl(.735, .728, 1.2675, .316, 405, 285, 'av'), boites: [[.82, .29, 2.0, 0, .56, -.05], [.60, .24, 1.12, 0, 1.12, .42]] },
   }),
   x6: auto({
     id: 'x6', nom: 'SUV coupé V8 M', court: 'SUV V8', texte: 'V8 biturbo de 575 ch et quatre roues motrices. Cinq places, et 100 km/h en moins de cinq secondes.', prix: 68000, coul: 0x0b1f4a, jante: 0x1b1d20, essieux: '4x4', cuve: 85,
-    carac: [['Moteur', 'V8 biturbo'], ['Puissance', '575 ch'], ['Places', '5']],
+    carac: [['Moteur', 'V8 biturbo'], ['Puissance', '575 ch'], ['Couple', '750 Nm'], ['Places', '5']],
     mot: { type: 'essence', cv: 575, nm: 750, n0: 700, n1: 2200, n2: 5000, nmax: 6900 }, boite: [4.71, 3.14, 2.11, 1.67, 1.29, 1, .84, .67], pont: 3.15, vmax: 70, freins: [3300, 2300], masses: { m0: 2400, c0: [0, .66, 0] },
     e1: -1.469, piv: 1.469, lum: [.72, .82, -2.10], ech: [-.62, .30, 2.50], pz: .15, attelage: [0, .45, 2.66],
     hab: { c: .715, h: .13, s: .375, la: .735, sol: .43, toit: 1.70, zb: -1.04, yb: 1.215, ar: .98, fin: 2.0, siege: 0x6b4128, bord: 0x2a2c30, cuir: 1, ecran: 1, insert: 0x7d8388 },

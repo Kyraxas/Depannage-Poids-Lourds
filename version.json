@@ -1,18 +1,18 @@
 {
- "numero": 32,
- "version": "1.6.0",
+ "numero": 33,
+ "version": "1.6.1",
  "date": "2026-12-31",
  "notes": [
-  "Deux voitures à conduire : une compacte 5 portes turbo diesel et un SUV coupé V8 de 575 ch",
-  "Cinq places dans les voitures : tes amis montent devant et derrière",
-  "La compacte crache une grosse fumée noire à l'accélération, et les cheminées des torpédos aussi",
+  "La compacte passe à 400 ch et 900 Nm : elle cire les pneus avant et dépasse 250 km/h s'il y a la place",
+  "Deux voitures à conduire : la compacte turbo diesel et un SUV coupé V8 de 575 ch, cinq places chacune",
+  "Grosse fumée noire à l'accélération sur la compacte et sur les cheminées des torpédos",
   "À plusieurs, tout le monde doit avoir cette version"
  ],
  "web": [
   {
    "nom": "autos.js",
-   "sha256": "4c893b91058293a871e2a97738429c5e71515aa7f384950394a453c90e76b78d",
-   "taille": 6164
+   "sha256": "3f5b4ce6b9a0841bd8caf1c831b49b13c92a0e0c47866a477079f4d207865e53",
+   "taille": 6306
   },
   {
    "nom": "autosvue.js",
@@ -1451,8 +1451,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "ebf669db12e059ea846cdb88432ceee38758ae30cc65ee5486f3de99936447ed",
-   "taille": 17541
+   "sha256": "4fdc58ad7dfed1418ac27dc96de42b38298b84fd1355080b00509cb1351902bd",
+   "taille": 17675
   },
   {
    "nom": "voitures.js",
