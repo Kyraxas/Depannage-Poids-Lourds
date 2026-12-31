@@ -1,11 +1,9 @@
 {
- "numero": 29,
- "version": "1.4.0",
+ "numero": 30,
+ "version": "1.4.1",
  "date": "2026-12-31",
  "notes": [
-  "Torpédo V8 6x4 : un tracteur à capot long pour le porte-engins, et une dépanneuse à grue rotative de 50 t",
-  "Le porte-engins se dételle : béquilles, air, verrou, et on le reprend avec un autre tracteur en reculant dessous",
-  "Spirales d'air entre la cabine et la remorque, caméra de recul à l'arrière de la remorque ou au-dessus de la sellette"
+  "Calandre du torpédo sans inscription"
  ],
  "web": [
   {
@@ -850,12 +848,12 @@
   },
   {
    "nom": "m/torpedo.bin",
-   "sha256": "8fb635cadf7ffa57e85c5fa91176875733901b215659dbbb14551bf2d3f35061",
-   "taille": 6842172
+   "sha256": "25110ac116efda8fc80314fcd5f1cb8f7abf955c99cc99e1b61ac40d2f84224f",
+   "taille": 6822372
   },
   {
    "nom": "m/torpedo.json",
-   "sha256": "76f3fc5c2391ec3daf735071224e53602b479d2eff3bc67bfc74205cf2afd565",
+   "sha256": "3b29fec5f7ad689953d31f877f900f8dc8bd25ec99be65c318e5f39acf9a60f7",
    "taille": 2784
   },
   {
