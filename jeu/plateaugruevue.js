@@ -2,7 +2,8 @@
 import * as THREE from './three.module.min.js';
 import { Atelier, matieres, peinture, std, salir, texte, poser } from './modeles.js';
 import { matieresEquip, stabilisateur, verin, diodes, basAlu, bavette } from './equipement.js';
-import { roues, matiereCamion, X } from './camion.js';
+import { roues } from './roues.js';
+import { matiereCamion, X } from './camion.js';
 import { cabine, chassis, passage, lisse, feux, POSTE } from './flechefixe.js';
 import { pont } from './plateauvue.js';
 const V3 = THREE.Vector3, PI = Math.PI, COLONNE = new V3(0, .8895, .4569).normalize();
@@ -34,7 +35,7 @@ export function modelePlateauGrue(f, couleur, coulEquip) {
   { const T = new Atelier(), y = -d, L = l2 - .20; T.b('grue', .102, .148, L, 0, y, l2 - L / 2 + .10, .009); T.b('grue', .14, .185, .06, 0, y, l2 + .07, .010); for (const s of [-1, 1]) { T.p('grue', [[l2 - .02, y + .06], [l2 + .10, y + .06], [l2 + .10, y - .16], [l2 - .06, y - .16]], .018, s * .058, .004, 1); T.c('acier', .025, .02, 'x', s * .072, y - .09, l2, 18); } T.c('acier', .085, .055, 'x', 0, y - .09, l2, 30); T.c('noir', .06, .13, 'x', .15, y + .02, l2 - .16, 24); T.c('galva', .075, .012, 'x', .09, y + .02, l2 - .16, 26); T.c('galva', .075, .012, 'x', .215, y + .02, l2 - .16, 26); for (let k = 0; k < 8; k++) T.geo('cable', new THREE.TorusGeometry(.064, .006, 6, 26), .10 + k * .014, y + .02, l2 - .16, 0, PI / 2, 0); T.b('travail', .10, .07, .05, 0, y - .03, l2 + .13, .012, .6); e2.add(T.fin(M, H)); }
   const vb = verin(M, { R: .078, L: .74, Lt: .70, oeil: .062, l: .10, h: 2.2 }), vj = verin(M, { R: .062, L: .82, Lt: .72, oeil: .05, l: .09, h: 2.6 }), bielle = new THREE.Group(); tour.add(vb.a, vb.b); fl.add(vj.a, vj.b); { const T = new Atelier(); for (const s of [-1, 1]) { T.b('grue', .022, .07, .30, s * .075, 0, .13, .01); T.c('acier', .035, .03, 'x', s * .08, 0, .27, 18); } bielle.add(T.fin(M, H)); fl.add(bielle); }
   const pieds = g.pieds.map((_, i) => { const p = stabilisateur(M, i, { ...g, pieds: g.pieds }); G.add(p.G); return p; }), ver = [-1, 1].map(s => { const v = verin(M, { R: .072, L: 1.05, Lt: 1.0, oeil: .06, l: .10, h: 1.0 }); G.add(v.a, v.b); return { ...v, s }; });
-  const Rz = roues(S.roues, M, 'roue_av', 'roue_ar'); for (const r of Rz) G.add(r.g); const u = new V3(), w = new V3();
+  const Rz = roues(S.roues, M); for (const r of Rz) G.add(r.g); const u = new V3(), w = new V3();
   return { f, G, M, plateau: true, cab, vol, conducteur, ext, dedans, vd: [0, 0], poste: [POSTE[0], POSTE[1], POSTE[2] + dz], dz, D, B, poulies: [], guides: () => [], oriente() { },
     peindre(c, q) { M.caisse.color.set(c); M.Cr_Exterieur.userData.peint.set(c); M.grue.color.set(q); const l = h => { const k = new THREE.Color(h); return k.r * .3 + k.g * .59 + k.b * .11 > .28 ? 0x16181a : 0xffffff; }; for (const [m, k] of lettres) m.material.color.set(l(k === 'c' ? c : q)); },
     maj(d_, dt, t) {

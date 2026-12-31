@@ -1,4 +1,5 @@
 // Dépannage Poids Lourds : le plateau coulissant, construit pour le jeu. Cabine d'après Savelliy 07 (« GAZelle Next », CC BY 4.0), sans les marques.
+import { roues, matRoues } from './roues.js';
 import * as THREE from './three.module.min.js';
 import { DEG } from './phys.js';
 import { Atelier, matieres, peinture, std, salir, texte, poser, bandes } from './modeles.js';
@@ -6,8 +7,6 @@ import { piece, tableau, matiereCamion } from './camion.js';
 import { matieresEquip, verin, diodes, basAlu, bavette } from './equipement.js';
 import { modeleHomme } from './homme.js';
 const V3 = THREE.Vector3, PI = Math.PI, AXE = new V3(0, .6695, .7428), CENTRE = [-.5173, 1.4782, -1.3554];
-/* une roue fine d'utilitaire : simple devant, jumelée derrière */
-function roueFine(M, r) { const g = new THREE.Group(), spin = new THREE.Group(), c = r.x < 0 ? 0 : PI; g.add(spin); if (!r.dbl) { const q = piece('gaz_roue', M, { h: .35 }); q.rotation.y = c; spin.add(q); } else { const q = piece('roue_ar', M, { h: .35 }), k = r.R / .536; q.scale.set(k * .92, k, k); q.rotation.y = c; spin.add(q); } return { g, spin }; }
 /* la cabine courte, posée sur son essieu avant */
 function cabineCourte(M, G, za) {
   const dz = za + 1.939, C = new THREE.Group(); C.position.z = dz; G.add(C); C.add(piece('gaz', M)); const vol = new THREE.Group(), v = new THREE.Group(); v.add(piece('gaz_vol', M, { ombre: false, h: 1.4 })); v.position.set(...CENTRE); vol.add(v, piece('gaz_col', M, { ombre: false })); vol.userData.v = v; C.add(vol);
@@ -59,7 +58,7 @@ export function pont(f, M, G, lettres) {
 }
 export function modelePlateau(f, couleur, coulEquip) {
   const alu = !!f.geo.alu, P = f.geo.plat, S = f.spec, M = matieresEquip(matiereCamion(couleur, { ...matieres(), caisse: peinture(couleur), grue: peinture(coulEquip) })), G = new THREE.Group(), A = new Atelier(), lettres = [];
-  M.garni = std(alu ? 0x5f6468 : 0x94989a, .95); M.dash = salir(std(0x565b5f, .88), .3); M.tissu = std(0x4b5157, .95); M.jante = salir(std(0xc9cdd0, .34, .8), 1.1); M.ecrouf = std(0x9aa0a4, .35, .9); M.coffreP = salir(std(0x1a1c1e, .62, .05), .45); for (const k of ['caisse', 'plast', 'noir', 'dash', 'garni', 'phare', 'chrome', 'gomme']) M[k].side = THREE.DoubleSide;
+  M.garni = std(alu ? 0x5f6468 : 0x94989a, .95); M.dash = salir(std(0x565b5f, .88), .3); M.tissu = std(0x4b5157, .95); matRoues(M, true); M.ecrouf = std(0x9aa0a4, .35, .9); M.coffreP = salir(std(0x1a1c1e, .62, .05), .45); for (const k of ['caisse', 'plast', 'noir', 'dash', 'garni', 'phare', 'chrome', 'gomme']) M[k].side = THREE.DoubleSide;
   const za = S.roues[0].z, zr = S.roues[2].z, { vol, cab, conducteur, dz } = (alu ? cabineAvancee : cabineCourte)(M, G, za), R = .354, avF = alu ? 2.9 : 1.1;
   /* châssis : longerons, traverses, réservoirs, échappement, transmission et ponts */
   const fin = alu ? 3.30 : 3.62; for (const s of [-1, 1]) { A.b('chassis', .07, .19, fin + avF, s * .40, .60, (fin - avF) / 2, .012); A.b('chassis', .11, .012, fin + avF, s * .385, .692, (fin - avF) / 2, .003); A.b('chassis', .11, .012, fin + avF, s * .385, .508, (fin - avF) / 2, .003); for (let i = 0; i < 14; i++) if (-.8 + i * .32 < fin - .05) A.c('galva', .012, .02, 'x', s * .438, .63, -.8 + i * .32, 6); } for (const z of [-.6, .35, 1.25, 2.75, 3.5]) A.b('chassis', .76, .13, .07, 0, .6, z, .01);
@@ -79,7 +78,7 @@ export function modelePlateau(f, couleur, coulEquip) {
   rampeBasse(A, 2.175, za + .82); } G.add(A.fin(M));
 
   const { B, D } = pont(f, M, G, lettres);
-  const ver = [-1, 1].map(s => { const v = verin(M, { R: .048, L: .86, Lt: .80, oeil: .045, l: .08, h: .8 }); G.add(v.a, v.b); return { ...v, s }; }), Rz = S.roues.map(r => { const q = roueFine(M, r); G.add(q.g); return q; }), u = new V3(), w = new V3();
+  const ver = [-1, 1].map(s => { const v = verin(M, { R: .048, L: .86, Lt: .80, oeil: .045, l: .08, h: .8 }); G.add(v.a, v.b); return { ...v, s }; }), Rz = roues(S.roues, M, true).map(q => { G.add(q.g); return q; }), u = new V3(), w = new V3();
   return { f, G, M, plateau: true, cab, vol, conducteur, volC: alu ? null : [-.165, .02], poste: alu ? [.287, -.47, 4.2 - 1.64 + dz] : [.283, -.36, 4.2 - .70 + dz], dz: f.dz, D, B, poulies: [], guides: () => [], oriente() { },
     peindre(c, g) { M.caisse.color.set(c); M.grue.color.set(g); const q = h => { const k = new THREE.Color(h); return k.r * .3 + k.g * .59 + k.b * .11 > .28 ? 0x16181a : 0xffffff; }; for (const [m, k] of lettres) m.material.color.set(q(k === 'c' ? c : g)); },
     maj(d, dt, t) {

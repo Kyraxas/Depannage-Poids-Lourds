@@ -1,12 +1,13 @@
 {
- "numero": 26,
- "version": "1.2.1",
+ "numero": 27,
+ "version": "1.3.0",
  "date": "2026-12-31",
  "notes": [
-  "Les neuf camions revus un par un : plus aucune pièce qui flotte (lettrage, rails, feux, coffres, garde-boue, feux de travail)",
-  "Grandes cabines : intérieur sombre au lieu de la couleur de carrosserie, chauffeur assis à la bonne hauteur, passages de roue fermés",
-  "Plus de détails sur toutes les dépanneuses : calandre, essuie-glaces, crochets de remorquage, ouïes, bandes et feux à LED, moyeux, lames de ressort",
-  "Compteur du plateau léger de nouveau lisible, salissures moins marquées sur les plastiques noirs"
+  "Nouvelles roues sur tous les camions : vrais pneus sculptés avec inscriptions en relief, jantes percées, écrous et moyeux",
+  "Des roues propres : elles ne se salissent plus qu'en roulant dans la terre, et le nettoyeur les remet à neuf",
+  "À l'atelier, choisis tes jantes : alu poli, acier gris, blanc, noir, rouge ou la couleur que tu veux",
+  "Les jantes choisies sont enregistrées et visibles par les autres joueurs",
+  "À plusieurs, tout le monde doit avoir la version 1.3.0"
  ],
  "web": [
   {
@@ -26,8 +27,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "f1851c168a695dfa44c9ee04fd0ff860193627f46dce9b33621eda24aef7df3c",
-   "taille": 33982
+   "sha256": "dd270fafd5caac8e2d65ebfc845de8ea6d18b57b757b9c9e8ac71aa1ccdc0b75",
+   "taille": 33106
   },
   {
    "nom": "carriere.js",
@@ -81,8 +82,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "4fdeb79634266d662f89c3938ba53f1e9d69927cae70dc87c8ddc1702aeabbad",
-   "taille": 23955
+   "sha256": "683823fda3b384193d826872847cfcc4080fc793835455b359ac0c3c3164f7dc",
+   "taille": 24047
   },
   {
    "nom": "equipement.js",
@@ -96,8 +97,8 @@
   },
   {
    "nom": "flechefixe.js",
-   "sha256": "ace889ee911ef311c99981c2aa416cf07a0085db00d17c2d723b220ea64becd6",
-   "taille": 33407
+   "sha256": "ba68a5f813246c9f7dc88054713861d2253930f5ce9a4907f74e6a735ea2acbf",
+   "taille": 33414
   },
   {
    "nom": "foret.js",
@@ -116,8 +117,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "fb8d05a4b948f7200703e178de9b80742512ef8aa9d3c45ba40b73c97dac5a6c",
-   "taille": 20310
+   "sha256": "84737abc9159e1d8d18b0482ab4ece11f3dfd972ddf4558c8a13c4ce758cdb7e",
+   "taille": 20260
   },
   {
    "nom": "interventions.js",
@@ -126,8 +127,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "b5e64aeab58ab7819a7696a1aa1b97981551ce017c6612708368ae50a41cea9c",
-   "taille": 126393
+   "sha256": "d657010eedd721737bec79e6df7fca630162f88192637886ab7b1f421e6071f0",
+   "taille": 126545
   },
   {
    "nom": "lanceur.html",
@@ -146,13 +147,13 @@
   },
   {
    "nom": "m/autres.bin",
-   "sha256": "c86e7bff26aaaac0950156e83625ecfa142f7f5f64d076cc428cb74e3564b543",
-   "taille": 2824836
+   "sha256": "60dcf578688a22c650f2978a9284566611aa0f6f22a2a9422f954c94156e888b",
+   "taille": 2769564
   },
   {
    "nom": "m/autres.json",
-   "sha256": "57f1261862754721c1b13f07fade5444b540870d3dc76f3fbf309f3a620a29ed",
-   "taille": 336
+   "sha256": "39aeaf637456ef09fdb36e18091a4497804114e96281f2e8f69f069cdbd35cd3",
+   "taille": 231
   },
   {
    "nom": "m/c_Barre_c.jpg",
@@ -290,36 +291,6 @@
    "taille": 164680
   },
   {
-   "nom": "m/c_Jante_2_c.jpg",
-   "sha256": "8b9620fe33b430b05f0382837bce03a151422f69dc734a747dfda207aa8a806c",
-   "taille": 194772
-  },
-  {
-   "nom": "m/c_Jante_2_m.jpg",
-   "sha256": "9768a9abb3e825e48acc6c7b7cd96d05253883a947d46383179d3b12bf30745b",
-   "taille": 101686
-  },
-  {
-   "nom": "m/c_Jante_2_n.jpg",
-   "sha256": "2b4dbb7f76295f69fa404018a161c0c1cfdf5f2d0bf1a206d1f62a1e27306605",
-   "taille": 366021
-  },
-  {
-   "nom": "m/c_Jante_c.jpg",
-   "sha256": "05395b56a19b97660c73371c755c0d021ae7c96a7c0653529a68b19b8ecf14f7",
-   "taille": 162563
-  },
-  {
-   "nom": "m/c_Jante_m.jpg",
-   "sha256": "0392907010f91124dd12a974b9b6da083b485bd840cef0c43ba2ea954f611691",
-   "taille": 94998
-  },
-  {
-   "nom": "m/c_Jante_n.jpg",
-   "sha256": "7bda598ee099002cd75928b055f6e13f6862e3dba2c4931dcdddd3db6e6b94a2",
-   "taille": 313803
-  },
-  {
    "nom": "m/c_Par_boue_c.jpg",
    "sha256": "950d6491bba9a85a1653731265faa576f7c9679dd39e822dec9830658f009d66",
    "taille": 44004
@@ -348,21 +319,6 @@
    "nom": "m/c_Phare_n.jpg",
    "sha256": "df59df9724122eaf8669f72f7c8e4efde1aa50f5ec31d226316b240a4b0e3791",
    "taille": 1418768
-  },
-  {
-   "nom": "m/c_Pneu_c.jpg",
-   "sha256": "75cef559a7079106860fce1bbefefc602c80585de9d18cb493d06a9904356d93",
-   "taille": 29299
-  },
-  {
-   "nom": "m/c_Pneu_m.jpg",
-   "sha256": "8e2390971759758961603c396774fa4b8540972794d42d91fd2e10051a48e230",
-   "taille": 7798
-  },
-  {
-   "nom": "m/c_Pneu_n.jpg",
-   "sha256": "fa32a1e2284f15124377eb629d67bc70f8817dd2e35c5a3b2db703d1f1f8d8ee",
-   "taille": 366079
   },
   {
    "nom": "m/c_Retro_c.jpg",
@@ -395,51 +351,6 @@
    "taille": 1158376
   },
   {
-   "nom": "m/c_bande_c.jpg",
-   "sha256": "f6cc33ba510e442ff52d1b11c4f5b926228ab72a9f41d2dde585dfd1e287757b",
-   "taille": 74837
-  },
-  {
-   "nom": "m/c_bande_m.jpg",
-   "sha256": "37a187baf92b9ac1b530a2f88359ce750abc19747dbbcee4b4fc16f4832b6c21",
-   "taille": 7795
-  },
-  {
-   "nom": "m/c_bande_n.jpg",
-   "sha256": "0a38cfc1351c0afae9b26dde288469812dcda918e052603a675f4ed2c96bef2e",
-   "taille": 164629
-  },
-  {
-   "nom": "m/c_flanc_c.jpg",
-   "sha256": "0db6473cf501907513270bb2847b60aa42d4ea96f1c3f3ccc1430e68f445b134",
-   "taille": 125048
-  },
-  {
-   "nom": "m/c_flanc_m.jpg",
-   "sha256": "37a187baf92b9ac1b530a2f88359ce750abc19747dbbcee4b4fc16f4832b6c21",
-   "taille": 7795
-  },
-  {
-   "nom": "m/c_flanc_n.jpg",
-   "sha256": "0bf2751ab0c3a7228c6c581983e7a0e6ffd6ebb270f3561178e2ae2262eb2ba9",
-   "taille": 454094
-  },
-  {
-   "nom": "m/c_jantes_c.jpg",
-   "sha256": "0b6a30547e70f4a393b255d2a546152f97cbca73d0dba229c2a39a729d57fee4",
-   "taille": 161463
-  },
-  {
-   "nom": "m/c_jantes_m.jpg",
-   "sha256": "09f0cd0f9f4fb3ca23c4b0580e13429ff31f420a6480dd8193f9ad4a605f545d",
-   "taille": 42128
-  },
-  {
-   "nom": "m/c_jantes_n.jpg",
-   "sha256": "1aac8a7e6e5722c148f7102cc58f3f08f871cd7221721ef40ce37b6551133b4b",
-   "taille": 89445
-  },
-  {
    "nom": "m/c_kalmar_c.jpg",
    "sha256": "19d213106890f6de30f2fca8fc8a37e39885118265b56907f9639087e50073b6",
    "taille": 322472
@@ -453,21 +364,6 @@
    "nom": "m/c_kalmar_n.jpg",
    "sha256": "ae6137a3b7c7298d9235389ef8c3dbc31f6c7e9e2b82ec7d206aaac71bcacea8",
    "taille": 618971
-  },
-  {
-   "nom": "m/c_moyeu_c.jpg",
-   "sha256": "d538f2e156dc07baac1258b698a668392aab16e69d837867a84fccf7d6636a6c",
-   "taille": 487083
-  },
-  {
-   "nom": "m/c_moyeu_m.jpg",
-   "sha256": "99f8943c59320de222b0354cd0d25dd776bc70d416b86e18d50c13954ba5eb67",
-   "taille": 7798
-  },
-  {
-   "nom": "m/c_moyeu_n.jpg",
-   "sha256": "5539ddc3e25e24b737922350abb84ea477c34a27450c50610eee4a8ac8cd53aa",
-   "taille": 207363
   },
   {
    "nom": "m/c_neige1_c.jpg",
@@ -540,6 +436,31 @@
    "taille": 844246
   },
   {
+   "nom": "m/c_roue_c.jpg",
+   "sha256": "3d758d16b3cd3969fd44a94d9d9304bd495969f0df495fc41f5a44198e0ffc51",
+   "taille": 291235
+  },
+  {
+   "nom": "m/c_roue_n.jpg",
+   "sha256": "58cbe6b1ca0991b5c6bd5e47aad26ff9d50dc51a9ba9956066a092cee8170f53",
+   "taille": 1649011
+  },
+  {
+   "nom": "m/c_roue_r.jpg",
+   "sha256": "a3bec6955f0451e2f23af283a404af02532775b5cea4c0daf27f9b49c02e349c",
+   "taille": 75171
+  },
+  {
+   "nom": "m/c_tour_n.jpg",
+   "sha256": "29708e5c6f9f338432f0942638801ea55c6dd1d20634a8b29ea4077f257c71fe",
+   "taille": 34828
+  },
+  {
+   "nom": "m/c_tour_r.jpg",
+   "sha256": "2a5ae6f816e4ce773f525fac66deae18250145342cf29dfeaf03b1c48f8d9ab3",
+   "taille": 45215
+  },
+  {
    "nom": "m/cabines.bin",
    "sha256": "a5da45730eaed722be0ec9769e2290649e41f65fd8ea0e7cdd5744ba12154dd7",
    "taille": 522528
@@ -551,13 +472,13 @@
   },
   {
    "nom": "m/camion.bin",
-   "sha256": "ba306a8ac33c672b83e58c628cb99504f19f61668e23db5ddf7f8b6a6d68fdbe",
-   "taille": 15184272
+   "sha256": "f62117c75ef92454079e842eeddf3ba737e6927ff6f67de490112b24417b77ae",
+   "taille": 14459808
   },
   {
    "nom": "m/camion.json",
-   "sha256": "bd2c2610113a732d72afa1f47303692bfa180cb1ee7a52510f19e3f26365bc0d",
-   "taille": 4322
+   "sha256": "024f94745086d45d187bb0e86d1235d1205960638a4195d524f2f6f31be5a97d",
+   "taille": 3584
   },
   {
    "nom": "m/ciel_jour.jpg",
@@ -711,13 +632,13 @@
   },
   {
    "nom": "m/gaz.bin",
-   "sha256": "29193fe8738b517ab9f828792592c09e9ed0b8b6797f65010f6ba4a7e55286f7",
-   "taille": 3046008
+   "sha256": "d3d04475899cfa6c30675c72fc6a3fa4a9318814365abff5e0217914021b04d1",
+   "taille": 2730696
   },
   {
    "nom": "m/gaz.json",
-   "sha256": "868c896440e87cf0736a237a1981f10c285c2362510a75bed907ebaa8b2a9501",
-   "taille": 1047
+   "sha256": "c7de5581cc1675b1d46d25ba08b12851cb9fe0722d2533e7a9f569a420c5f191",
+   "taille": 807
   },
   {
    "nom": "m/homme.bin",
@@ -798,6 +719,16 @@
    "nom": "m/props_n.jpg",
    "sha256": "92fad629f0e6e887cf332f24bb1609544b8abb05b28f6759bc9dc12bba2ec177",
    "taille": 1051555
+  },
+  {
+   "nom": "m/roues.bin",
+   "sha256": "65466dd087774c64cc2fe9641a86b368ad090b9e86db01e0eaf886634f278e5c",
+   "taille": 3909368
+  },
+  {
+   "nom": "m/roues.json",
+   "sha256": "49340e2eb5afb77ad1c95a3bb695fe6a416c744e8424164d6c2d3eee94d26c6d",
+   "taille": 1499
   },
   {
    "nom": "m/s_beton_c.jpg",
@@ -1336,13 +1267,13 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "5278e1220778ff04b17d715c5dfd7f622890cebca4248751a663786137a02e7f",
-   "taille": 27498
+   "sha256": "4cd2c07cfe2eba3491bc6b5b9fad44cd9371fe33365a22ee2d37dbc5fc4f7ce0",
+   "taille": 27998
   },
   {
    "nom": "modeles.js",
-   "sha256": "a15a58a89365a045fcc4a55d842c8483e1238055d12df425c598864d9ce3f811",
-   "taille": 26063
+   "sha256": "e2fd6baa03d9a543272fba13c5a04362a94016d532e4060bb7f3677326635573",
+   "taille": 22277
   },
   {
    "nom": "monde.js",
@@ -1381,13 +1312,13 @@
   },
   {
    "nom": "plateaugruevue.js",
-   "sha256": "4faba046c53d3365271e6238415cd5c824d761688647a8100543443fccdc2dd8",
-   "taille": 14265
+   "sha256": "5581500d15ec04c355b3d69f6755ed0204ac051d6e5815bf47009da0e8e22b3c",
+   "taille": 14272
   },
   {
    "nom": "plateauvue.js",
-   "sha256": "89920e67a3052b4952185c175bbcb0b0f5e4393d8065aee59aded33cdabe79c0",
-   "taille": 25574
+   "sha256": "23b3e8d885b852ab2269f0888ed47664434a0fb03c7f283e36b353ed2d217aca",
+   "taille": 25158
   },
   {
    "nom": "porteengins.js",
@@ -1396,8 +1327,8 @@
   },
   {
    "nom": "porteenginsvue.js",
-   "sha256": "e0dd5e34833441b82e85e4ffba2613760dfb94ba298430acb3d02ca956526a92",
-   "taille": 14789
+   "sha256": "5032e7ab26f7daf300509df5005cbe94040696f6d41ecb76780afa272a6fad9b",
+   "taille": 14774
   },
   {
    "nom": "post.js",
@@ -1416,8 +1347,13 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "472db372611edcf66ad32bbb82858dc369da36255a54c64b858e2487f7c3067f",
+   "sha256": "9049cc4ec67039b76ddc00dc6cccdd4c38fd4b0af8ad814c0126002f869d2b88",
    "taille": 6893
+  },
+  {
+   "nom": "roues.js",
+   "sha256": "69eeefdaf6e820764296933d1b7d4f8c8efdf0282d0618674e5e4d3735b3c506",
+   "taille": 4665
   },
   {
    "nom": "sauve.js",
@@ -1446,8 +1382,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "45ac1ca385fc2710fb1fbcfa254104efb5fba1b790cdf2f37d041bb291534c0b",
-   "taille": 12370
+   "sha256": "8e9e4971b8005e25323feb012efa979f161e9ba2af9aa713e96611e566abf358",
+   "taille": 12438
   },
   {
    "nom": "voitures.js",

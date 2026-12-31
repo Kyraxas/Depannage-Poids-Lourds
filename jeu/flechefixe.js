@@ -3,7 +3,8 @@ import * as THREE from './three.module.min.js';
 import { DEG } from './phys.js';
 import { Atelier, matieres, peinture, std, salir, texte, poser, chaine, arche, bandes } from './modeles.js';
 import { matieresEquip, beche, panier, verin, diodes, basAlu, bavette } from './equipement.js';
-import { piece, pose, roues, volant, tableau, matiereCamion, tourelle, collier, guide, TR, X, BAS } from './camion.js';
+import { roues } from './roues.js';
+import { piece, pose, volant, tableau, matiereCamion, tourelle, collier, guide, TR, X, BAS } from './camion.js';
 import { modeleHomme } from './homme.js';
 const V3 = THREE.Vector3, PI = Math.PI;
 
@@ -124,7 +125,7 @@ export function modeleFixe(f, couleur, coulGrue) {
   const tour = tourelle(M, G, geo, true, socle(!esc)), B = fleche(M, geo, { ...(esc || f.id === 'fixe6' ? { w: .42, h: .54 } : f.id === 'court' ? { w: .38, h: .48 } : { w: .48, h: .62 }), l1: geo.base - (esc ? 1.3 : 1.4), texteF: f.tFl }), { fl, s2, s3, poulies, l1 } = B; fl.position.set(0, 2.6, -geo.recul); tour.add(fl); for (const l of B.lettres) lettres.push([l, 'g']);
   const petit = f.id === 'court', bl = petit ? -.27 : esc || f.id === 'fixe6' ? -.30 : -.34, ver = [-1, 1].map(s => { const v = verin(M, { R: petit ? .092 : esc ? .105 : .115, L: 1.20, Lt: 1.62, oeil: .10, l: .14, h: 2.6 }); tour.add(v.a, v.b); return { ...v, s }; });
   const pieds = geo.pieds.map((_, i) => { const p = beche(M, i, geo); G.add(p.G); return p; }), pan = panier(M, geo, { tonnes: f.tPan, colonne: true }); G.add(pan.G);
-  const Rz = roues(S.roues, M, 'roue_av', 'roue_ar'); for (const r of Rz) G.add(r.g); const u = new V3(), w = new V3(), dv = new V3(), q1 = new THREE.Quaternion();
+  const Rz = roues(S.roues, M); for (const r of Rz) G.add(r.g); const u = new V3(), w = new V3(), dv = new V3(), q1 = new THREE.Quaternion();
   return {
     f, G, M, tour, fl, cab, vol, tete: s3, poulies, conducteur, poste: [POSTE[0], POSTE[1], POSTE[2] + dz], dz, ext, dedans,
     guides: L => [[.42, .425, .17], B.G.a, B.G.b, B.G.c, [l1 + .22 + (L - geo.base) / 2, B.G.d, .17], [L - .6, B.G.e, .15]],

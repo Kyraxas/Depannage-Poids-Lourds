@@ -45,7 +45,7 @@ Menu, puis Multijoueur. L'un ouvre sa partie et reçoit un code de cinq caractè
 ![Le dépôt agrandi](images/depot.jpg)
 
 - **Les dépannages sur place :** crevaison, batterie à plat, moteur qui chauffe, panne sèche. On répare au bord de la route avec l'outillage du camion, sans remorquer.
-- **La partie :** elle s'enregistre toute seule, avec quatre emplacements en plus. La peinture et le nom de l'entreprise, inscrit sur les portières et le hangar, se changent à l'atelier, au fond du hangar.
+- **La partie :** elle s'enregistre toute seule, avec quatre emplacements en plus. La peinture, les jantes (alu poli ou peintes) et le nom de l'entreprise, inscrit sur les portières et le hangar, se changent à l'atelier, au fond du hangar.
 
 ## Commandes
 
@@ -73,7 +73,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Ave
 
 ## Crédits
 
-Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « Truck Wheels » par HGowl, « MAN TGX 2010 V8 » par DevPoly3D, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery, « GAZelle Next » par Savelliy 07, « LCT 3000 '07 » par Daniel Zhabotinsky, « Generic passenger car pack » et « Generic civil service vehicles pack » par Comrade1280. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
+Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « MAN TGX 2010 V8 » par DevPoly3D, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery, « GAZelle Next » par Savelliy 07, « LCT 3000 '07 » par Daniel Zhabotinsky, « Generic passenger car pack » et « Generic civil service vehicles pack » par Comrade1280. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
 
 Photos de sols, de ciels et de feuillages, outillage et mobilier du dépôt : [Poly Haven](https://polyhaven.com) (CC0). Corps de l'opérateur : MakeHuman (CC0). Trompe : Pierre Sibanarco, [LaSonothèque](https://bigsoundbank.com) (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
 

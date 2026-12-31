@@ -5,6 +5,7 @@ import { Reseau, PROTO, MAX } from './reseau.js';
 import { FICHES } from './vehicules.js';
 import { CLIENTS } from './depanneuse.js';
 import { modeleHomme } from './homme.js';
+import { ALU, finition } from './roues.js';
 export const TEINTES = ['#ffc400', '#4fc3f7', '#8bd450', '#ff8ac6'];
 const RETARD = .13, CADENCE = 1 / 15, V3 = THREE.Vector3, maint = () => performance.now() / 1000, r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1e3) / 1e3, r4 = v => Math.round(v * 1e4) / 1e4, hd = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
 const T_ = RAPIER.RigidBodyType;
@@ -98,8 +99,8 @@ export function creerEquipe(j) {
   Eq.camion = () => { if (Eq.on) R.dit({ k: 'cam', c: j.carte() }); };
 
   /* ---------- Les joueurs ---------- */
-  const carteSaine = c => c && typeof c.id === 'string' && Object.hasOwn(FICHES, c.id) && Array.isArray(c.t) && c.t.length === 2 && c.t.every(x => Number.isInteger(x) && x >= 0 && x <= 0xffffff) && (c.n === undefined || typeof c.n === 'string');
-  function habille(q, c) { if (!carteSaine(c)) return; if (q.d && q.c?.id === c.id) { q.c = c; q.v.peindre(...c.t); j.nomme(q.v, c.n, c.t[0]); return; } if (q.d) j.demonte(q); q.c = c; const { d, v } = j.fabrique(c.id, c.t, q.num); j.nomme(v, c.n, c.t[0]); q.d = d; q.v = v; q.place = false; d.loin = true; d.dormir(true); d.rb.setBodyType(T_.KinematicPositionBased, true); if (d.semi) d.semi.rb.setBodyType(T_.KinematicPositionBased, true); d.rb.setTranslation({ x: 0, y: -60 - q.num * 8, z: 0 }, true); d.charge(0); q.T = q.T.filter(m => m.c.i === c.id); }
+  const carteSaine = c => c && typeof c.id === 'string' && Object.hasOwn(FICHES, c.id) && Array.isArray(c.t) && c.t.length === 3 && c.t.every((x, i) => Number.isInteger(x) && x >= 0 && x <= (i === 2 ? ALU : 0xffffff)) && (c.n === undefined || typeof c.n === 'string');
+  function habille(q, c) { if (!carteSaine(c)) return; if (q.d && q.c?.id === c.id) { q.c = c; q.v.peindre(...c.t); finition(q.v.M, c.t[2]); j.nomme(q.v, c.n, c.t[0]); return; } if (q.d) j.demonte(q); q.c = c; const { d, v } = j.fabrique(c.id, c.t, q.num); j.nomme(v, c.n, c.t[0]); q.d = d; q.v = v; q.place = false; d.loin = true; d.dormir(true); d.rb.setBodyType(T_.KinematicPositionBased, true); if (d.semi) d.semi.rb.setBodyType(T_.KinematicPositionBased, true); d.rb.setTranslation({ x: 0, y: -60 - q.num * 8, z: 0 }, true); d.charge(0); q.T = q.T.filter(m => m.c.i === c.id); }
   function entreJ(num, nom, c) { if (J.has(num)) sort(num, true); const q = { num, nom: String(nom || 'Joueur').slice(0, 18), T: [], off: undefined, homme: modeleHomme(), mode: 0 }; q.homme.G.visible = false; scene.add(q.homme.G); q.tag = etiquette(q.nom, TEINTES[num]); q.tag.visible = false; scene.add(q.tag); J.set(num, q); habille(q, c); return q; }
   function sort(num, muet) { const q = J.get(num); if (!q) return; J.delete(num); if (q.d) j.demonte(q); scene.remove(q.homme.G, q.tag); if (!muet) { j.salon('', `${q.nom} est parti.`); if (Eq.hote) for (const v of j.cibles) if (v.maitre === num) { devenir(v, 0); R.dit({ k: 'pr', i: v.ido, n: 0 }); } } }
 

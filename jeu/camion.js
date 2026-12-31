@@ -1,4 +1,4 @@
-// Dépannage Poids Lourds : les vrais modèles. Cabine et châssis (Max), équipement arrière (tspielman10), roues (HGowl), couronne (Valery), licence CC BY 4.0, montés et adaptés ici.
+// Dépannage Poids Lourds : les vrais modèles. Cabine et châssis (Max), équipement arrière (tspielman10), couronne (Valery), licence CC BY 4.0, montés et adaptés ici.
 import * as THREE from './three.module.min.js';
 import { CLIENTS } from './depanneuse.js';
 import { FICHES } from './vehicules.js';
@@ -7,12 +7,12 @@ import { LOIN } from './ombre.js';
 import { octets, texture } from './matieres.js';
 import { Atelier, matieres, peinture, salir, std, texte, poser, chaine, arche, SALE, boue, NEIGE, POUDRE, bandes } from './modeles.js';
 import { chargerVoitures, modeleVoiture } from './voitures.js';
+import { chargerRoues, matRoues, roues, finition } from './roues.js';
 import { modeleChargeuse } from './engins.js';
 import { modeleHomme } from './homme.js';
 import { stabilisateur, verin, panier, matieresEquip } from './equipement.js';
 const V3 = THREE.Vector3, PI = Math.PI, P = {}, MT = {};
-const PBR = ['Pneu', 'Jante', 'Jante_2', 'Chassis', 'Chassis_2', 'Barre', 'Cr_Exterieur', 'Retro', 'Cr_Interieur', 'Interieur_2', 'Interieur_3', 'Interieur_4', 'Cordon', 'Phare', 'Sige', 'Par_boue', 'flanc', 'bande', 'jantes', 'moyeu', 'kalmar', 'plateau'];
-const NOM = { Tyre_sidewalls: 'flanc', Tyre_tread: 'bande', Rims: 'jantes', Hubs: 'moyeu' };
+const PBR = ['Chassis', 'Chassis_2', 'Barre', 'Cr_Exterieur', 'Retro', 'Cr_Interieur', 'Interieur_2', 'Interieur_3', 'Interieur_4', 'Cordon', 'Phare', 'Sige', 'Par_boue', 'kalmar', 'plateau'];
 const BRUIT = 'float hS(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float nS(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hS(i),hS(i+vec3(1,0,0)),f.x),mix(hS(i+vec3(0,1,0)),hS(i+vec3(1,1,0)),f.x),f.y),mix(mix(hS(i+vec3(0,0,1)),hS(i+vec3(1,0,1)),f.x),mix(hS(i+vec3(0,1,1)),hS(i+vec3(1,1,1)),f.x),f.y),f.z);}';
 /* Matière photo : couleur, puis relief (RV) et rugosité (B), puis métal (R) et zone peinte (V). La boue monte du bas. */
 function pbr(n, o = {}, sale = .9) {
@@ -26,19 +26,18 @@ function pbr(n, o = {}, sale = .9) {
 /* Pièces en palette : 26 pastilles de couleur, chacune avec sa rugosité et son métal. */
 const palette = () => salir(std(0xffffff, 1, 1, { map: MT.palette.c, roughnessMap: MT.palette.m, metalnessMap: MT.palette.m }), .7);
 let QT = 1;
-async function pieces(f) { const j = JSON.parse(new TextDecoder().decode(await octets(f + '.json'))), b = await octets(f + '.bin'); for (const pc in j) { P[pc] = {}; for (const m in j[pc]) { const [n, k, p, q, u, i] = j[pc][m], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b, p, n * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(b, q, n * 4), 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(b, u, n * 2), 2)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, i, k), 1)); P[pc][NOM[m] || m] = g; } } }
+async function pieces(f) { const j = JSON.parse(new TextDecoder().decode(await octets(f + '.json'))), b = await octets(f + '.bin'); for (const pc in j) { P[pc] = {}; for (const m in j[pc]) { const [n, k, p, q, u, i] = j[pc][m], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b, p, n * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(b, q, n * 4), 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(b, u, n * 2), 2)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, i, k), 1)); P[pc][m] = g; } } }
 /* une matière photo complète : couleur, relief et rugosité, métal et peinture */
 async function photo(n) { const t = QT === 2 ? 0 : [512, 1024][QT], an = [2, 8, 16][QT], [c, r, m] = await Promise.all([texture(`c_${n}_c.jpg`, { srgb: true, rep: true, t, an }), texture(`c_${n}_n.jpg`, { rep: true, t, an }), texture(`c_${n}_m.jpg`, { rep: true, t: t && t / 2, an })]); MT[n] = { c, n: r, m }; }
 export async function charger(Q, avance = () => { }) {
-  await Promise.all([pieces('camion'), pieces('autres'), pieces('cabines'), pieces('gaz'), pieces('lct'), pieces('tracteur'), chargerVoitures(Q)]); avance(.2); QT = Q;
+  await Promise.all([pieces('camion'), pieces('autres'), pieces('cabines'), pieces('gaz'), pieces('lct'), pieces('tracteur'), chargerVoitures(Q), chargerRoues(Q)]); avance(.2); QT = Q;
   let f = 0; await Promise.all(PBR.map(async n => { await photo(n); avance(.2 + .8 * ++f / PBR.length); }));
   const [c, m] = await Promise.all([texture('c_palette_c.png', { srgb: true, mip: false }), texture('c_palette_m.png', { mip: false })]); for (const x of [c, m]) x.magFilter = x.minFilter = THREE.NearestFilter; MT.palette = { c, m };
 }
 /* Pose une pièce : un maillage par matière. h : hauteur de la pièce, pour la boue. */
 export function piece(n, M, { ombre = true, h = 0, sauf = [] } = {}) { const G = new THREE.Group(); for (const m in P[n]) { if (sauf.includes(m)) continue; let g = P[n][m]; if (!g.attributes.haut || h) { g = g.clone(); const p = P[n][m].attributes.position, a = new Float32Array(p.count); for (let i = 0; i < p.count; i++) a[i] = p.getY(i) + h; g.setAttribute('haut', new THREE.BufferAttribute(a, 1)); if (!h) P[n][m] = g; } const k = new THREE.Mesh(g, M[m] || M.noir); k.castShadow = ombre && !/itre|lentille|led/.test(m); k.receiveShadow = true; G.add(k); } return G; }
 export const pose = (g, x = 0, y = 0, z = 0) => { g.position.set(x, y, z); return g; };
-export function matiereCamion(couleur, base) { const M = { ...base }; for (const n of PBR) if (n !== 'Cr_Exterieur') M[n] = pbr(n, { feu: n === 'Phare', sans: /Interieur|Barre|Cordon|Sige|Chassis|Par_boue/.test(n) }, /Interieur|Sige/.test(n) ? .12 : /flanc|bande|jante|moyeu|Pneu|Jante/.test(n) ? 1.25 : .9); M.Cr_Exterieur = pbr('Cr_Exterieur', { peint: new THREE.Color(couleur) }, .6); M.Vitre = M.vitre; M.palette = palette(); M.led_ambre = M.gyro; M.led_rouge = M.stop; M.led_blanc = M.travail; return M; }
-export function roues(S, M, av, ar) { return S.map(r => { const g = new THREE.Group(), spin = new THREE.Group(), h = piece(r.dbl ? ar : av, M, { h: .52 }); h.scale.setScalar(r.R / .536); if (r.x > 0) h.rotation.y = PI; spin.add(h); g.add(spin); return { g, spin }; }); }
+export function matiereCamion(couleur, base) { const M = { ...base }; for (const n of PBR) if (n !== 'Cr_Exterieur') M[n] = pbr(n, { feu: n === 'Phare', sans: /Interieur|Barre|Cordon|Sige|Chassis|Par_boue/.test(n) }, /Interieur|Sige/.test(n) ? .12 : .9); M.Cr_Exterieur = pbr('Cr_Exterieur', { peint: new THREE.Color(couleur) }, .6); M.Vitre = M.vitre; M.palette = palette(); M.led_ambre = M.gyro; M.led_rouge = M.stop; M.led_blanc = M.travail; return matRoues(M); }
 
 /* le volant tourne autour de sa colonne inclinée */
 const COLONNE = new V3(0, .8895, .4569).normalize(); export function volant(M) { const g = new THREE.Group(), v = new THREE.Group(); v.add(piece('volant', M, { ombre: false, h: 1.9 })); v.position.set(-.8007, 1.8838, -4.8551); g.add(v, piece('colonne', M, { ombre: false })); g.userData.v = v; return g; }
@@ -86,7 +85,7 @@ export function modeleDepanneuse(f, couleur, coulGrue) {
   /* vérins de levage */
   const ver = [-1, 1].map(s => { const v = verin(M, { R: .125, L: 1.20, Lt: 1.62, oeil: .105, l: .15, h: 2.6 }); tour.add(v.a, v.b); return { ...v, s }; });
   const pieds = GEO.pieds.map((_, i) => { const p = stabilisateur(M, i, GEO); G.add(p.G); return p; }), pan = panier(M, GEO, { tonnes: f.tPan }); G.add(pan.G);
-  const R = roues(SPEC.roues, M, 'roue_av', 'roue_ar'); for (const r of R) G.add(r.g);
+  const R = roues(SPEC.roues, M); for (const r of R) G.add(r.g);
   const cab = tableau(); G.add(cab.g); cab.ext = cabE; const conducteur = modeleHomme(true).G; conducteur.position.set(-.8007, .44, -4.36); G.add(conducteur);
   const u = new V3(), w = new V3(), dv = new V3(), q1 = new THREE.Quaternion(), nl = 6;
   return {
@@ -115,7 +114,7 @@ export function tableau() {
 const etire = {}; // le châssis arrière d'origine, allongé à l'empattement voulu
 function chassisAr(M, za, zr, sauf = '') { const k = zr - za - 3.215, id = k.toFixed(3); if (!etire[id]) { etire[id] = {}; for (const m in P.chassis_ar) { const g = P.chassis_ar[m].clone(), p = g.attributes.position.clone(), h = new Float32Array(p.count); for (let i = 0; i < p.count; i++) { const z = p.getZ(i); p.setZ(i, z < -3 ? z : z > -1.5 ? z + k : z + k * (z + 3) / 1.5); h[i] = p.getY(i); } g.setAttribute('position', p); g.setAttribute('haut', new THREE.BufferAttribute(h, 1)); etire[id][m] = g; } } const G = new THREE.Group(); for (const m in etire[id]) { if (m === sauf) continue; const x = new THREE.Mesh(etire[id][m], M[m]); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; G.add(x); } return G; }
 /* La semi-remorque plateau d'Arsen Ismailov */
-function modeleSemi() { const M = matieres(); M.plateau = pbr('plateau', {}, 1.1); const G = new THREE.Group(), S = CLIENTS.semi; G.add(piece('plateau', M)); const R = S.roues.map(r => { const g = new THREE.Group(), spin = new THREE.Group(), h = piece('plateau_r', M, { h: .51 }); if (r.x < 0) h.rotation.y = PI; spin.add(h); g.add(spin); G.add(g); return { g, spin }; }); return { G, M, maj(v) { v.roues.forEach((r, i) => { R[i].g.position.set(r.x, r.y, r.z); R[i].spin.rotation.x = -r.rot; }); } }; }
+function modeleSemi() { const M = matieres(); M.plateau = pbr('plateau', {}, 1.1); const G = new THREE.Group(), S = CLIENTS.semi; G.add(piece('plateau', M)); matRoues(M); const R = roues(S.roues, M); for (const q of R) G.add(q.g); return { G, M, maj(v) { v.roues.forEach((r, i) => { R[i].g.position.set(r.x, r.y, r.z); R[i].spin.rotation.x = -r.rot; }); } }; }
 /* L'ensemble américain sous la neige de Stefan Vermeulen : chargé seulement quand il neige */
 export async function camionNeige() { const n = ['neige1', 'neige2', 'neige3']; await Promise.all(n.map(photo)); const M = {}; for (const x of n) M[x] = pbr(x, {}, .1); return piece('neige', M); }
 export function modeleClient(type, couleur) {
@@ -137,6 +136,6 @@ export function modeleClient(type, couleur) {
     /* plaque et son support */
     A.b(N, .56, .13, .012, 0, .665, fin - .012, .004); for (const s of [-1, 1]) { A.b(N, .03, .16, .02, s * .20, .60, fin - .02, .004); A.b('phare', .06, .02, .03, s * .17, .742, fin + .004, .006); } poser(G, texte('DP-417-LD', .52, .11, { c: '#101214', fond: '#f4f5f4', k: .86 }), 0, .665, fin - .004, 0);
     A.b('blanc', 2.5, 2.56, 6.4, 0, 2.48, 1.45, .04); for (const s of [-1, 1]) { A.b('alu', .03, .1, 6.42, s * 1.25, 1.24, 1.45, .01); A.b('alu', .03, .1, 6.42, s * 1.25, 3.72, 1.45, .01); A.b('caisse', .008, .5, 6.3, s * 1.252, 1.72, 1.45, .002); A.b('chevR', .01, .05, 6.3, s * 1.254, 1.36, 1.45, .002); A.b('alu', 1.2, 2.36, .03, s * .61, 2.5, 4.66, .012); for (const y of [1.7, 2.5, 3.3]) A.b('chrome', .16, .07, .03, s * 1.18, y, 4.69, .01); A.c('chrome', .02, 2.3, 'y', s * .14, 2.5, 4.72, 10); A.b('sangle', .012, .03, 5.0, s * 1.256, 3.42, 1.4, .003); for (let z = -1.6; z < 4.6; z += .62) A.b('blanc', .012, 2.3, .03, s * 1.251, 2.5, z, .004); for (let i = 0; i < 6; i++) A.b('gyro', .012, .03, .08, s * 1.262, 1.3, -1.4 + i * 1.16, .004); } A.b('blanc', 2.44, 2.48, .02, 0, 2.48, -1.755, .006); for (const x of [-.8, -.4, 0, .4, .8]) A.b('blanc', .04, 2.36, .012, x, 2.46, -1.768, .004); for (const s of [-1, 1]) { A.b('alu', .07, 2.56, .07, s * 1.225, 2.48, -1.735, .012); A.b('gyro', .10, .035, .02, s * 1.08, 3.64, -1.775, .006); } A.b('alu', 2.5, .08, .07, 0, 3.72, -1.735, .012); A.b('alu', 2.5, .10, .07, 0, 1.24, -1.735, .012); for (const s of [-1, 1]) poser(G, texte('TRANSPORTS', 3.4, .7, { c: '#2a3036' }), s * 1.262, 2.7, 1.45, s * PI / 2); }
-  G.add(A.fin(M)); const R = roues(S.roues, M, 'daf_rav', 'daf_rar'); R.forEach((q, i) => { const g = q.g, r = S.roues[i], h = q.spin.children[0]; h.scale.setScalar(r.R / .522); if (r.dbl) { h.position.x = 0; h.traverse(o => { if (o.isMesh) { o.position.x = .89; } }); } else h.traverse(o => { if (o.isMesh) o.position.x = 1.03; }); h.rotation.y = r.x < 0 ? 0 : PI; G.add(g); });
+  G.add(A.fin(M)); const R = roues(S.roues, M); for (const q of R) G.add(q.g);
   return { G, M, maj(v, dt, t) { v.roues.forEach((r, i) => { const q = R[i]; q.g.position.set(r.x, r.y, r.z); q.g.rotation.y = r.br; q.spin.rotation.x = -r.rot; }); const cl = t % .9 < .45 ? 5 : 0; if (M.clignG) M.clignG.emissiveIntensity = M.clignD.emissiveIntensity = v.tire ? 0 : cl; M.stop.emissiveIntensity = v.tire ? .8 : 0; M.Phare.userData.feux.set(0, v.tire ? .7 : 0, v.tire ? 0 : cl); } };
 }

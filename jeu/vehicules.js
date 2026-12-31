@@ -46,7 +46,7 @@ export const FICHES = {
       boites: [[1.2, .3, 4.6, 0, 1.0, .6], [1.22, 1.35, 1.1, 0, 2.3, -3.2], [1.25, .82, 3.4, 0, 1.45, 1.45], [1.2, .7, .5, 0, 2.3, -1.35], [.45, 1.05, .2, 0, 1.45, 5.2]] },
   },
   court: {
-    id: 'court', nom: '4x2 dépanneuse courte 14 t', court: '4x2 courte', texte: 'La plus maniable : deux essieux, un rayon de braquage serré et de quoi remorquer un porteur ou un tracteur à vide.', prix: 45000, coul: 0xe9ebea, grue: 0xe2560c, essieux: '4x2', dz: 1.4, tFl: '14 T',
+    id: 'court', jante: 0x9aa1a6, nom: '4x2 dépanneuse courte 14 t', court: '4x2 courte', texte: 'La plus maniable : deux essieux, un rayon de braquage serré et de quoi remorquer un porteur ou un tracteur à vide.', prix: 45000, coul: 0xe9ebea, grue: 0xe2560c, essieux: '4x2', dz: 1.4, tFl: '14 T',
     geo: { fixe: true, tour: [0, 2.5, 1.30], recul: 1, base: 4.6, sortie: 3.0, elMax: 46 * DEG, elMin: 10 * DEG, repos: 10 * DEG, poulie: .16, panier: [4.42, 1.8, 1.65], repPhi: 84 * DEG, pieds: [[-1, 4.12, .80, 0], [1, 4.12, .80, 0]], course: .85, haut: .60 },
     masses: { m0: 11900, c0: [0, 1.02, .05], mt: 800, yt: 1.8, mb: 1200, mx: 600 }, fl: [.19, .24, 1.7], cap: capFixe(8, 14, 3, 5), capPan: pan(9, 2.6), treuil: 10e3, tPan: '9',
     cuve: 300, e1: -2.6, piv: 2.75, pont: 3.9, moteur: .52, freins: [18500, 21000],
@@ -54,7 +54,7 @@ export const FICHES = {
       boites: [[1.2, .3, 4.0, 0, 1.0, .3], [1.22, 1.35, 1.1, 0, 2.3, -3.0], [1.25, .8, 2.9, 0, 1.45, 1.05], [1.2, .7, .35, 0, 2.3, -1.3], [.45, 1.05, .2, 0, 1.45, 4.3]] },
   },
   plateau: {
-    id: 'plateau', nom: 'Plateau coulissant 7,2 t', court: 'Plateau léger', texte: 'Le plancher recule et bascule jusqu\'au sol, le treuil monte la voiture. Pour toutes les pannes de véhicules légers.', prix: 28000, coul: 0xf2b705, grue: 0xf2b705, essieux: '4x2', dz: 2.72, cuve: 120, charge: 2.9,
+    id: 'plateau', jante: 0x9aa1a6, nom: 'Plateau coulissant 7,2 t', court: 'Plateau léger', texte: 'Le plancher recule et bascule jusqu\'au sol, le treuil monte la voiture. Pour toutes les pannes de véhicules légers.', prix: 28000, coul: 0xf2b705, grue: 0xf2b705, essieux: '4x2', dz: 2.72, cuve: 120, charge: 2.9,
     carac: [['Plancher', '5,7 m'], ['Charge utile', '2,9 t'], ['Treuil', '3,6 t'], ['Course', '2,6 m']],
     geo: { fixe: true, pieds: [], repos: 0, plat: { y: .96, l: 1.06, z0: -.62, z1: 5.05, course: 2.6, piv: [.74, 3.35], incMax: 17 * DEG, treuil: [0, .17, .16] } },
     masses: { m0: 3850, c0: [0, .74, -.55], mp: 850 }, treuil: 3600, e1: -2.2, piv: 2.0, pont: 2.55, moteur: .26, freins: [6400, 6800],
@@ -62,7 +62,7 @@ export const FICHES = {
       boites: [[.95, .16, 3.4, 0, .62, .35], [.98, .82, .95, 0, 1.24, -1.95]] },
   },
   alu: {
-    id: 'alu', nom: 'Plateau alu 8,5 t, cabine avancée', court: 'Plateau alu', texte: 'Cabine courte, plancher en alu plus long et treuil plus fort : il prend aussi les gros 4x4 et les fourgons.', prix: 43000, coul: 0xe9ebea, grue: 0xb3141a, essieux: '4x2', dz: 2.25, cuve: 150, charge: 3.9,
+    id: 'alu', jante: 0x9aa1a6, nom: 'Plateau alu 8,5 t, cabine avancée', court: 'Plateau alu', texte: 'Cabine courte, plancher en alu plus long et treuil plus fort : il prend aussi les gros 4x4 et les fourgons.', prix: 43000, coul: 0xe9ebea, grue: 0xb3141a, essieux: '4x2', dz: 2.25, cuve: 150, charge: 3.9,
     carac: [['Plancher', '6,2 m'], ['Charge utile', '3,9 t'], ['Treuil', '4,5 t'], ['Course', '2,7 m']],
     geo: { fixe: true, alu: true, pieds: [], repos: 0, plat: { y: .97, l: 1.10, z0: -1.24, z1: 4.93, course: 2.7, piv: [.74, 3.02], incMax: 17 * DEG, treuil: [0, .17, .16] } },
     masses: { m0: 4250, c0: [0, .76, -.85], mp: 900 }, treuil: 4500, e1: -2.2, piv: 1.75, pont: 2.7, moteur: .31, freins: [7000, 7400],
@@ -70,7 +70,7 @@ export const FICHES = {
       boites: [[.95, .16, 3.2, 0, .62, .05], [.98, .84, .84, 0, 1.36, -2.35]] },
   },
   bras: {
-    id: 'bras', nom: 'Plateau-grue 19 t', court: 'Plateau-grue', texte: 'Un grand plateau coulissant et une grue repliée derrière la cabine : il va chercher une voiture au fossé, la soulève et la pose sur son plancher.', prix: 98000, coul: 0xf2b705, grue: 0xf2b705, essieux: '4x2', dz: 1.0, cuve: 300, charge: 7.5, plaque: 'DP-719-PG',
+    id: 'bras', jante: 0x9aa1a6, nom: 'Plateau-grue 19 t', court: 'Plateau-grue', texte: 'Un grand plateau coulissant et une grue repliée derrière la cabine : il va chercher une voiture au fossé, la soulève et la pose sur son plancher.', prix: 98000, coul: 0xf2b705, grue: 0xf2b705, essieux: '4x2', dz: 1.0, cuve: 300, charge: 7.5, plaque: 'DP-719-PG',
     carac: [['Plancher', '6,7 m'], ['Charge utile', '7,5 t'], ['Grue', '4,2 t'], ['Portée', '8,3 m']],
     geo: { fixe: true, lourd: true, repos: 0, pieds: [[-1, -1.62, .98, .85], [1, -1.62, .98, .85]], course: 1.0, haut: .84, plat: { y: 1.27, l: 1.22, z0: -1.12, z1: 5.58, course: 2.9, piv: [1.02, 3.95], incMax: 19 * DEG, treuil: [0, .19, .18] },
       bras: { p: [-.86, 2.62, -1.62], l1: 2.10, l2: 2.05, d: .155, sortie: 4.1, elMin: -2 * DEG, elMax: 78 * DEG, plMin: -78 * DEG, max: 4.2, moment: 12.5, cab: -2.02, toit: 3.45 } },

@@ -7,6 +7,7 @@ import { Depanneuse, Client, Bloc, FICHES } from './depanneuse.js';
 import { modeleFixe } from './flechefixe.js';
 import { LISTE, lues, touche } from './commandes.js'; import { creerManette } from './manette.js';
 import * as Sa from './sauve.js';
+import { ALU, finition } from './roues.js';
 import { creerMenu } from './menu.js';
 import { geler, degeler } from './fige.js';
 import * as Ca from './carriere.js';
@@ -51,12 +52,12 @@ const qyr = (y, r) => { const q = new THREE.Quaternion().setFromAxisAngle(new V3
 /* L'entreprise : mode carrière ou mode libre */
 await Sa.lire(); const derniere = () => Object.values(Sa.parties()).sort((a, b) => b.quand - a.quand)[0]; const entier = e => { const E = { ...Ca.NEUF(), ...JSON.parse(JSON.stringify(e || Ca.libre())) }; E.garde = Ge.gardeSaine(E.garde); E.equipe ||= {}; return E; }; let Ent = entier(derniere()?.ent); const carriere = () => Ent.mode === 'carriere';
 /* La flotte : chaque camion a sa fiche, sa place au dépôt, sa peinture. dep et vue désignent celui qu'on utilise. Ils sont construits à la demande et gardés de côté quand on ne les a pas. */
-O.peint ||= { rotator: [O.coul, O.grue] }; const PLACES = { rotator: [[0, .03, 3], PI], fixe: [[-7.5, .03, 3], PI], secours: [[7.5, .03, 3], PI], fixe6: [[-14.5, .03, 3], PI], court: [[14.5, .03, 3], PI], plateau: [[-21.5, .03, 4], PI], alu: [[21.5, .03, 4], PI], bras: [[28.5, .03, 6], PI], porte: [[-20.5, .03, 17.6], -PI / 2] }, ORDRE = Object.keys(PLACES), flotte = [], visu = [], tous = {}, teinteDe = f => O.peint[f.id] || [f.coul, f.grue];
+O.peint ||= { rotator: [O.coul, O.grue] }; const PLACES = { rotator: [[0, .03, 3], PI], fixe: [[-7.5, .03, 3], PI], secours: [[7.5, .03, 3], PI], fixe6: [[-14.5, .03, 3], PI], court: [[14.5, .03, 3], PI], plateau: [[-21.5, .03, 4], PI], alu: [[21.5, .03, 4], PI], bras: [[28.5, .03, 6], PI], porte: [[-20.5, .03, 17.6], -PI / 2] }, ORDRE = Object.keys(PLACES), flotte = [], visu = [], tous = {}, teinteDe = f => { const t = O.peint[f.id] || [f.coul, f.grue]; return [t[0], t[1], t[2] ?? f.jante ?? ALU]; };
 const NC = 98, gCab = new THREE.CylinderGeometry(.013, .013, 1, 7).translate(0, .5, 0), clients = [], blocs = [], cibles = [], corps = [];
 const recompte = () => { cibles.length = corps.length = 0; cibles.push(...clients, ...blocs); corps.push(...flotte, ...cibles); };
 const creerCamion = id => tous[id] = fabrique(Ca.fiche(FICHES[id], Ent.amelio[id]), teinteDe(FICHES[id]), PLACES[id]);
 function fabrique(f, teintes, place) {
-  const d = new (f.remorque ? Tracteur : f.geo.bras ? PlateauGrue : f.geo.plat ? Plateau : Depanneuse)(S, f, ...place), [v, bo] = avecBoue(() => (f.remorque ? modelePorte : f.geo.bras ? modelePlateauGrue : f.geo.plat ? modelePlateau : f.geo.fixe ? modeleFixe : modeleDepanneuse)(f, ...teintes)); Object.assign(d, { conso: Ent.mode === 'carriere', gasoil: Ca.reserve(f) }); v.boue = bo; v.d = d; v.frais = 4; v.peindre(...teintes); nomme(v, Ent.nom, teintes[0]); scene.add(v.G); if (v.semi) scene.add(v.semi.G); d.clients = clients; v.conducteur.visible = false;
+  const d = new (f.remorque ? Tracteur : f.geo.bras ? PlateauGrue : f.geo.plat ? Plateau : Depanneuse)(S, f, ...place), [v, bo] = avecBoue(() => (f.remorque ? modelePorte : f.geo.bras ? modelePlateauGrue : f.geo.plat ? modelePlateau : f.geo.fixe ? modeleFixe : modeleDepanneuse)(f, ...teintes)); Object.assign(d, { conso: Ent.mode === 'carriere', gasoil: Ca.reserve(f) }); v.boue = bo; v.d = d; v.frais = 4; v.peindre(...teintes); finition(v.M, teintes[2]); nomme(v, Ent.nom, teintes[0]); scene.add(v.G); if (v.semi) scene.add(v.semi.G); d.clients = clients; v.conducteur.visible = false;
   v.cro = d.crochets.map(() => { const m = modeleCrochet(v.M); scene.add(m); return m; }); v.cabl = new THREE.InstancedMesh(gCab, v.M.cable, NC); v.cabl.frustumCulled = false; v.cabl.castShadow = true; scene.add(v.cabl); return { d, v };
 }
 /* le nom de l'entreprise sur les portières : [z depuis l'essieu avant, hauteur, largeur, x, biais] */
@@ -69,7 +70,7 @@ function nomme(v, nom, c) {
   }
   const k = new THREE.Color(c), q = k.r * .3 + k.g * .59 + k.b * .11 > .28 ? 0x16181a : 0xffffff; for (const m of v.noms || []) m.material.color.set(q);
 }
-const peint = v => { const t = teinteDe(v.d.f); v.peindre(...t); nomme(v, Ent.nom, t[0]); };
+const peint = v => { const t = teinteDe(v.d.f); v.peindre(...t); finition(v.M, t[2]); nomme(v, Ent.nom, t[0]); };
 /* défait le camion d'un joueur parti */
 function demonte({ d, v }) { for (const x of [d, d.semi].filter(Boolean)) { S.w.removeRigidBody(x.rb); S.corps.splice(S.corps.indexOf(x), 1); S.plans = S.plans.filter(p => p.A !== x); } for (const h of d.crochets) { S.liens.splice(S.liens.indexOf(h.cable), 1); S.w.removeRigidBody(h.rb); S.corps.splice(S.corps.indexOf(h), 1); } S.liens = S.liens.filter(l => l !== d.joint); for (const o of [v.G, v.semi?.G, v.cabl, ...v.cro]) if (o) { o.removeFromParent(); o.traverse(m => { if (m.isMesh && m.geometry.userData.seul) m.geometry.dispose(); }); } }
 const montrer = ({ d, v }, o) => { d.rb.setEnabled(o); if (v.semi) { d.semi.rb.setEnabled(o); v.semi.G.visible = o; } v.G.visible = v.cabl.visible = o; for (const m of v.cro) m.visible = o; if (!o) { d.dormir(true); d.gyro = d.clign = false; } };

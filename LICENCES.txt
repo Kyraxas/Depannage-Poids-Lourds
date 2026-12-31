@@ -6,13 +6,10 @@ Licence : https://creativecommons.org/licenses/by/4.0/deed.fr
 Tous ces modèles ont été modifiés pour le jeu : découpés, assemblés,
 allégés, repeints, et leurs logos retirés.
 
-- « Truck DAF CF 75.310 », par Max (Sketchfab) : cabine, châssis, roues
-  des camions en panne.
+- « Truck DAF CF 75.310 », par Max (Sketchfab) : cabine et châssis.
   https://sketchfab.com/3d-models/truck-daf-cf-75310-2f2ced3e54f24b4f8bee695e3261bd30
 - « Vulcan-V70 », par tspielman10 (Sketchfab) : équipement de dépannage.
   https://sketchfab.com/3d-models/vulcan-v70-9b3b970535de4826bff638e0a23e9135
-- « Truck Wheels », par HGowl (Sketchfab) : roues de la dépanneuse.
-  https://sketchfab.com/3d-models/truck-wheels-43876b554e364239baff169fbb40548c
 - « Flatbed Trailer », par Arsen Ismailov (Sketchfab) : semi-remorque.
   https://sketchfab.com/3d-models/flatbed-trailer-76998b4d82604bb7996768835dcaa276
 - « Truck covered in snow », par Stefan Vermeulen (Sketchfab) : camion
