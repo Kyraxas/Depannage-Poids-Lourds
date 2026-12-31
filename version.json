@@ -1,9 +1,11 @@
 {
- "numero": 30,
- "version": "1.4.1",
+ "numero": 31,
+ "version": "1.5.0",
  "date": "2026-12-31",
  "notes": [
-  "Calandre du torpédo sans inscription"
+  "Passagers dans tous les camions : à plusieurs, montez dans le même, jusqu'à quatre à bord",
+  "Un ami peut prendre la télécommande de ton camion ou accrocher le câble pendant que tu manœuvres",
+  "Le chauffeur est assis à la bonne hauteur, avec des jambes et une casquette ; le mot DÉPANNAGE dans le dos est remis à l'endroit"
  ],
  "web": [
   {
@@ -23,8 +25,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "8ce53539e057c23bb5aeb2bd4869ae7aa9768093060862ca1a06f8b079bcb2b2",
-   "taille": 35682
+   "sha256": "e4f43d99ce1d358978543e6f782e05c37c14998e50d9f1d55e8b8867f8befce1",
+   "taille": 35695
   },
   {
    "nom": "carriere.js",
@@ -78,8 +80,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "2026e89fe016a968c5cbe09b35a48d7757b3343877b79eea3830fa0fe105ea48",
-   "taille": 25499
+   "sha256": "1636c2ca10486322591723a7e4f8430fdd3ee4cd7739317d3cc7ce55bb7a3cea",
+   "taille": 28953
   },
   {
    "nom": "equipement.js",
@@ -108,8 +110,8 @@
   },
   {
    "nom": "homme.js",
-   "sha256": "2050f5c9efff2a87c4e7f7851c101a86e4497cb2790286e2ae6feb793ed4dc30",
-   "taille": 11850
+   "sha256": "55570ef024f03d660f7ba39b5ecdb920df9eb8298c40b619031064d9636891f9",
+   "taille": 17288
   },
   {
    "nom": "index.html",
@@ -123,8 +125,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "06b90fa4b0fc527cbbce7796286dc65a858395e518c7597c2d58780142cbad22",
-   "taille": 134567
+   "sha256": "b18bd23579aaaf3945ee8f0caf92d322e867b7405674ab169d1a532cc4ec4da1",
+   "taille": 146489
   },
   {
    "nom": "lanceur.html",
@@ -617,8 +619,18 @@
    "taille": 56
   },
   {
+   "nom": "m/gant_pose.bin",
+   "sha256": "a766bed14fc89633ea295dd109131853e6d80fdba8e65c2942d4aa521483459f",
+   "taille": 352060
+  },
+  {
+   "nom": "m/gant_pose.json",
+   "sha256": "89f61e8a6ecc6534f3cdd6495b81644728c491e3e22e012f70f2600375663e12",
+   "taille": 56
+  },
+  {
    "nom": "m/gant_volant.bin",
-   "sha256": "1bc47136e0e7398b9382dedf5ea981c2b79f6ebd7612e3a0ccfe2e7b86b456d8",
+   "sha256": "88f1b7c80509794cbfa14c4d066d511191be19d16ef5d319514119d6b336a05c",
    "taille": 352040
   },
   {
@@ -655,6 +667,16 @@
    "nom": "m/homme2.json",
    "sha256": "af1345a57f19dfa17205b28187052ec3847960b750cae838f022f18e3b033ac6",
    "taille": 166
+  },
+  {
+   "nom": "m/homme3.bin",
+   "sha256": "52b66ff43017fd3be045443d03315f790d9d2daee21549c113e41957fe17496d",
+   "taille": 623712
+  },
+  {
+   "nom": "m/homme3.json",
+   "sha256": "37b3123e504fcebbad0abe1ba2e666ebea2afdc29f0bea73b289520897d11191",
+   "taille": 145
   },
   {
    "nom": "m/klaxon.ogg",
@@ -1263,8 +1285,8 @@
   },
   {
    "nom": "manette.js",
-   "sha256": "d563b409925d2899329ca6bc3cdeed3ed0c3a5c4f32c19e65357d923bf69e2f2",
-   "taille": 8111
+   "sha256": "688439830f991b8bf69fff92f20871941b51a37aa311c85e6ec70fa1797a7176",
+   "taille": 8196
   },
   {
    "nom": "matieres.js",
@@ -1295,6 +1317,11 @@
    "nom": "parc.js",
    "sha256": "15be95428dd06663662a95be54209901b3529baab09d5914ba2e93bea2063fed",
    "taille": 4101
+  },
+  {
+   "nom": "passagers.js",
+   "sha256": "cd9efe66ea35ecb82365d1f8b9d34c196749f4fb4d64dfc27e05e7f5039309c5",
+   "taille": 3766
   },
   {
    "nom": "peerjs.min.js",
@@ -1353,7 +1380,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "d5cf734b204b5a8ac70476afbedff0baeb917487aa3fab1667d0dd40903e1629",
+   "sha256": "91858073823d365746ed81ffbd4694ca7455d49c9d3edec7f09005bb399b7f0d",
    "taille": 6893
   },
   {
@@ -1373,8 +1400,8 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "fb022e06efcfb183954bb6f512eba9119d3ae8b2aad1d25d95d1f679dadd886c",
-   "taille": 36130
+   "sha256": "302c8449f1771d50060bb122ca89960d64171bec173e0637e7dc76ab3724d82c",
+   "taille": 36459
   },
   {
    "nom": "three.module.min.js",

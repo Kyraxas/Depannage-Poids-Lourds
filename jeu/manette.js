@@ -3,6 +3,7 @@ import { manette } from './commandes.js';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), POSTES = {
   volant: { 0: 'agir', 1: 'parc', 2: 'moteur', 3: 'vue', 4: 'ralenti', 5: 'trompe', 8: 'tele', 10: 'blocage', 11: 'pdf', 12: 'gyro', 13: 'feux', 14: 'detresse', 15: 'projecteurs' },
   pied: { 0: 'agir', 1: 'sauter', 2: 'porteP', 3: 'appelsP', 8: 'tele', 10: 'vite', 11: 'pdf', 12: 'gyroP', 15: 'projecteursP' },
+  passager: { 0: 'agir', 3: 'vue', 8: 'tele', 11: 'pdf' },
   1: { 0: 'vite', 1: 'sangler', 2: 'ranger', 3: 'vue', 8: 'tele', 11: 'pdf', 12: 't2h', 13: 't2b', 14: 't3b', 15: 't3h' },
   2: { 1: 'decaler', 2: 'caler', 3: 'vue', 8: 'tele', 11: 'pdf', 12: 'plaques', 14: 'poutreR', 15: 'poutreS' },
   3: { 0: 'vite', 2: 'verrou', 3: 'vue', 8: 'tele', 11: 'pdf' },
@@ -13,7 +14,7 @@ const XB = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Vue', 'Menu', 'Clic sti
 export function creerManette(j) {
   const P = { lx: 0, ly: 0, rx: 0, ry: 0, lt: 0, rt: 0, vu: false, actif: false }, tenus = {}, avant = []; let noms = XB, annonce = false, repete = 0, pad = null;
   const poste = () => String(j.poste()), libre = v => { const u = Math.abs(v); return u < .16 ? 0 : Math.sign(v) * Math.pow((u - .16) / .84, 1.6); };
-  manette.nom = id => { if (!P.vu) return ''; const B = POSTES[poste()] || {}; for (const b in B) if (B[b] === id) return noms[b]; for (const q of poste() === 'pied' || poste() === 'volant' ? [] : ['1', '3']) for (const b in POSTES[q]) if (POSTES[q][b] === id) return noms[b]; if (id === 'appels') return ''; const s = STICKS[id]; return s === 'RT' ? noms[7] : s === 'LT' ? noms[6] : s || (id === 'pdf' ? noms[11] : id === 'tele' ? noms[8] : ''); };
+  manette.nom = id => { if (!P.vu) return ''; const B = POSTES[poste()] || {}; for (const b in B) if (B[b] === id) return noms[b]; for (const q of poste() === 'pied' || poste() === 'volant' || poste() === 'passager' ? [] : ['1', '3']) for (const b in POSTES[q]) if (POSTES[q][b] === id) return noms[b]; if (id === 'appels') return ''; const s = STICKS[id]; return s === 'RT' ? noms[7] : s === 'LT' ? noms[6] : s || (id === 'pdf' ? noms[11] : id === 'tele' ? noms[8] : ''); };
   const lache = () => { for (const b in tenus) { j.T[tenus[b]] = 0; if (tenus[b] === 'trompe') j.trompe(false); delete tenus[b]; } };
   /* se déplacer dans le menu : le bouton le plus proche dans la direction poussée */
   function naviguer(dx, dy) {

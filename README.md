@@ -21,6 +21,8 @@ Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique.
 
 Menu, puis Multijoueur. L'un ouvre sa partie et reçoit un code de cinq caractères, les autres (trois au plus) le tapent pour le rejoindre. Chacun garde ses camions et son argent, tout le monde répond aux mêmes appels et chaque entreprise touche la facture. La mise en relation passe par le serveur public de PeerJS, ensuite les ordinateurs se parlent directement.
 
+On peut aussi partir dans le même camion. À pied, près de la porte passager, la touche « agir » fait monter à bord : quatre places dans les gros camions, trois dans les deux petits plateaux. Sur place, un passager descend, prend la télécommande du camion de son ami, ou va tirer le câble et accrocher pendant que l'autre manœuvre. Le propriétaire du camion garde toujours la main : dès qu'il sort sa télécommande, l'autre se range.
+
 ## Ce qui est simulé
 
 - **Le camion :** 31 t, 8 roues avec suspension et adhérence propres, deux essieux directeurs, moteur de 770 ch et 3700 Nm, boîte robotisée 14 rapports, ralentisseur, freins à air, ABS, antipatinage, blocage de différentiels.
