@@ -14,12 +14,13 @@ const garder = () => { const s = {}; for (const k in B) if (B[k] !== DEFAUT[k]) 
 let carte = null; export const pret = navigator.keyboard?.getLayoutMap?.().then(m => { carte = m; }).catch(() => { });
 const AZ = { KeyW: 'Z', KeyA: 'Q', KeyQ: 'A', KeyZ: 'W' }, MOTS = { Space: 'Espace', Tab: 'Tab', Enter: 'Entrée', Backspace: 'Retour', ArrowUp: 'Haut', ArrowDown: 'Bas', ArrowLeft: 'Gauche', ArrowRight: 'Droite', ControlLeft: 'Ctrl', ControlRight: 'Ctrl droit', AltLeft: 'Alt', AltRight: 'Alt Gr', shift: 'Maj', ShiftLeft: 'Maj', ShiftRight: 'Maj droite', CapsLock: 'Verr. maj', Insert: 'Inser', Delete: 'Suppr', Home: 'Début', End: 'Fin', PageUp: 'Page haut', PageDown: 'Page bas' };
 export const etiquette = b => { const v = b.slice(2); if (MOTS[v]) return MOTS[v]; if (b[0] === 'k') return v.toUpperCase(); if (/^Digit/.test(v)) return v.slice(5); if (/^Numpad/.test(v)) return 'Pavé ' + v.slice(6); const m = carte?.get(v); return m ? m.toUpperCase() : AZ[v] || v.replace(/^Key/, ''); };
-export const touche = id => etiquette(B[id]);
+/* manette en main, les indications donnent ses boutons (voir manette.js) */
+export const manette = { nom: null }, clavier = id => etiquette(B[id]), touche = id => manette.nom?.(id) || clavier(id);
 const colle = (b, e) => b && (b[0] === 'c' ? e.code === b.slice(2) : (e.key || '').toLowerCase() === b.slice(2));
 /* toutes les commandes que cette touche déclenche, tous postes confondus */
 export const lues = e => { const r = new Set(); for (const id in B) if (colle(B[id], e) || colle(AUTRE[id], e)) r.add(id); return r; };
 /* Les deux touches se gênent-elles ? Oui dans le même poste, ou si l'une sert partout. */
 const ensemble = (a, b) => GROUPE[a] === GROUPE[b] || GROUPE[a] === 'toujours' && b !== 'sauter' || GROUPE[b] === 'toujours';
 const PERMIS = new Set(['sortir', 'panS', 'poutreS']); // déjà partagées à l'origine avec « agir », qui ne sert pas télécommande en main
-export function change(id, e) { const k = (e.key || '').toLowerCase(), n = k === 'shift' ? 'k:shift' : 'c:' + e.code, vieux = B[id]; if (n === vieux) return ''; const l = lues(e); let autre = null; for (const x in B) if (x !== id && ensemble(id, x) && (B[x] === n || l.has(x) && colle(B[x], e)) && !(PERMIS.has(id) && x === 'agir') && !(PERMIS.has(x) && id === 'agir')) { autre = x; break; } B[id] = n; if (autre) B[autre] = vieux; garder(); return autre ? `Échange fait : « ${NOM[autre]} » passe sur ${touche(autre)}.` : ''; }
+export function change(id, e) { const k = (e.key || '').toLowerCase(), n = k === 'shift' ? 'k:shift' : 'c:' + e.code, vieux = B[id]; if (n === vieux) return ''; const l = lues(e); let autre = null; for (const x in B) if (x !== id && ensemble(id, x) && (B[x] === n || l.has(x) && colle(B[x], e)) && !(PERMIS.has(id) && x === 'agir') && !(PERMIS.has(x) && id === 'agir')) { autre = x; break; } B[id] = n; if (autre) B[autre] = vieux; garder(); return autre ? `Échange fait : « ${NOM[autre]} » passe sur ${clavier(autre)}.` : ''; }
 export function remettre() { Object.assign(B, DEFAUT); garder(); }

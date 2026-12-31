@@ -14,7 +14,7 @@ Au premier lancement, il télécharge une fois les textures et les modèles (env
 
 Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique. Si Windows affiche « Windows a protégé votre ordinateur », c'est parce que le jeu n'est pas signé : clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
-![Les trois camions au dépôt](images/flotte.jpg)
+![Les neuf camions au dépôt](images/flotte.jpg)
 
 
 ## Jouer à plusieurs
@@ -36,7 +36,7 @@ Menu, puis Multijoueur. L'un ouvre sa partie et reçoit un code de cinq caractè
 - **Le porte-engins :** tracteur et semi surbaissée à trois essieux, doubles rampes hydrauliques, treuil de 12 t, 30 t de charge.
 - **La carrière :** les clients appellent, tu choisis l'intervention, tu es payé selon l'heure, le temps, la rapidité et les dégâts. L'argent sert à acheter des camions, à les améliorer et à construire le dépôt : nettoyeur, cuve, abri, hangar, travée en plus.
 - **Les dépannages sur place :** crevaison, batterie à plat, moteur qui chauffe, panne sèche. On répare au bord de la route avec l'outillage du camion, sans remorquer.
-- **La partie :** elle s'enregistre toute seule, avec quatre emplacements en plus. La peinture se change à l'atelier, au fond du hangar.
+- **La partie :** elle s'enregistre toute seule, avec quatre emplacements en plus. La peinture et le nom de l'entreprise, inscrit sur les portières et le hangar, se changent à l'atelier, au fond du hangar.
 
 ## Commandes
 
@@ -52,7 +52,7 @@ Toutes les touches se changent dans le menu, page Commandes. Voici celles d'orig
 | | E, Tab, P | agir, télécommande, prise de force |
 | Télécommande | 1, 2, 3 | grue, stabilisateurs, panier |
 
-Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Une manette marche aussi pour conduire.
+Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Avec une manette, tout se joue : conduite, marche, menus, et la télécommande où les deux sticks deviennent des leviers proportionnels. Ses boutons sont listés dans la page Commandes.
 
 ## Pour modifier le jeu
 
