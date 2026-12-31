@@ -1,23 +1,23 @@
 {
- "numero": 33,
- "version": "1.6.1",
+ "numero": 34,
+ "version": "1.7.0",
  "date": "2026-12-31",
  "notes": [
-  "La compacte passe à 400 ch et 900 Nm : elle cire les pneus avant et dépasse 250 km/h s'il y a la place",
-  "Deux voitures à conduire : la compacte turbo diesel et un SUV coupé V8 de 575 ch, cinq places chacune",
-  "Grosse fumée noire à l'accélération sur la compacte et sur les cheminées des torpédos",
+  "Le porte-voiture à deux essieux : tu l'attelles à une voiture, tu sors les rampes, tu bascules, tu treuilles et tu sangles",
+  "Il a sa télécommande à lui, qu'un ami peut prendre",
+  "La compacte passe à 400 ch et 900 Nm, avec une énorme fumée noire. Les torpédos fument pareil",
   "À plusieurs, tout le monde doit avoir cette version"
  ],
  "web": [
   {
    "nom": "autos.js",
-   "sha256": "3f5b4ce6b9a0841bd8caf1c831b49b13c92a0e0c47866a477079f4d207865e53",
-   "taille": 6306
+   "sha256": "3c900cba95567694efe530b501d272ad2ba1f04d6ac0643c3a779a568d4b44fb",
+   "taille": 6936
   },
   {
    "nom": "autosvue.js",
-   "sha256": "79bc04167eb63de9bd251fd00fd0e3f364ea7cddbce3a22ff909e4af88a82e25",
-   "taille": 24756
+   "sha256": "767e2957be010efbd6598ac2a38503ea6bb6a38080d55014f9cd0f29313f7750",
+   "taille": 25455
   },
   {
    "nom": "barlow5.woff2",
@@ -41,8 +41,8 @@
   },
   {
    "nom": "carriere.js",
-   "sha256": "19c00bdb7ff2f89b75224b1f098ac578f02f61deca7487076b8d973565b7fb39",
-   "taille": 14955
+   "sha256": "b015d71e6a07656c7bfa07dce4ff656b8fbdbc168bd5e5dbbcfa44c04f623f8c",
+   "taille": 14982
   },
   {
    "nom": "clients.js",
@@ -91,8 +91,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "b1a73535fcb138fc15b8c11d18d335bedee6d5fa0e3f68f62881e9cb3e0ae094",
-   "taille": 29201
+   "sha256": "249426bfe5af4491b2b1d94d86ac5225805e5dd9b2dca7dd96ed7f9842e04609",
+   "taille": 29839
   },
   {
    "nom": "equipement.js",
@@ -116,8 +116,8 @@
   },
   {
    "nom": "gestion.js",
-   "sha256": "ad026b2e406df87a67d1182457a12ec9653af2a80d60ab71295c028fa212dcba",
-   "taille": 8416
+   "sha256": "497a5efe595f025b1eb0fa97840015ecd5fd40a7c3a6be27039818155b8cee45",
+   "taille": 8431
   },
   {
    "nom": "homme.js",
@@ -136,8 +136,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "7ec21bdd16dce70576c00c6375a32b7c7f04b5068aaa4dea31538ccd688eb719",
-   "taille": 150612
+   "sha256": "00fd00013be5bdf73aef81f8d2784a183ded55aae19e9a49b8d4104f4f0260dc",
+   "taille": 156402
   },
   {
    "nom": "lanceur.html",
@@ -1326,8 +1326,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "0cd8b559fe887f6d80bbac74ad28a70659cd388b0cdd8363afff8c94d10dbffd",
-   "taille": 28768
+   "sha256": "650482f0bf77d8d0a81590a7f62d9c85525d8d572dd44a97b1d8ca5c65144f8d",
+   "taille": 29063
   },
   {
    "nom": "modeles.js",
@@ -1385,9 +1385,19 @@
    "taille": 25152
   },
   {
+   "nom": "porteauto.js",
+   "sha256": "ff4b08f71e0756e1a87333077b06bf30fc81d40679d75c969b121e7361c04800",
+   "taille": 8410
+  },
+  {
+   "nom": "porteautovue.js",
+   "sha256": "8230d040cec8e2bf6ccbd5aaab655e2e4ebeed2977ec5b13c7921a1bcfd18336",
+   "taille": 20047
+  },
+  {
    "nom": "porteengins.js",
-   "sha256": "596baf7fdc1e341d47d35a1074e4b02bfbf632c20726ab1323ba18fe202b1504",
-   "taille": 11366
+   "sha256": "566d5b2a9c4d7189cccd2ae1d0f7f07df2b3fc149befe19ec37215a0ef16bb07",
+   "taille": 11428
   },
   {
    "nom": "porteenginsvue.js",
@@ -1421,8 +1431,8 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "201aa96ae809d8df6f65cc1e001abb67e770ee087c16d663a093b783464468ca",
-   "taille": 6101
+   "sha256": "168fa30223db8e0b9f49927d058ee0ce5bb1aa53ce54d64e216d9914d3122a2c",
+   "taille": 6851
   },
   {
    "nom": "son.js",
@@ -1431,8 +1441,8 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "302c8449f1771d50060bb122ca89960d64171bec173e0637e7dc76ab3724d82c",
-   "taille": 36459
+   "sha256": "ee6fb0e9d75a9b239cc7608de2f7b4cf9b211f65c9379dd60b2302539f79d2c7",
+   "taille": 36587
   },
   {
    "nom": "three.module.min.js",
@@ -1451,8 +1461,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "4fdc58ad7dfed1418ac27dc96de42b38298b84fd1355080b00509cb1351902bd",
-   "taille": 17675
+   "sha256": "fc85fb1c8dd07d8b0e09eab51223a0adf47333f225ed0d9372482f40f74b5263",
+   "taille": 17892
   },
   {
    "nom": "voitures.js",

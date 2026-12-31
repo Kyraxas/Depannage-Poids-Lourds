@@ -171,10 +171,12 @@ export const TELES = {
 };
 const POUR = { rotator: ['manches'], fixe: ['sept'], secours: ['septN'], fixe6: ['six'], court: ['dix'], plateau: ['trois'], alu: ['quatre'], bras: ['trois', 'grue', 'grue'], porte: ['rampes'], torpedo: ['rampes'], titan: ['manches'], auto: ['auto'] };
 /* la télécommande d'un camion, sur ce panneau */
+/* le porte-voiture a son boîtier à lui, quelle que soit la voiture */
+export const idT = d => d.porteAuto ? 'auto' : d.f.id;
 export const quelleTele = (id, p = 1) => { const l = POUR[id] || POUR.rotator; return l[p - 1] || l[0]; };
 export const nomsTele = id => [...new Set(POUR[id] || [])].map(k => TELES[k].court).join(' et ');
 export function telecommande(mains) {
   const G = new THREE.Group(), T = {}; let k = null; const o = { G, vue: { d: .40, b: .335, r: .62 }, quand: null, get cle() { return k; }, get spec() { return TELES[k]; }, get la() { return T[k]; },
     choisir(id, p) { const n = quelleTele(id, p); if (n === k) return; if (k) T[k].G.visible = false; k = n; if (!T[k]) { T[k] = TELES[k].fait(mains, TELES[k]); G.add(T[k].G); } T[k].G.visible = true; o.tenue = TELES[k].fait === touches; o.vue = o.tenue ? { d: .315, b: .245, r: .74 } : { d: .40, b: .335, r: .62 }; o.quand?.(o.tenue); },
-    maj(d, p, dt) { o.choisir(d.f.id, p); const c = d.cmd, b = c.bras || [], q = d.porteEngins ? c.lever || -c.tele : c.lever, deux = c.t[0] && c.t[0] === c.t[1]; T[k].maj({ rot: c.rot, lever: q, tele: c.tele, t0: k === 'dix' && deux ? 0 : c.t[0], t1: k === 'dix' && deux ? 0 : c.t[1], tt: deux ? c.t[0] : 0, ph: c.ph, pp: c.pp, px: c.px, p0: c.pieds[0], p1: c.pieds[1], p2: c.pieds[2], p3: c.pieds[3], b0: b[0], b1: b[1], b2: b[2], b3: b[3], b4: b[4], gyro: d.gyro, travail: d.travail }, d, p, dt); } }; return o;
+    maj(d, p, dt) { o.choisir(idT(d), p); const c = d.cmd, b = c.bras || [], q = d.porteEngins ? c.lever || -c.tele : c.lever, deux = c.t[0] && c.t[0] === c.t[1]; T[k].maj({ rot: c.rot, lever: q, tele: c.tele, t0: k === 'dix' && deux ? 0 : c.t[0], t1: k === 'dix' && deux ? 0 : c.t[1], tt: deux ? c.t[0] : 0, ph: c.ph, pp: c.pp, px: c.px, p0: c.pieds[0], p1: c.pieds[1], p2: c.pieds[2], p3: c.pieds[3], b0: b[0], b1: b[1], b2: b[2], b3: b[3], b4: b[4], gyro: d.gyro, travail: d.travail }, d, p, dt); } }; return o;
 }

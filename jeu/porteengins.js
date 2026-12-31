@@ -31,10 +31,10 @@ export class Remorque extends Vehicule {
 export class Tracteur extends Camion {
   constructor(monde, f, pos, cap = 0) { super(monde, f, pos, cap); this.cap = f.charge; this.semi = null; this.sellette = f.sellette; this.plateau = this.porteEngins = false; this.libreT = true; }
   /* direct : déjà en place, sans jeu à rattraper */
-  atteler(s, direct) { if (this.semi) this.deteler(); this.semi = s; s.tracteur = this; const j = this.joint = new Rotule(this, s, this.f.sellette, s.geo.pivot); j.k = 9e6; j.doux = direct ? 1 : 0; this.monde.liens.push(j); this.crochets = s.crochets; this.plateau = this.porteEngins = true; this.plan = s.pont; if (direct) { s.air = true; s.beq = s.beqBut = 0; } if (this.dort) { const l = this.monde.liens, i = l.indexOf(j); l.splice(i, 1); s.dormir(true); } else s.dormir(false); }
-  deteler() { const s = this.semi; if (!s) return; const l = this.monde.liens, i = l.indexOf(this.joint); if (i >= 0) l.splice(i, 1); this.joint = null; this.semi = null; s.tracteur = null; s.air = false; s.serre = true; s.beqBut = 1; this.crochets = []; this.plateau = this.porteEngins = false; this.pdf = false; this.rangement = 0; this.charge_ = 0; this.libreT = false; }
+  atteler(s, direct) { if (this.semi) this.deteler(); this.semi = s; s.tracteur = this; const j = this.joint = new Rotule(this, s, this.sellette, s.geo.pivot); j.k = s.auto ? 1.6e6 : 9e6; j.doux = direct ? 1 : 0; this.monde.liens.push(j); this.crochets = s.crochets; this.plateau = true; this.porteEngins = !s.auto; this.porteAuto = !!s.auto; this.plan = s.pont; if (direct) { s.air = true; s.beq = s.beqBut = 0; } if (this.dort) { const l = this.monde.liens, i = l.indexOf(j); l.splice(i, 1); s.dormir(true); } else s.dormir(false); }
+  deteler() { const s = this.semi; if (!s) return; const l = this.monde.liens, i = l.indexOf(this.joint); if (i >= 0) l.splice(i, 1); this.joint = null; this.semi = null; s.tracteur = null; s.air = false; s.serre = true; s.beqBut = 1; this.crochets = []; this.plateau = this.porteEngins = this.porteAuto = false; this.pdf = false; this.rangement = 0; this.charge_ = 0; this.libreT = false; }
   /* où est le pivot de la remorque, vu de la sellette : écart de côté, distance derrière, hauteur, angle */
-  accostage(s) { const p = this.local(s.pivot()), a = this.f.sellette, v = Math.atan2(s.R[2], s.R[8]) - Math.atan2(this.R[2], this.R[8]); return { x: p[0] - a[0], y: p[1] - a[1], z: p[2] - a[2], ang: Math.atan2(Math.sin(v), Math.cos(v)) }; }
+  accostage(s) { const p = this.local(s.pivot()), a = this.sellette, v = Math.atan2(s.R[2], s.R[8]) - Math.atan2(this.R[2], this.R[8]); return { x: p[0] - a[0], y: p[1] - a[1], z: p[2] - a[2], ang: Math.atan2(Math.sin(v), Math.cos(v)) }; }
   get porte() { return this.semi ? this.semi.porte : null; } set porte(v) { if (this.semi) this.semi.porte = v; }
   get plat() { return this.semi ? { av: this.semi.rampe.a > -.5 ? 1 : 0, inc: this.semi.rampe.a } : null; }
   range() { return !this.semi || this.semi.range(); }
@@ -42,7 +42,7 @@ export class Tracteur extends Camion {
   ancrage() { return this.semi.ancrage(); }
   infos() { if (!this.semi) return []; const R = this.semi.rampe; return [['Rampes', R.a / DEG, 0, '°'], ['Bout au sol', R.a > -.3 ? Math.max(0, this.semi.bout()) : null, 2, 'm'], ['Sellette', this.joint.F / G / 1000, 1, 't']]; }
   /* remet la semi derrière le tracteur */
-  placer() { const s = this.semi; if (!s) return; const a = this.point([this.f.sellette[0], 0, this.f.sellette[2]]), k = s.geo.pivot, z = [this.R[2], this.R[8]], q = this.rb.rotation(); s.rb.setTranslation({ x: a[0] - k[2] * z[0], y: this.p[1], z: a[2] - k[2] * z[1] }, true); s.rb.setRotation(q, true); s.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); s.rb.setAngvel({ x: 0, y: 0, z: 0 }, true); s.charge(0); this.joint.l = [0, 0, 0]; this.joint.lr = 0; }
+  placer() { const s = this.semi; if (!s) return; const a = this.point([this.sellette[0], 0, this.sellette[2]]), k = s.geo.pivot, z = [this.R[2], this.R[8]], q = this.rb.rotation(); s.rb.setTranslation({ x: a[0] - k[2] * z[0], y: this.p[1], z: a[2] - k[2] * z[1] }, true); s.rb.setRotation(q, true); s.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); s.rb.setAngvel({ x: 0, y: 0, z: 0 }, true); s.charge(0); this.joint.l = [0, 0, 0]; this.joint.lr = 0; }
   boutPanier() { return [0, 1, 6]; } prise() { return null; } rayonGrue() { return 0; } get longueur() { return 0; }
   bout() { return this.semi ? this.semi.bout() : 0; }
   equilibre() { }
