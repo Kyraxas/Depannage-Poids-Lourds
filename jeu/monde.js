@@ -27,7 +27,7 @@ const AUTOUR = [[-34, 34, 209, 248, 0, 205], [96, 150, 209, 262, 122, 205], [349
   /* jamais plus de 8,5 % : la pente en trop est étalée de part et d'autre */ for (const R of [De, Mo]) { const l = R.l, n = l.length, P = .085; for (let j = 1; j < n; j++) l[j].y = Math.min(l[j].y, l[j - 1].y + P * (l[j].s - l[j - 1].s)); for (let j = n - 2; j >= 0; j--) l[j].y = Math.min(l[j].y, l[j + 1].y + P * (l[j + 1].s - l[j].s)); const y = l.map(p => p.y); l.forEach((p, j) => { const w = Math.min(14, j, n - 1 - j); let t = 0; for (let i = j - w; i <= j + w; i++) t += y[i]; p.y = t / (2 * w + 1); }); } }
 export const NEIGE = { x: 24, z: 20.5 };
 const hR = (x, z) => { let b = 1e9, y = 0; for (const p of ROUTES[1].l) { const d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < b) { b = d; y = p.y; } } return y; };
-export const DEPOT = { x0: -40, x1: 40, z0: -40, z1: 26 }, ENTREE = { x0: -9, x1: 9, z0: 24, z1: 46 }, HANGAR = { x0: -17, x1: 17, z0: -39, z1: -25, h: 7.2 };
+export const DEPOT = { x0: -40, x1: 40, z0: -40, z1: 26 }, ENTREE = { x0: -9, x1: 9, z0: 24, z1: 46 }, HANGAR = { x0: -17, x1: 17, z0: -39, z1: -25, h: 7.2 }, PARCELLE = { x0: 40, x1: 96, z0: -40, z1: 26 }; // le terrain voisin, à acheter
 /* les autres lieux, en dalles de béton le long des routes, chacun avec sa zone de dépose */
 const dalle = (x0, x1, z0, z1, y) => ({ x0, x1, z0, z1, y });
 export const LIEUX_M = {
@@ -37,7 +37,7 @@ export const LIEUX_M = {
   zone: { nom: 'zone industrielle', de: 'à la zone industrielle', dalles: [dalle(349, 432, -34, 62, hR(345, 14))], zone: { x0: 356, x1: 367, z0: 36, z1: 56 }, y: hR(345, 14) },
   garage: { nom: 'garage du village', de: 'au garage du village', dalles: [dalle(-462, -424, 42, 84, hR(-420, 62))], zone: { x0: -442, x1: -431, z0: 62, z1: 80 }, y: hR(-420, 62) },
 };
-export const DALLES = [{ ...DEPOT, y: 0 }, { ...ENTREE, y: 0 }, ...Object.values(LIEUX_M).flatMap(l => l.dalles || [])];
+export const DALLES = [{ ...DEPOT, y: 0 }, { ...ENTREE, y: 0 }, { ...PARCELLE, y: 0 }, ...Object.values(LIEUX_M).flatMap(l => l.dalles || [])];
 export const rect = (r, x, z) => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1));
 export const horsDalles = (x, z) => { let m = 1e9; for (const r of DALLES) { const d = rect(r, x, z); if (d < m) m = d; } return m; };
 

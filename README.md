@@ -34,7 +34,12 @@ Menu, puis Multijoueur. L'un ouvre sa partie et reçoit un code de cinq caractè
 
 - **Le plateau :** le plancher recule de 2,6 m et bascule jusqu'au sol, un treuil de 3,6 t monte la voiture, quatre sangles la tiennent.
 - **Le porte-engins :** tracteur et semi surbaissée à trois essieux, doubles rampes hydrauliques, treuil de 12 t, 30 t de charge.
-- **La carrière :** les clients appellent, tu choisis l'intervention, tu es payé selon l'heure, le temps, la rapidité et les dégâts. L'argent sert à acheter des camions, à les améliorer et à construire le dépôt : nettoyeur, cuve, abri, hangar, travée en plus.
+- **La carrière :** les clients appellent, tu choisis l'intervention, tu es payé selon l'heure, le temps, la rapidité et les dégâts. L'argent sert à acheter des camions, à les améliorer et à construire le dépôt.
+- **Le dépôt :** terrain voisin à acheter, clôture, portail motorisé, grand hangar trois travées, atelier de réparation avec ponts et colonnes de levage, station de lavage à rouleaux, bureaux à étage, magasin de pièces, pont-bascule, ombrière solaire, lampadaires et plus encore. Chaque construction se pose où tu veux.
+- **La fourrière et l'atelier :** les véhicules ramenés au dépôt rapportent un gardiennage par jour, et se réparent contre facture.
+- **L'équipe :** un mécano répare à ta place, un chauffeur prend des interventions avec un de tes camions pendant que tu fais autre chose.
+![Le dépôt agrandi](images/depot.jpg)
+
 - **Les dépannages sur place :** crevaison, batterie à plat, moteur qui chauffe, panne sèche. On répare au bord de la route avec l'outillage du camion, sans remorquer.
 - **La partie :** elle s'enregistre toute seule, avec quatre emplacements en plus. La peinture et le nom de l'entreprise, inscrit sur les portières et le hangar, se changent à l'atelier, au fond du hangar.
 
@@ -58,6 +63,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Ave
 
 - `jeu/phys.js` : le moteur physique. `jeu/depanneuse.js` : la dépanneuse et les camions à dépanner. `jeu/monde.js` : le terrain.
 - `jeu/vehicules.js` : la fiche de chaque camion. `jeu/camion.js`, `jeu/flechefixe.js`, `jeu/equipement.js`, `jeu/modeles.js` : les camions, les stabilisateurs, les vérins et le panier. `jeu/homme.js`, `jeu/telecommande.js` : l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
+- `jeu/depot.js`, `jeu/batiments.js`, `jeu/props.js` : le dépôt et ses constructions. `jeu/carriere.js`, `jeu/gestion.js`, `jeu/parc.js` : l'argent, les interventions, la fourrière et les employés.
 - `lanceur.go` et `fenetre_windows.go` : le launcher Windows et ses mises à jour.
 - `python3 outils/publier.py 0.4 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.
 
@@ -65,6 +71,6 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Ave
 
 Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « Truck Wheels » par HGowl, « MAN TGX 2010 V8 » par DevPoly3D, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery, « GAZelle Next » par Savelliy 07, « LCT 3000 '07 » par Daniel Zhabotinsky, « Generic passenger car pack » et « Generic civil service vehicles pack » par Comrade1280. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
 
-Photos de sols, de ciels et de feuillages : [Poly Haven](https://polyhaven.com) (CC0). Corps de l'opérateur : MakeHuman (CC0). Trompe : Pierre Sibanarco, [LaSonothèque](https://bigsoundbank.com) (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
+Photos de sols, de ciels et de feuillages, outillage et mobilier du dépôt : [Poly Haven](https://polyhaven.com) (CC0). Corps de l'opérateur : MakeHuman (CC0). Trompe : Pierre Sibanarco, [LaSonothèque](https://bigsoundbank.com) (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
 
 Jeu créé avec Claude. Les licences des composants libres (three.js, Rapier, PeerJS, go-webview2, polices) sont dans `LICENCES.txt`.

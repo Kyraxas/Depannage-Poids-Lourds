@@ -8,8 +8,10 @@ export const GASOIL = 1.72, REPRISE = .6;
 export const PEINTURE = 450;
 /* améliorations d'un camion, à l'atelier */
 export const AMELIO = [['moteur', 'Moteur reprogrammé', '+ 9 % de couple à chaque étape', 3, 6500], ['pneus', 'Pneus neige et chantier', '+ 7 % d\'adhérence à chaque étape', 2, 4200], ['treuil', 'Treuils renforcés', '+ 12 % de force à chaque étape', 2, 7800], ['cuve', 'Grand réservoir', '+ 200 litres', 1, 1900]];
-export const neuve = (nom = '') => ({ mode: 'carriere', nom, argent: 20000, rep: 0, possede: ['court'], amelio: {}, gasoil: {}, objets: [], offres: [], mission: null, faites: 0, factures: [], num: 1, attend: 4, agrandi: false });
-export const libre = () => ({ mode: 'libre', nom: '', argent: 0, rep: 0, possede: null, amelio: {}, gasoil: {}, objets: [], offres: [], mission: null, faites: 0, factures: [], num: 1, attend: 0, agrandi: false });
+/* la fourrière, l'équipe, le terrain et les travaux */
+export const NEUF = () => ({ garde: [], equipe: {}, sortie: null, terrain: false, portail: false, jours: 0, tj: 0, bilan: null });
+export const neuve = (nom = '') => ({ mode: 'carriere', nom, argent: 20000, rep: 0, possede: ['court'], amelio: {}, gasoil: {}, objets: [], offres: [], mission: null, faites: 0, factures: [], num: 1, attend: 4, agrandi: false, ...NEUF() });
+export const libre = () => ({ mode: 'libre', nom: '', argent: 0, rep: 0, possede: null, amelio: {}, gasoil: {}, objets: [], offres: [], mission: null, faites: 0, factures: [], num: 1, attend: 0, agrandi: false, ...NEUF() });
 
 /* ---------- Lieux ---------- */
 const cap = (tx, tz) => Math.atan2(-tx, -tz), loin = r => horsDalles(r.x, r.z) > 20 && !(r.z > 40 && r.z < 60 && Math.abs(r.x) < 34) && !(r.x < -396 && r.z > -20 && r.z < 130), TOTAL = ROUTES.reduce((a, R) => a + R.l.length, 0);
@@ -22,6 +24,8 @@ export const tourne = (y, r = 0) => { const k = q(y, r); return { x: k.x2, y: k.
 const AUTOS = ['compact', 'citadine', 'berline', 'break', 'coupe', 'monospace', 'toutterrain', 'suv', 'pickup', 'sport'], PARTI = ['Assistance Mobilité', 'Madame Fabre', 'Monsieur Castel', 'Assurances du Rouergue', 'Taxi Bonnet', 'Auto-école du Pont', 'Madame Serres', 'Monsieur Delmas', 'Garage Lacoste'];
 const TEINTES = [0x1d4e89, 0x2e7d4f, 0xd9d9d4, 0x8c2f1b, 0xc98a12, 0x37474f, 0x6a1b4d, 0x0f6f78, 0xb23a48, 0x1b1f24];
 const BOITES = ['Transports Morel', 'Fret du Causse', 'Gravier et Fils', 'Primeurs Lantin', 'Transvallée', 'Scierie Aubrac', 'Froid Express Sud', 'Béton du Lot', 'Messageries Pinel', 'Déménagements Roussel', 'Céréales Duthil', 'Location Garrigue'];
+
+const CONTRATS = ['Autoroutes du Massif', 'Assurances du Rouergue', 'Mutuelle des Transporteurs', 'Conseil départemental', 'Assistance Europe Route'];
 
 /* ---------- Les sortes d'appels ---------- */
 export const TYPES = {
@@ -60,9 +64,9 @@ const ciel = niv => { const l = CIEUX.map(c => [...c.slice(0, 2), c[0] === 'jour
 export function appel(E, flotte, force) {
   const gros = flotte.some(d => d.geo.panier && d.f.capPan(.4) > 11), peut = t => TYPES[t].place ? true : TYPES[t].engins ? flotte.some(d => d.porteEngins) : TYPES[t].plateau ? flotte.some(d => d.plateau && !d.porteEngins) : flotte.some(d => !d.plateau);
   const niv = etoiles(E.rep), deja = new Set(E.offres.map(o => o.type)); let l = Object.keys(TYPES).filter(t => TYPES[t].niv <= niv && peut(t)); if (force) l = [force]; else { const n = l.filter(t => !deja.has(t)); if (n.length) l = n; } const type = pick(l), T = TYPES[type]; if (!T) return null; const f = T.fait(niv, gros); if (!f) return null;
-  const [heure, temps] = E.faites ? ciel(niv) : ['jour', 'sec'], boite = pick(T.plateau || T.place && f.corps[0].t in { ...Object.fromEntries(AUTOS.map(a => [a, 1])) } ? PARTI : BOITES), dest = T.dest ? pick(T.dest) : 'depot', L = LIEUX_M[dest], za = [(L.zone.x0 + L.zone.x1) / 2, (L.zone.z0 + L.zone.z1) / 2], dist = 1.25 * (Math.hypot(f.x, f.z - 10) + (dest === 'depot' ? 0 : Math.hypot(f.x - za[0], f.z - za[1]) * .8)), id = 'm' + E.num++; f.corps.forEach((c, i) => { c.cle = id + '-' + i; });
-  const paie = Math.round((T.base * (1 + .07 * niv) * MH[heure] * MT[temps] * ent(.93, 1.1) + dist * (T.place ? .45 : 2.6)) / (T.place ? 10 : 50)) * (T.place ? 10 : 50);
-  return { id, type, nom: T.nom, boite, ...f, dest, texte: T.texte(VEHICULE[f.corps[0].t] || f.corps[0].t, boite, f).replace('LIEU', L.de), heure, temps, paie, but: Math.round(T.but + dist / 110 + (temps === 'neige' ? 4 : 0)), rep: T.rep, dist, etapes: T.etapes, etape: 0, duree: 0, degats: 0 };
+  const [heure, temps] = E.faites ? ciel(niv) : ['jour', 'sec'], contrat = E.objets.some(o => o.id === 'siege') && Math.random() < .35, boite = contrat ? pick(CONTRATS) : pick(T.plateau || T.place && f.corps[0].t in { ...Object.fromEntries(AUTOS.map(a => [a, 1])) } ? PARTI : BOITES), a = id => E.objets.some(o => o.id === id), dest = T.dest ? pick(a('fourriere') && T.dest.includes('depot') ? [...T.dest, 'depot', 'depot'] : T.dest) : 'depot', L = LIEUX_M[dest], za = [(L.zone.x0 + L.zone.x1) / 2, (L.zone.z0 + L.zone.z1) / 2], dist = 1.25 * (Math.hypot(f.x, f.z - 10) + (dest === 'depot' ? 0 : Math.hypot(f.x - za[0], f.z - za[1]) * .8)), id = 'm' + E.num++; f.corps.forEach((c, i) => { c.cle = id + '-' + i; });
+  const paie = Math.round((T.base * (1 + .07 * niv) * MH[heure] * MT[temps] * ent(.93, 1.1) + dist * (T.place ? .45 : 2.6)) * (contrat ? 1.25 : 1) * (T.place && a('pieces') ? 1.3 : 1) / (T.place ? 10 : 50)) * (T.place ? 10 : 50);
+  return { id, type, nom: T.nom + (contrat ? ', contrat' : ''), boite, ...f, dest, texte: T.texte(VEHICULE[f.corps[0].t] || f.corps[0].t, boite, f).replace('LIEU', L.de), heure, temps, paie, but: Math.round(T.but + dist / 110 + (temps === 'neige' ? 4 : 0)), rep: T.rep + (contrat ? 3 : 0), dist, etapes: T.etapes, etape: 0, duree: 0, degats: 0 };
 }
 /* le gazole, moins cher avec une cuve à soi */
 export const litre = E => E.objets.some(o => o.id === 'cuve') ? 1.34 : GASOIL;

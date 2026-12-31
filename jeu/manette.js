@@ -33,13 +33,14 @@ export function creerManette(j) {
       if (a[3]) document.querySelector('#menu .corps, #menuC')?.scrollBy(0, a[3] * 900 * dt); if (neuf(0)) { const e = document.activeElement; if (e && e !== document.body && e.closest('#menu,dialog')) e.click(); else naviguer(0, 1); } if (neuf(1)) j.retour(); if (neuf(9)) j.reprendre();
     } else {
       const B = POSTES[poste()] || {}; for (let i = 0; i < b.length; i++) if (!b[i] && tenus[i]) { j.T[tenus[i]] = 0; if (tenus[i] === 'trompe') j.trompe(false); delete tenus[i]; }
-      for (let i = 0; i < b.length; i++) if (neuf(i)) { if (i === 9) { avant.splice(0, avant.length, ...b); lache(); j.menu(); return; } if (/^[123]$/.test(poste()) && (i === 4 || i === 5)) { j.panneau(i === 4 ? -1 : 1); continue; } const id = B[i]; if (!id) continue; tenus[i] = id; j.T[id] = 1; j.presse(new Set([id]), 0); if (j.enPause()) break; }
+      for (let i = 0; i < b.length; i++) if (neuf(i)) { if (i === 9) { avant.splice(0, avant.length, ...b); lache(); j.menu(); return; } if (j.pose()) { if (i === 4 || i === 5) j.tourne(i === 4 ? -1 : 1); else if (i === 0) j.valide(); else if (i === 1) j.annule(); continue; } if (/^[123]$/.test(poste()) && (i === 4 || i === 5)) { j.panneau(i === 4 ? -1 : 1); continue; } const id = B[i]; if (!id) continue; tenus[i] = id; j.T[id] = 1; j.presse(new Set([id]), 0); if (j.enPause()) break; }
       if ((P.rx || P.ry) && (!/^[123]$/.test(poste()) || P.lt > .3)) j.regarde(P.rx * dt * 2.6, P.ry * dt * 1.7);
     }
     avant.splice(0, avant.length, ...b);
   };
   /* sur la télécommande, la gâchette gauche tenue rend le stick droit à la caméra */
   P.levier = k => k[0] === 'r' && P.lt > .3 ? 0 : P[k];
+  P.nom = i => noms[i];
   P.vibre = (f, ms) => { if (P.vu) pad?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: clamp(f, 0, 1), weakMagnitude: clamp(f * .6, 0, 1) }).catch?.(() => { }); };
   for (const e of ['keydown', 'mousedown']) addEventListener(e, q => { if (P.vu && q.isTrusted) { P.vu = false; j.change(); } });
   return P;
@@ -47,6 +48,6 @@ export function creerManette(j) {
 /* pour la page Commandes */
 export const TABLEAU = [
   ['Manette : au volant', [['Tourner', 'Stick gauche'], ['Regarder autour', 'Stick droit'], ['Accélérer, freiner', 'RT, LT'], ['Descendre', 'A'], ['Frein de parc', 'B'], ['Moteur', 'X'], ['Changer de vue', 'Y'], ['Ralentisseur', 'LB'], ['Trompe', 'RB'], ['Télécommande', 'Vue'], ['Gyrophares, feux', 'Croix haut, bas'], ['Détresse, projecteurs', 'Croix gauche, droite'], ['Différentiels, prise de force', 'Clic stick gauche, droit']]],
-  ['Manette : à pied', [['Marcher, courir', 'Stick gauche, le cliquer'], ['Agir', 'A'], ['Sauter', 'B'], ['Portes du hangar', 'X'], ['Appels', 'Y']]],
+  ['Manette : à pied', [['Marcher, courir', 'Stick gauche, le cliquer'], ['Agir', 'A'], ['Sauter', 'B'], ['Portes du hangar', 'X'], ['Appels', 'Y'], ['Construction : tourner, poser, annuler', 'LB et RB, A, B']]],
   ['Manette : télécommande', [['Changer de panneau', 'LB, RB'], ['Tourner et lever la flèche', 'Stick gauche'], ['Sortir la flèche, treuil 1', 'Stick droit'], ['Treuil 2, les deux treuils', 'Croix haut et bas, gauche et droite'], ['Treuils rapides', 'A'], ['Ranger, caler ou verrouiller', 'X'], ['Sangler, tout rentrer', 'B'], ['Regarder autour', 'LT tenue et stick droit']]],
 ];

@@ -38,10 +38,12 @@ allégés, repeints, et leurs logos retirés.
 Le jeu n'a aucun lien avec les marques des modèles d'origine.
 
 ======================================================================
-PHOTOS (CC0, domaine public)
+PHOTOS ET MODÈLES (CC0, domaine public)
 ======================================================================
 
 Sols, ciels, écorces et feuillages : Poly Haven, https://polyhaven.com
+Outillage, rayonnages et mobilier du dépôt (modèles 3D) : Poly Haven,
+https://polyhaven.com/models, simplifiés et regroupés pour le jeu.
 
 ======================================================================
 SONS

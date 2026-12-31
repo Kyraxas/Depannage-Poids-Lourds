@@ -1,11 +1,13 @@
 {
- "numero": 23,
- "version": "1.0.0",
+ "numero": 24,
+ "version": "1.1.0",
  "date": "2026-12-31",
  "notes": [
-  "Le nom de ton entreprise s'écrit sur les portières de tous tes camions et sur le hangar. Tu le changes à l'atelier.",
-  "Manette complète : conduite, marche, menus et télécommande. Les deux sticks deviennent de vrais leviers, plus tu pousses, plus ça va vite.",
-  "En multijoueur, chacun voit le nom de l'entreprise des autres sur leurs camions."
+  "Terrain voisin à acheter et 12 nouvelles constructions : grand hangar, atelier, lavage, bureaux à étage, fourrière, pont-bascule, ombrière solaire",
+  "Fourrière : les véhicules ramenés au dépôt rapportent chaque jour et se réparent contre facture",
+  "Un mécano et un chauffeur à embaucher",
+  "Portail motorisé, clôture, lampadaires, vrai outillage dans le hangar",
+  "Les bâtiments se posent aussi à la manette"
  ],
  "web": [
   {
@@ -19,14 +21,19 @@
    "taille": 22724
   },
   {
+   "nom": "batiments.js",
+   "sha256": "8e92c52c78e129f26dc65d9bb4769386ee126eac8759badeef555e8e21c418bb",
+   "taille": 35391
+  },
+  {
    "nom": "camion.js",
    "sha256": "be92d25da5ced9d28834d2d5991efc616bd76b3d743c2ccd77838c65c06b9c25",
    "taille": 33794
   },
   {
    "nom": "carriere.js",
-   "sha256": "821431935180b7b06d7522af31a3b05f3785fdba2ed8e1236a880f89dc374c88",
-   "taille": 14249
+   "sha256": "03a19684ce421db758ca67f9b791373b3e4bfd68996f747b9b87d581b5afaa4e",
+   "taille": 14942
   },
   {
    "nom": "clients.js",
@@ -55,8 +62,8 @@
   },
   {
    "nom": "decor.js",
-   "sha256": "768ac770dba4eba5c76743828546683a81a283420aab648daf1272aca0d0d9fc",
-   "taille": 45624
+   "sha256": "0af6a617c1bf22009178e4d77893b041e98ea79e89ec612125903218762e6481",
+   "taille": 45727
   },
   {
    "nom": "depanneuse.js",
@@ -65,8 +72,8 @@
   },
   {
    "nom": "depot.js",
-   "sha256": "4ccc62d6074ee75c0eea74d40e4297f6c6b9071a1084377a959c70a725df7d13",
-   "taille": 23814
+   "sha256": "e69698b99a9164ac690e97387a84434c05b4821a34c25443cd110195b0ec91c9",
+   "taille": 36488
   },
   {
    "nom": "engins.js",
@@ -75,8 +82,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "843b48a6669a2581d01215c1bcb5b520e09e8c898aee7d62771e9aa77e8b1aa9",
-   "taille": 23746
+   "sha256": "b43e1665de06f9428698a3bb0da394d44a956384db3a13cf6684d9461499ef73",
+   "taille": 23913
   },
   {
    "nom": "equipement.js",
@@ -99,14 +106,19 @@
    "taille": 12282
   },
   {
+   "nom": "gestion.js",
+   "sha256": "59c39d3ff60f09a10f96923465a17bdcf5082fdcdc92a4f1992afe3ec52dca4a",
+   "taille": 8399
+  },
+  {
    "nom": "homme.js",
    "sha256": "28ad606fd2a63e990cfb01dfe21bfae3de2114519982dbc1a34aa60450f7fc15",
    "taille": 11330
   },
   {
    "nom": "index.html",
-   "sha256": "0734bb23174a028a77ce203624307995794b47d574856ec8c057b4a32ce1604b",
-   "taille": 19955
+   "sha256": "5c7e35440688a76695a30d3a58afcbd6908cd178680dc7714a0870824a960f1b",
+   "taille": 19989
   },
   {
    "nom": "interventions.js",
@@ -115,8 +127,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "6e055ea87490f19b07fc935ca85a67d9ed9b1c1aeed40fc7e468cb4f1df774a0",
-   "taille": 114451
+   "sha256": "c190a23d9f2d5afc98fcde3e9d82d85271a1bdea39c84629047dd356943e84fb",
+   "taille": 123650
   },
   {
    "nom": "lanceur.html",
@@ -130,8 +142,8 @@
   },
   {
    "nom": "lieuxvue.js",
-   "sha256": "beb6d81ada08466db538a03517107083913cb9256bf5b421360dff0732bd0c7e",
-   "taille": 25749
+   "sha256": "1bef98ab27320d30f8f530f83fe4cfa43a804d2b4cbaebd78e32d4f040c30fb8",
+   "taille": 26631
   },
   {
    "nom": "m/autres.bin",
@@ -729,6 +741,36 @@
    "taille": 1922336
   },
   {
+   "nom": "m/props.bin",
+   "sha256": "8dfc503ea50fa36801099c664897caaab00346bade750e650b418a60faca523b",
+   "taille": 4876156
+  },
+  {
+   "nom": "m/props.json",
+   "sha256": "a1f3b7ad05270a9c33415ebeea77ad46cc8577a9b25800a3377633aa9af855c0",
+   "taille": 4381
+  },
+  {
+   "nom": "m/props_a.jpg",
+   "sha256": "37854848d9cbed51fd03aef11cb1af5a873f136d6dd940136f5ea3c472cc0d3e",
+   "taille": 938776
+  },
+  {
+   "nom": "m/props_d.jpg",
+   "sha256": "40e1aa87d5f301a493d4e58d823154665388a1bf8ce7c3afdd0e8e91b0bda178",
+   "taille": 2650392
+  },
+  {
+   "nom": "m/props_f.png",
+   "sha256": "58c18b5bd18fc45732a49fb074e1750f40913253fe1ec1db80ca50fee5efc4f5",
+   "taille": 816247
+  },
+  {
+   "nom": "m/props_n.jpg",
+   "sha256": "92fad629f0e6e887cf332f24bb1609544b8abb05b28f6759bc9dc12bba2ec177",
+   "taille": 1051555
+  },
+  {
    "nom": "m/s_beton_c.jpg",
    "sha256": "8d4bf4ad2cba9d64ad9866c96baf627e315fda882c8db8d38436643ef4fd454a",
    "taille": 793556
@@ -1255,8 +1297,8 @@
   },
   {
    "nom": "manette.js",
-   "sha256": "2669aaefc1ad5f7bd193e630915682590f116ab718a711cd3aecc96832b23a62",
-   "taille": 7885
+   "sha256": "d563b409925d2899329ca6bc3cdeed3ed0c3a5c4f32c19e65357d923bf69e2f2",
+   "taille": 8111
   },
   {
    "nom": "matieres.js",
@@ -1265,8 +1307,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "b6c2b41f61d7fa138e6c972c3b7f792dc40004e74ee51369297d9a52a2bab13f",
-   "taille": 23177
+   "sha256": "feb5f31473e51d783f0c062c16b2e57b07ac94656f87c019133338ef4a9dc46c",
+   "taille": 27378
   },
   {
    "nom": "modeles.js",
@@ -1275,13 +1317,18 @@
   },
   {
    "nom": "monde.js",
-   "sha256": "d9e8ea7c87009ec0113a388063e1573e64218470f4a7e97b4e9db285d47c2180",
-   "taille": 16951
+   "sha256": "c28b35b8e1fa81f526a8691bd1e75a089f8683f01f036706216893cb965a0e50",
+   "taille": 17055
   },
   {
    "nom": "ombre.js",
-   "sha256": "d44883df5df69dcf92a05c8c62d5559d4411e81fb19058582cc95e01fc8a039b",
-   "taille": 2005
+   "sha256": "974919f6467366f006213910393dfec799793dccb4a5d99214469444e06a8fad",
+   "taille": 2300
+  },
+  {
+   "nom": "parc.js",
+   "sha256": "15be95428dd06663662a95be54209901b3529baab09d5914ba2e93bea2063fed",
+   "taille": 4101
   },
   {
    "nom": "peerjs.min.js",
@@ -1329,13 +1376,18 @@
    "taille": 10050
   },
   {
+   "nom": "props.js",
+   "sha256": "3c38f583b773130eddd3573421932d84c4e8b36d053865f06d2d5d97b6ecf1da",
+   "taille": 2124
+  },
+  {
    "nom": "rapier.js",
    "sha256": "5283e715dfa09351c0bf02fa3f7416e443999455022735c4cb80d2c679a3f399",
    "taille": 2059590
   },
   {
    "nom": "reseau.js",
-   "sha256": "cfe3adb11f6706d3887d579c78a17ddf6b4dc2c81d03ad59763a6e6740092846",
+   "sha256": "472db372611edcf66ad32bbb82858dc369da36255a54c64b858e2487f7c3067f",
    "taille": 6893
   },
   {
