@@ -1,6 +1,7 @@
 // Dépannage Poids Lourds : les plateaux. Le plancher glisse, bascule jusqu'au sol, le treuil monte la voiture et les sangles la tiennent.
-import { RAPIER, Plan, Pied, Rotule, clamp, vers, lisse, DEG, G } from './phys.js';
+import { RAPIER, Plan, Pied, clamp, vers, lisse, DEG, G } from './phys.js';
 import { Camion, Crochet } from './depanneuse.js';
+import { poserSangles, oterSangles, surPlans } from './sangles.js';
 /* le câble du treuil s'enroule tout seul quand on lâche son crochet */
 class CrochetTreuil extends Crochet {
   libere() { this.etat = 'range'; this.cible = null; this.cable.actif = false; this.cable.L = .4; this.vt = 0; this.cache(true); }
@@ -21,14 +22,13 @@ export class Plateau extends Camion {
   bout() { const P = this.geo.plat; let m = 9; for (const x of [-P.l, P.l]) { const w = this.point(this.plan.local(x, 0, P.z1)), s = this.monde.rayon([w[0], w[1] + .6, w[2]], { x: 0, y: -1, z: 0 }, 4); m = Math.min(m, (s ? s.d : 4) - .6); } return m; }
   pose() { const P = this.geo.plat, p = this.plat, i = p.inc, h = P.y - P.piv[0], pl = this.plan, z = -P.piv[1] + p.av * P.course; pl.a = i; pl.o[0] = 0; pl.o[1] = P.piv[0] + h * Math.cos(i) - z * Math.sin(i); pl.o[2] = P.piv[1] + h * Math.sin(i) + z * Math.cos(i); pl.vz = p.va * P.course; pl.va = p.vi; }
   equilibre() {
-    this.pose(); const P = this.geo.plat, M = this.f.masses, m = M.m0 + M.mp, c = this.plan.local(0, -.1, (P.z0 + P.z1) / 2); this.masse(m, [0, (M.m0 * M.c0[1] + M.mp * c[1]) / m, (M.m0 * M.c0[2] + M.mp * c[2]) / m], this.f.spec.I);
+    this.pose(); const P = this.geo.plat, M = this.f.masses, L = this.lest, ml = L ? L.m : 0, m = M.m0 + M.mp + ml, c = this.plan.local(0, -.1, (P.z0 + P.z1) / 2); this.masse(m, [0, (M.m0 * M.c0[1] + M.mp * c[1] + (L ? ml * L.c[1] : 0)) / m, (M.m0 * M.c0[2] + M.mp * c[2] + (L ? ml * L.c[2] : 0)) / m], this.f.spec.I);
     const i = this.plat.inc, q = { x: Math.sin(i / 2), y: 0, z: 0, w: Math.cos(i / 2) }, v = p => ({ x: p[0], y: p[1], z: p[2] }); this.col.setTranslationWrtParent(v(this.plan.local(0, -.07, (P.z0 + P.z1 - 1.05) / 2))); this.col.setRotationWrtParent(q); this.tetiere.setTranslationWrtParent(v(this.plan.local(0, .32, P.z0 - .05))); this.tetiere.setRotationWrtParent(q);
-    for (const s of this.sangles) s.r.a = this.plan.local(...s.l);
   }
   /* le véhicule qui a toutes ses roues sur le plancher */
-  dessus(l) { return l.find(v => v.roues.every(r => r.plan === this.plan)) || null; }
-  sangle(v) { this.desangle(); const z = v.s.roues.map(r => r.z), a = Math.min(...z), b = Math.max(...z); for (const e of [a, b]) { const p = [0, .32, e], l = this.plan.dans(v.point(p)); const r = new Rotule(this, v, this.plan.local(...l), p); r.k = v.m * 900; this.monde.liens.push(r); this.sangles.push({ r, l, v }); } this.charge = this.charge; this.porte = v; v.arrime = this; }
-  desangle() { for (const s of this.sangles) { const l = this.monde.liens, i = l.indexOf(s.r); if (i >= 0) l.splice(i, 1); } this.sangles = []; if (this.porte) this.porte.arrime = null; this.porte = null; }
+  dessus(l) { return l.find(v => v !== this && surPlans(v, [this.plan])) || null; }
+  sangle(v) { poserSangles(this, v, [this.plan]); }
+  desangle() { oterSangles(this); }
   occupe() { return super.occupe() || !!this.porte; }
   equipement(dt) {
     const c = this.cmd, p = this.plat, P = this.geo.plat, on = this.pdf && this.marche, vit = on ? .55 + .45 * lisse(600, 1000, this.regime) : 0, h = this.crochets[0], w = h.cable; let s = c.tele, i = -c.lever, bouge = 0; const bas = this.bout();

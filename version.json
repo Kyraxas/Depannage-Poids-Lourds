@@ -1,18 +1,18 @@
 {
- "numero": 34,
- "version": "1.7.0",
+ "numero": 35,
+ "version": "1.8.0",
  "date": "2026-12-31",
  "notes": [
-  "Le porte-voiture à deux essieux : tu l'attelles à une voiture, tu sors les rampes, tu bascules, tu treuilles et tu sangles",
-  "Il a sa télécommande à lui, qu'un ami peut prendre",
-  "La compacte passe à 400 ch et 900 Nm, avec une énorme fumée noire. Les torpédos fument pareil",
+  "N'importe quelle voiture se charge sur la remorque, les plateaux et le porte-engins : en panne, à toi ou à un ami",
+  "Une vraie sangle sur chaque roue, avec ses tampons, son cliquet et ses rails : les roues ne bougent plus, la caisse travaille sur ses suspensions",
+  "À plusieurs : ton ami monte sa voiture sur ta remorque, tu la sangles et tu l'emmènes",
   "À plusieurs, tout le monde doit avoir cette version"
  ],
  "web": [
   {
    "nom": "autos.js",
-   "sha256": "3c900cba95567694efe530b501d272ad2ba1f04d6ac0643c3a779a568d4b44fb",
-   "taille": 6936
+   "sha256": "70a3200915ee955c9bc326d0dc089f2a9b2ee087ef4b27c94d5e8bf23e38b47e",
+   "taille": 7448
   },
   {
    "nom": "autosvue.js",
@@ -76,8 +76,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "098b6ba28c838ee316bdb27f09fc60aa334e0b063415d50d77da858079e52bea",
-   "taille": 27595
+   "sha256": "92958b092752511e2dfb960fd19037fae12ace6d08d6adcbf3d7d01310573a6c",
+   "taille": 27615
   },
   {
    "nom": "depot.js",
@@ -91,8 +91,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "249426bfe5af4491b2b1d94d86ac5225805e5dd9b2dca7dd96ed7f9842e04609",
-   "taille": 29839
+   "sha256": "101557e45ed93653ebdba376f429838d34534a6bac827b1cd6f370afd1d3955b",
+   "taille": 31648
   },
   {
    "nom": "equipement.js",
@@ -136,8 +136,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "00fd00013be5bdf73aef81f8d2784a183ded55aae19e9a49b8d4104f4f0260dc",
-   "taille": 156402
+   "sha256": "19d705ec430449fc633537f2a90aaff87ea32083e89b2a5c566b85887d2ff033",
+   "taille": 158372
   },
   {
    "nom": "lanceur.html",
@@ -1366,8 +1366,8 @@
   },
   {
    "nom": "plateau.js",
-   "sha256": "0dcb03dae13f2f7d2a25573ed5262477e33ecd6a0915e40b71d5242d6be801dd",
-   "taille": 7062
+   "sha256": "21332e451ccd5b9599caa691ccba59c8e503281b6df1cfd758fae9f14f895391",
+   "taille": 6637
   },
   {
    "nom": "plateaugrue.js",
@@ -1381,13 +1381,13 @@
   },
   {
    "nom": "plateauvue.js",
-   "sha256": "dc726f37b38b25888b971a45eaeac7570b9f923e000e0a0d2c89fdf8fed339e2",
-   "taille": 25152
+   "sha256": "99f32bd92a5228be05b7887569243df1a8c5ef667e1b89e0e792cd1ae5a4b830",
+   "taille": 24222
   },
   {
    "nom": "porteauto.js",
-   "sha256": "ff4b08f71e0756e1a87333077b06bf30fc81d40679d75c969b121e7361c04800",
-   "taille": 8410
+   "sha256": "d08cec3bfeaad0825638a140395603a0caae8ebf69616db15c2fab3161d450a3",
+   "taille": 8033
   },
   {
    "nom": "porteautovue.js",
@@ -1396,8 +1396,8 @@
   },
   {
    "nom": "porteengins.js",
-   "sha256": "566d5b2a9c4d7189cccd2ae1d0f7f07df2b3fc149befe19ec37215a0ef16bb07",
-   "taille": 11428
+   "sha256": "453469faadc1535220a28478113a3d16d55932d9313ba09ca235be7931b606b1",
+   "taille": 11096
   },
   {
    "nom": "porteenginsvue.js",
@@ -1421,7 +1421,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "5937ecee380a677861146484ae45e277060aca2c6fcae04594a6c73bcc470545",
+   "sha256": "0f943244aceff44fba96668108d5c546eca08da98c494bdfe5e46ed63dee71c7",
    "taille": 6893
   },
   {
@@ -1430,9 +1430,19 @@
    "taille": 4679
   },
   {
+   "nom": "sangles.js",
+   "sha256": "d6dfd87b9d6e7e78934b1832024cacca485cc91166a0c63ed0d8d4b52f8cf1ba",
+   "taille": 5977
+  },
+  {
+   "nom": "sanglesvue.js",
+   "sha256": "92fcf7fe6b61a7abec212d404ea46a127e4c37206da0d2787ba325275f1c9894",
+   "taille": 6076
+  },
+  {
    "nom": "sauve.js",
-   "sha256": "168fa30223db8e0b9f49927d058ee0ce5bb1aa53ce54d64e216d9914d3122a2c",
-   "taille": 6851
+   "sha256": "a117df7092b08dede2b92b73f1a53decc25d216494b33764b57c42bab0396656",
+   "taille": 7416
   },
   {
    "nom": "son.js",

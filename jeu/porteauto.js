@@ -1,6 +1,7 @@
 // Dépannage Poids Lourds : la remorque porte-voiture à deux essieux, tirée par une voiture. Boule, prise, roue jockey, plateau qui bascule, rampes rangées dans le châssis, treuil électrique, sangles.
-import { RAPIER, Vehicule, Plan, Pied, Rotule, clamp, vers, DEG, G } from './phys.js';
+import { RAPIER, Vehicule, Plan, Pied, clamp, vers, DEG, G } from './phys.js';
 import { Crochet } from './depanneuse.js';
+import { poserSangles, oterSangles, surPlans } from './sangles.js';
 /* y : dessus du plateau ; piv : l'axe de bascule ; br : bascule ; lr : longueur des rampes ; voie : bandes de roulement. Repère posé au sol, entre les essieux. */
 export const PORTEAUTO = { y: .575, l: 1.03, z0: -2.55, z1: 2.45, ess: [-.38, .38], x: 1.185, R: .312, boule: [0, .43, -4.30], piv: [.455, .62], br: 7 * DEG, lr: 1.42, voie: [.46, .985], pivot: [0, .43, -4.30], jockey: [.22, -3.36], leve: 0, treuil: 2700 };
 const SPEC = { m: 690, com: [0, .46, -.30], I: [1150, 1500, 420], groupe: 'charge', trainee: .7, fr: .5, roues: PORTEAUTO.ess.flatMap(z => [-1, 1].map(s => ({ x: s * PORTEAUTO.x, z, R: PORTEAUTO.R, N0: 800 * G, dir: false, mot: true, dbl: false, f: .075, Iw: .9 }))), boites: [[.98, .04, 1.85, 0, .485, -.45], [.07, .06, .85, 0, .42, -3.35]] };
@@ -28,11 +29,11 @@ export class PorteAuto extends Vehicule {
   bout() { let m = 9; for (const r of this.rampes) { const w = this.point(r.local((r.r[0] + r.r[1]) / 2, 0, this.geo.lr)), s = this.monde.rayon([w[0], w[1] + .6, w[2]], { x: 0, y: -1, z: 0 }, 6); m = Math.min(m, (s ? s.d : 6) - .6); } return m; }
   tete() { return this.pont.local(-.23, .05, this.geo.z0 + .36); }
   ancrage() { const g = this.geo; return { a: this.pont.monde(-.24, .07, g.z0 + .19), t: this.point(this.tete()), repos: this.pont.monde(-.21, .035, g.z0 + .56), plans: [this.pont], k: .30 }; }
-  sangle(v) { this.desangle(); const z = v.s.roues.map(r => r.z); for (const e of [Math.min(...z), Math.max(...z)]) { const p = [0, .32, e], r = new Rotule(this, v, this.local(v.point(p)), p); r.k = v.m * 900; this.monde.liens.push(r); this.sangles.push({ r, v }); } this.porte = v; v.arrime = this; }
-  desangle() { for (const s of this.sangles) { const l = this.monde.liens, i = l.indexOf(s.r); if (i >= 0) l.splice(i, 1); } this.sangles = []; if (this.porte) this.porte.arrime = null; this.porte = null; }
+  sangle(v) { poserSangles(this, v, [this.pont]); }
+  desangle() { oterSangles(this); }
   dormir(o) { if (!!this.dort === o) return; this.dort = this.hors = o; this.rb.setBodyType(o ? RAPIER.RigidBodyType.Fixed : RAPIER.RigidBodyType.Dynamic, true); if (!o) { this.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); this.rb.setAngvel({ x: 0, y: 0, z: 0 }, true); } }
   neuf() { this.rampe.a = this.rampe.va = 0; this.ram = 0; this.poseRampes(); }
-  dessus(l) { return l.find(v => v !== this.tracteur && v.roues.every(r => r.plan === this.pont)) || null; }
+  dessus(l) { return l.find(v => v !== this.tracteur && surPlans(v, [this.pont])) || null; }
   /* frein à inertie : la remorque pousse, elle freine ; frein de stationnement dès qu'elle n'est plus branchée */
   prepare(dt) {
     if (!this.tracteur) this.serre = true; const ch = this.porte ? this.porte.m : 0; for (const r of this.roues) r.frein = this.serre ? 5e3 : this.frein * (330 + ch * .55); if (this.ram > .7 && (this.tic = (this.tic || 0) + 1) % 6 === 0) this.mesure(); super.prepare(dt); this.beq = vers(this.beq, this.beqBut, dt * .45); const g = this.geo;

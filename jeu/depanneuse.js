@@ -167,7 +167,7 @@ export const CLIENTS = {
 };
 export class Client extends Vehicule {
   constructor(monde, type, pos, q) { const s = CLIENTS[type]; if (!s) throw new Error('véhicule inconnu : ' + type); super(monde, s, pos, q); this.type = type; this.nom = s.nom; this.ancres = s.ancres; this.essieu = s.essieu; this.parc = true; this.airOK = false; this.tire = false; this.leger = !!s.leger; }
-  piloter(dt, f = 0) { for (const r of this.roues) r.frein = this.leger ? (this.libre ? 40 : this.m * 3.2) : r.mot && this.parc && !this.airOK ? 9e4 : f * 15000; }
+  piloter(dt, f = 0) { for (const r of this.roues) r.frein = this.arrime ? 9e4 : this.leger ? (this.libre ? 40 : this.m * 3.2) : r.mot && this.parc && !this.airOK ? 9e4 : f * 15000; }
   avant(dt) { if (!this.tire) this.piloter(dt); }
   /* 1 debout, 0 couché */
   debout() { return this.R[4]; }

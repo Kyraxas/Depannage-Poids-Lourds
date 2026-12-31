@@ -1,6 +1,7 @@
 // Dépannage Poids Lourds : les tracteurs et le porte-engins. Sellette, béquilles, col de cygne, trois essieux, doubles rampes hydrauliques, treuil et arrimage. La remorque se dételle et change de tracteur.
 import { RAPIER, Vehicule, Plan, Pied, Rotule, clamp, vers, lisse, DEG, G } from './phys.js';
 import { Camion, Crochet } from './depanneuse.js';
+import { poserSangles, oterSangles, surPlans } from './sangles.js';
 class CrochetTreuil extends Crochet {
   libere() { this.etat = 'range'; this.cible = null; this.cable.actif = false; this.cable.L = .4; this.vt = 0; this.cache(true); }
   ou() { if (this.etat === 'range') return this.dep.point(this.dep.tete(0)); return super.ou(); }
@@ -16,8 +17,9 @@ export class Remorque extends Vehicule {
   range() { return this.rampe.a < this.geo.leve + .01; }
   occupe() { return this.crochets[0].etat !== 'range' || Math.abs(this.vz) > .05; }
   ancrage() { const g = this.geo; return { a: this.point([0, g.yc + .24, g.c0 + .5]), t: this.point(this.tete()), repos: this.point([0, g.yc + .28, g.c0 + .98]), plans: [this.pont, this.col_, this.pente], k: .62 }; }
-  sangle(v) { this.desangle(); const z = v.s.roues.map(r => r.z); for (const e of [Math.min(...z), Math.max(...z)]) { const p = [0, .4, e], a = this.local(v.point(p)), r = new Rotule(this, v, a, p); r.k = v.m * 900; this.monde.liens.push(r); this.sangles.push({ r, v }); } this.porte = v; v.arrime = this; }
-  desangle() { for (const s of this.sangles) { const l = this.monde.liens, i = l.indexOf(s.r); if (i >= 0) l.splice(i, 1); } this.sangles = []; if (this.porte) this.porte.arrime = null; this.porte = null; }
+  dessus(l) { return l.find(v => v !== this.tracteur && surPlans(v, [this.pont, this.col_, this.pente])) || null; }
+  sangle(v) { poserSangles(this, v, [this.pont, this.col_, this.pente]); }
+  desangle() { oterSangles(this); }
   /* dételée, garée et sans rien autour : un simple obstacle */
   dormir(o) { if (!!this.dort === o) return; this.dort = this.hors = o; this.rb.setBodyType(o ? RAPIER.RigidBodyType.Fixed : RAPIER.RigidBodyType.Dynamic, true); if (!o) { this.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); this.rb.setAngvel({ x: 0, y: 0, z: 0 }, true); } }
   pivot() { return this.point(this.geo.pivot); }
@@ -47,7 +49,7 @@ export class Tracteur extends Camion {
   bout() { return this.semi ? this.semi.bout() : 0; }
   equilibre() { }
   dormir(o) { super.dormir(o); const s = this.semi; if (!s || !!s.dort === o) return; s.dort = s.hors = o; s.rb.setBodyType(o ? RAPIER.RigidBodyType.Fixed : RAPIER.RigidBodyType.Dynamic, true); if (!o) { s.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); s.rb.setAngvel({ x: 0, y: 0, z: 0 }, true); } const j = this.monde.liens, i = j.indexOf(this.joint); if (!this.joint) return; if (o && i >= 0) j.splice(i, 1); else if (!o && i < 0) { this.joint.l = [0, 0, 0]; this.joint.lr = 0; j.push(this.joint); } }
-  dessus(l) { if (!this.semi) return null; const p = this.semi.plans; return l.find(v => v.roues.every(r => r.plan === p[0] || r.plan === p[1] || r.plan === p[2])) || null; }
+  dessus(l) { return this.semi ? this.semi.dessus(l) : null; }
   sangle(v) { this.semi.sangle(v); }
   desangle() { this.semi?.desangle(); }
   occupe() { return super.occupe() || !!this.porte; }
