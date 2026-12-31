@@ -1,12 +1,11 @@
 {
- "numero": 19,
- "version": "0.9.0",
+ "numero": 20,
+ "version": "0.9.5",
  "date": "2026-12-31",
  "notes": [
-  "Multijoueur jusqu'à quatre : ouvre ta partie, donne le code à tes amis, et répondez aux mêmes appels",
-  "Chacun garde ses camions et son argent, et chaque entreprise touche la facture",
-  "Touche Entrée pour se parler, noms au-dessus des camions, joueurs sur le plan",
-  "Deux camions ne se traversent plus"
+  "Circulation sur les routes : voitures, autobus et benne freinent, laissent passer et doublent ton intervention",
+  "Phares et feux la nuit, bruit de passage",
+  "Trafic réglable dans les options"
  ],
  "web": [
   {
@@ -76,8 +75,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "c7cf3d7b8053a87e02e332a81d9779a3dc566c761211706fa2b496c19ed0b78b",
-   "taille": 22979
+   "sha256": "cc24b5a145cba72878270a6f59a16fdedcd0f8e386c15dc8911128c69d717e62",
+   "taille": 23144
   },
   {
    "nom": "equipement.js",
@@ -116,8 +115,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "0994a8578cfee5bb59c7084fb5b41dd2d10eb1e1332034c37bbeaf4f41d2e98f",
-   "taille": 98598
+   "sha256": "505d78803e0419458abcf5a2cdc44fef0be8267f1d47e1a2e8318d6be4facf99",
+   "taille": 100286
   },
   {
    "nom": "lanceur.html",
@@ -1251,8 +1250,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "14f0cde077d1ca38eb0ed26d639ca85ed77ee704dcee8a6e96bbcebb387cb88d",
-   "taille": 22476
+   "sha256": "9b1c4cf53e593cda2c737b6ae3395bb463f76b4b8e8659182d8c38878fce7b08",
+   "taille": 22604
   },
   {
    "nom": "modeles.js",
@@ -1321,8 +1320,8 @@
   },
   {
    "nom": "son.js",
-   "sha256": "5ae5f64e57e7b7b249f52f067104d30e0262dcc37a82c556de39bb79bb185885",
-   "taille": 8824
+   "sha256": "bb31f9e1fbd6753f7f342559f39ebe822eebb785cb1fc26f424fc423480bc7bc",
+   "taille": 9017
   },
   {
    "nom": "telecommande.js",
@@ -1335,14 +1334,19 @@
    "taille": 691648
   },
   {
+   "nom": "trafic.js",
+   "sha256": "fdd62372f8b5d16803f47c548fcc9f2bcabe7b273b09c09a7d49c52bf1a114f3",
+   "taille": 11000
+  },
+  {
    "nom": "vehicules.js",
    "sha256": "a2e390a2e574e9e296a70f5a01d73ff47266975d3fe9cf432e672fec738c21e4",
    "taille": 9937
   },
   {
    "nom": "voitures.js",
-   "sha256": "26293b6fdca310ec6103aa503e25675880b135f1da923411b92f6c7938c8e4b0",
-   "taille": 11253
+   "sha256": "14970e8e47bc82a2b97fa3fdfea3d30cbceba9f350974483258257aaf05c944a",
+   "taille": 12333
   }
  ],
  "exe": {

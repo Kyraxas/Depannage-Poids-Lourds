@@ -33,16 +33,16 @@ export function creerEquipe(j) {
   const camion = d => { let f = (d.feux || 0) << 8; for (const [k, b] of BITS) if (d[k]) f |= b; const g = d.g, p = d.pan, a = d.plat; return { i: d.f.id, b: corps(d), f, n: [d.volant, d.sens, d.regime, d.puissance || 0, d.frein, d.hyd, d.boue, g.yaw, g.el, g.ext, p.h, p.phi, p.ext, p.ang || 0, a ? a.av : 0, d.semi ? d.semi.rampe.a : a ? a.inc : 0, d.retenue || 0].map(r3), p: d.pieds.flatMap(q => [r3(q.sort), r3(q.verin)]), r: d.roues.map(r => r3(r.y)), h: d.crochets.map(crochet), m: d.remorque?.ido || 0, o: d.porte?.ido || 0, s: d.semi ? corps(d.semi) : 0 }; };
   const objet = v => [v.ido, ...corps(v), (v.tire ? 1 : 0) | (v.airOK ? 2 : 0) | (v.roues?.length && v.roues.every(r => r.plan) ? 4 : 0) | (v.arrime ? 8 : 0) | (v.arrime?.range?.() ? 16 : 0)];
   const calme = v => Math.abs(v.v[0]) + Math.abs(v.v[1]) + Math.abs(v.v[2]) + Math.abs(v.w[0]) + Math.abs(v.w[1]) + Math.abs(v.w[2]) < .06;
-  function montrer() {
+  let nT = 0; function montrer() {
     const t = maint(), m = j.moi(), o = []; for (const v of j.cibles) { if (v.maitre !== Eq.num) continue; const e = objet(v), bouge = !calme(v) || v.drap !== e[14]; if (bouge || !(t - v.tE < 1) || v.queue > 0) { v.queue = bouge ? 3 : Math.max(0, (v.queue || 0) - 1); v.tE = t; v.drap = e[14]; o.push(e); } }
-    R.montre({ t: r4(t), h: [r3(m.p[0]), r3(m.p[1]), r3(m.p[2]), r3(m.y), r2(m.v), m.mode], c: camion(j.dep()), o });
+    const x = Eq.hote && (nT = (nT + 1) % 4) === 0 ? { tr: j.trafic() } : null; R.montre({ ...x, t: r4(t), h: [r3(m.p[0]), r3(m.p[1]), r3(m.p[2]), r3(m.y), r2(m.v), m.mode], c: camion(j.dep()), o });
   }
 
   /* ---------- Ce que je reçois ---------- */
   const par = i => j.cibles.find(v => v.ido === i);
   function recoit(num, m) {
     const q = J.get(num); if (!q || typeof m.t !== 'number') return; const e = maint() - m.t; q.off = q.off === undefined || Math.abs(e - q.off) > 3 ? e : e < q.off ? e : q.off + (e - q.off) * .012; if (q.T.length && m.t <= q.T[q.T.length - 1].t) { if (q.T[q.T.length - 1].t - m.t < 3) return; q.T.length = 0; }
-    if (!sain(m.h, 6) || !m.c || !sain(m.c.b) || !sain(m.c.n, 17)) return; q.T.push(m); if (q.T.length > 14) q.T.shift(); if (Array.isArray(m.o)) for (const o of m.o) { if (!sain(o, 15)) continue; const v = par(o[0]); if (!v || v.maitre !== num) continue; (v.T ||= []).push({ t: m.t, e: o }); if (v.T.length > 14) v.T.shift(); }
+    if (num === 0 && Eq.invite && Array.isArray(m.tr)) j.traficRecu(m.tr); if (!sain(m.h, 6) || !m.c || !sain(m.c.b) || !sain(m.c.n, 17)) return; q.T.push(m); if (q.T.length > 14) q.T.shift(); if (Array.isArray(m.o)) for (const o of m.o) { if (!sain(o, 15)) continue; const v = par(o[0]); if (!v || v.maitre !== num) continue; (v.T ||= []).push({ t: m.t, e: o }); if (v.T.length > 14) v.T.shift(); }
   }
   /* une image fixe d'un camion d'ailleurs : tout ce qui se voit */
   function pose1(q, dt) {
