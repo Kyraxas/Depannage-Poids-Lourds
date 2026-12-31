@@ -1,13 +1,9 @@
 {
- "numero": 27,
- "version": "1.3.0",
+ "numero": 28,
+ "version": "1.3.1",
  "date": "2026-12-31",
  "notes": [
-  "Nouvelles roues sur tous les camions : vrais pneus sculptés avec inscriptions en relief, jantes percées, écrous et moyeux",
-  "Des roues propres : elles ne se salissent plus qu'en roulant dans la terre, et le nettoyeur les remet à neuf",
-  "À l'atelier, choisis tes jantes : alu poli, acier gris, blanc, noir, rouge ou la couleur que tu veux",
-  "Les jantes choisies sont enregistrées et visibles par les autres joueurs",
-  "À plusieurs, tout le monde doit avoir la version 1.3.0"
+  "Correction : les roues des camions garés n'apparaissent plus toutes noires"
  ],
  "web": [
   {
@@ -92,8 +88,8 @@
   },
   {
    "nom": "fige.js",
-   "sha256": "3f56817c1c12e3cdbedb879f1998397ec29790d00dbf2ede57bb19c042861e01",
-   "taille": 3548
+   "sha256": "bdf4b6e104fd29c75fecb2f9f28b7d3328ec6ad328ac678adcd1bb055728d919",
+   "taille": 4269
   },
   {
    "nom": "flechefixe.js",
@@ -1317,8 +1313,8 @@
   },
   {
    "nom": "plateauvue.js",
-   "sha256": "23b3e8d885b852ab2269f0888ed47664434a0fb03c7f283e36b353ed2d217aca",
-   "taille": 25158
+   "sha256": "dc726f37b38b25888b971a45eaeac7570b9f923e000e0a0d2c89fdf8fed339e2",
+   "taille": 25152
   },
   {
    "nom": "porteengins.js",
@@ -1352,8 +1348,8 @@
   },
   {
    "nom": "roues.js",
-   "sha256": "69eeefdaf6e820764296933d1b7d4f8c8efdf0282d0618674e5e4d3735b3c506",
-   "taille": 4665
+   "sha256": "cedbf0ad52d38ec2a4e76bada1a48b31ddba119fd5f67cf37872bbcb1bc659a8",
+   "taille": 4679
   },
   {
    "nom": "sauve.js",

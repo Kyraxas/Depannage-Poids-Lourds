@@ -13,15 +13,13 @@ export async function chargerRoues(Q) {
 }
 const BRUIT = 'float hR(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float nR(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hR(i),hR(i+vec3(1,0,0)),f.x),mix(hR(i+vec3(0,1,0)),hR(i+vec3(1,1,0)),f.x),f.y),mix(mix(hR(i+vec3(0,0,1)),hR(i+vec3(1,0,1)),f.x),mix(hR(i+vec3(0,1,1)),hR(i+vec3(1,1,1)),f.x),f.y),f.z);}';
 /* La boue tourne avec la roue. Rien sous 45 % de saleté : un camion entretenu garde des roues nettes. */
-function terre(m, gomme, K) {
-  const uB = boue.u; m.vertexColors = true; m.onBeforeCompile = s => { s.uniforms.uSale = uB; LOIN(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO;uniform float uSale;${BRUIT}`).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nfloat ps=smoothstep(.45,1.1,uSale),sa=0.;if(ps>0.){float b=nR(vO*9.)*.45+nR(vO*37.)*.33+nR(vO*131.)*.22+${gomme ? `.34*smoothstep(.40,.535,length(vO.yz)*${K.toFixed(3)})-.10` : '.25*(1.-vColor.g)-.10'};sa=${gomme ? '.80' : '.66'}*ps*smoothstep(.62-.60*ps,1.12-.45*ps,b);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.17,.138,.102)*(.55+.45*vColor.g),sa);roughnessFactor=mix(roughnessFactor,.95,sa);}`).replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor*=1.-sa;'); };
-  m.customProgramCacheKey = () => 'roue' + gomme + K.toFixed(3); return m;
+function terre(m, gomme) {
+  const uB = boue.u; m.vertexColors = true; m.onBeforeCompile = s => { s.uniforms.uSale = uB; LOIN(s);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uSale;${BRUIT}`).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nfloat ps=smoothstep(.45,1.1,uSale),sa=0.;if(ps>0.){${gomme ? 'float fl=step(.37,vMapUv.y),an=vMapUv.x*mix(1.2566,12.566,fl),ra=mix(.536,.30+(1.-vMapUv.y)*.376,fl);vec3 q=vec3(cos(an)*ra,sin(an)*ra,(1.-fl)*vMapUv.y*.9);' : 'float an=vNormalMapUv.x*.7854,ra=vNormalMapUv.y*.25;vec3 q=vec3(cos(an)*ra,sin(an)*ra,0.);'}float b=nR(q*9.)*.45+nR(q*37.)*.33+nR(q*131.)*.22+${gomme ? '.34*smoothstep(.40,.535,ra)-.10' : '.25*(1.-vColor.g)-.10'};sa=${gomme ? '.80' : '.66'}*ps*smoothstep(.62-.60*ps,1.12-.45*ps,b);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.17,.138,.102)*(.55+.45*vColor.g),sa);roughnessFactor=mix(roughnessFactor,.95,sa);}`).replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor*=1.-sa;'); };
+  m.customProgramCacheKey = () => 'roue' + gomme; return m;
 }
-/* petite : roues de 17,5 pouces des plateaux */
-export function matRoues(M, petite) {
-  const K = petite ? .536 / .354 : 1, n = new THREE.Vector2(1, 1);
-  M.pneu = terre(new THREE.MeshStandardMaterial({ map: T.c, normalMap: T.n, roughnessMap: T.r, roughness: 1, normalScale: n }), 1, K); M.jante = terre(new THREE.MeshStandardMaterial({ normalMap: T.tn, roughnessMap: T.tr }), 0, K); M.moyeu = terre(new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .9, roughness: .34 }), 0, K); finition(M, ACIER); return M;
+export function matRoues(M) {
+  const n = new THREE.Vector2(1, 1), n2 = n.clone().multiplyScalar(.4); M.pneu = terre(new THREE.MeshStandardMaterial({ map: T.c, normalMap: T.n, roughnessMap: T.r, roughness: 1, normalScale: n }), 1); M.jante = terre(new THREE.MeshStandardMaterial({ normalMap: T.tn, roughnessMap: T.tr }), 0); M.moyeu = terre(new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .9, roughness: .50, normalMap: T.tn, roughnessMap: T.tr, normalScale: n2 }), 0); finition(M, ACIER); return M;
 }
 export function finition(M, c) {
   const a = c === ALU, g = c === ACIER, m = M.jante; if (!m) return; m.color.set(a ? 0xdcdfe1 : c); m.metalness = a ? 1 : g ? .62 : .04; m.roughness = a ? .26 : g ? .62 : .52; m.envMapIntensity = a ? 1.12 : 1; m.normalScale.setScalar(a ? 1 : .25);

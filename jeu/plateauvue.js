@@ -58,7 +58,7 @@ export function pont(f, M, G, lettres) {
 }
 export function modelePlateau(f, couleur, coulEquip) {
   const alu = !!f.geo.alu, P = f.geo.plat, S = f.spec, M = matieresEquip(matiereCamion(couleur, { ...matieres(), caisse: peinture(couleur), grue: peinture(coulEquip) })), G = new THREE.Group(), A = new Atelier(), lettres = [];
-  M.garni = std(alu ? 0x5f6468 : 0x94989a, .95); M.dash = salir(std(0x565b5f, .88), .3); M.tissu = std(0x4b5157, .95); matRoues(M, true); M.ecrouf = std(0x9aa0a4, .35, .9); M.coffreP = salir(std(0x1a1c1e, .62, .05), .45); for (const k of ['caisse', 'plast', 'noir', 'dash', 'garni', 'phare', 'chrome', 'gomme']) M[k].side = THREE.DoubleSide;
+  M.garni = std(alu ? 0x5f6468 : 0x94989a, .95); M.dash = salir(std(0x565b5f, .88), .3); M.tissu = std(0x4b5157, .95); matRoues(M); M.ecrouf = std(0x9aa0a4, .35, .9); M.coffreP = salir(std(0x1a1c1e, .62, .05), .45); for (const k of ['caisse', 'plast', 'noir', 'dash', 'garni', 'phare', 'chrome', 'gomme']) M[k].side = THREE.DoubleSide;
   const za = S.roues[0].z, zr = S.roues[2].z, { vol, cab, conducteur, dz } = (alu ? cabineAvancee : cabineCourte)(M, G, za), R = .354, avF = alu ? 2.9 : 1.1;
   /* châssis : longerons, traverses, réservoirs, échappement, transmission et ponts */
   const fin = alu ? 3.30 : 3.62; for (const s of [-1, 1]) { A.b('chassis', .07, .19, fin + avF, s * .40, .60, (fin - avF) / 2, .012); A.b('chassis', .11, .012, fin + avF, s * .385, .692, (fin - avF) / 2, .003); A.b('chassis', .11, .012, fin + avF, s * .385, .508, (fin - avF) / 2, .003); for (let i = 0; i < 14; i++) if (-.8 + i * .32 < fin - .05) A.c('galva', .012, .02, 'x', s * .438, .63, -.8 + i * .32, 6); } for (const z of [-.6, .35, 1.25, 2.75, 3.5]) A.b('chassis', .76, .13, .07, 0, .6, z, .01);
