@@ -33,6 +33,10 @@ Menu, puis Multijoueur. L'un ouvre sa partie et reçoit un code de cinq caractè
 ![Vue de la cabine](images/cabine.jpg)
 
 - **Le plateau :** le plancher recule de 2,6 m et bascule jusqu'au sol, un treuil de 3,6 t monte la voiture, quatre sangles la tiennent.
+- **Les télécommandes :** chaque équipement a la sienne, comme en vrai. Deux manches pour la grue rotative, sept manettes pour les 8x4 à flèche fixe, six interrupteurs et un inverseur pour le 6x4, un petit boîtier à touches pour le 4x2, les plateaux et le porte-engins, et un boîtier de grue en plus pour le plateau-grue. Les mains suivent la manette ou la touche utilisée.
+
+![Les neuf télécommandes](images/telecommandes.jpg)
+
 - **Le porte-engins :** tracteur et semi surbaissée à trois essieux, doubles rampes hydrauliques, treuil de 12 t, 30 t de charge.
 - **La carrière :** les clients appellent, tu choisis l'intervention, tu es payé selon l'heure, le temps, la rapidité et les dégâts. L'argent sert à acheter des camions, à les améliorer et à construire le dépôt.
 - **Le dépôt :** terrain voisin à acheter, clôture, portail motorisé, grand hangar trois travées, atelier de réparation avec ponts et colonnes de levage, station de lavage à rouleaux, bureaux à étage, magasin de pièces, pont-bascule, ombrière solaire, lampadaires et plus encore. Chaque construction se pose où tu veux.

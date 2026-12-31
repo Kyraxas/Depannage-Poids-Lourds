@@ -1,13 +1,13 @@
 {
- "numero": 24,
- "version": "1.1.0",
+ "numero": 25,
+ "version": "1.2.0",
  "date": "2026-12-31",
  "notes": [
-  "Terrain voisin à acheter et 12 nouvelles constructions : grand hangar, atelier, lavage, bureaux à étage, fourrière, pont-bascule, ombrière solaire",
-  "Fourrière : les véhicules ramenés au dépôt rapportent chaque jour et se réparent contre facture",
-  "Un mécano et un chauffeur à embaucher",
-  "Portail motorisé, clôture, lampadaires, vrai outillage dans le hangar",
-  "Les bâtiments se posent aussi à la manette"
+  "Une vraie télécommande par équipement : deux manches, sept manettes, six interrupteurs, ou petit boîtier à touches",
+  "Le plateau-grue en a deux : une pour le plateau, une pour la grue",
+  "Les mains vont sur la manette ou la touche utilisée",
+  "En vue libre, la télécommande se voit en bas à gauche",
+  "Gyrophares et projecteurs sur la télécommande du plateau alu et du porte-engins"
  ],
  "web": [
   {
@@ -82,8 +82,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "b43e1665de06f9428698a3bb0da394d44a956384db3a13cf6684d9461499ef73",
-   "taille": 23913
+   "sha256": "4fdeb79634266d662f89c3938ba53f1e9d69927cae70dc87c8ddc1702aeabbad",
+   "taille": 23955
   },
   {
    "nom": "equipement.js",
@@ -112,13 +112,13 @@
   },
   {
    "nom": "homme.js",
-   "sha256": "28ad606fd2a63e990cfb01dfe21bfae3de2114519982dbc1a34aa60450f7fc15",
-   "taille": 11330
+   "sha256": "2050f5c9efff2a87c4e7f7851c101a86e4497cb2790286e2ae6feb793ed4dc30",
+   "taille": 11850
   },
   {
    "nom": "index.html",
-   "sha256": "5c7e35440688a76695a30d3a58afcbd6908cd178680dc7714a0870824a960f1b",
-   "taille": 19989
+   "sha256": "fb8d05a4b948f7200703e178de9b80742512ef8aa9d3c45ba40b73c97dac5a6c",
+   "taille": 20310
   },
   {
    "nom": "interventions.js",
@@ -127,8 +127,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "c190a23d9f2d5afc98fcde3e9d82d85271a1bdea39c84629047dd356943e84fb",
-   "taille": 123650
+   "sha256": "133f478fbcb2babd3738e94d032aa7447cab4488a7730ed1995c0dc300e9d911",
+   "taille": 126366
   },
   {
    "nom": "lanceur.html",
@@ -681,6 +681,26 @@
    "taille": 59
   },
   {
+   "nom": "m/gant_boitier.bin",
+   "sha256": "1e9989f161bbc854bc1797e96c9ac2ec0e3bbcb494b329698f514f425a346fe2",
+   "taille": 352040
+  },
+  {
+   "nom": "m/gant_boitier.json",
+   "sha256": "c659af39411dbe8fdcd3ae9e03dabcd760f89c40b4cb1395b13738325b71dfa4",
+   "taille": 56
+  },
+  {
+   "nom": "m/gant_palette.bin",
+   "sha256": "ef8b3362c74701a8b66652609bc780ac9e780c572dc35f04fa8a8726399b5ab3",
+   "taille": 351948
+  },
+  {
+   "nom": "m/gant_palette.json",
+   "sha256": "10775fbe4c6c18ab18bbcb1f2207d4e86f6fc2533f49889cb4fbd22eaf0db17f",
+   "taille": 56
+  },
+  {
    "nom": "m/gant_volant.bin",
    "sha256": "1bc47136e0e7398b9382dedf5ea981c2b79f6ebd7612e3a0ccfe2e7b86b456d8",
    "taille": 352040
@@ -709,6 +729,16 @@
    "nom": "m/homme.json",
    "sha256": "934adcc405b1f88a3279fae68103058451a90c55dcced9b5050de254d71f45df",
    "taille": 840
+  },
+  {
+   "nom": "m/homme2.bin",
+   "sha256": "f857c4152133fc224daa97d84c0069c20a2892992024899f4cb25771e0ff351a",
+   "taille": 311808
+  },
+  {
+   "nom": "m/homme2.json",
+   "sha256": "af1345a57f19dfa17205b28187052ec3847960b750cae838f022f18e3b033ac6",
+   "taille": 166
   },
   {
    "nom": "m/klaxon.ogg",
@@ -1307,8 +1337,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "feb5f31473e51d783f0c062c16b2e57b07ac94656f87c019133338ef4a9dc46c",
-   "taille": 27378
+   "sha256": "5278e1220778ff04b17d715c5dfd7f622890cebca4248751a663786137a02e7f",
+   "taille": 27498
   },
   {
    "nom": "modeles.js",
@@ -1402,8 +1432,8 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "560161865690ebcfaf80885071a10ffeaace1850bf315efd7e2bb20d3e26a7fd",
-   "taille": 12709
+   "sha256": "88aa72f477d785ade8eee08b1ff005ed5991ffac82d4dd617e54a6eff38e9213",
+   "taille": 36089
   },
   {
    "nom": "three.module.min.js",
