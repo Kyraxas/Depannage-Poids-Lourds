@@ -14,7 +14,7 @@ Au premier lancement, il télécharge une fois les textures et les modèles (env
 
 Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique. Si Windows affiche « Windows a protégé votre ordinateur », c'est parce que le jeu n'est pas signé : clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
-![Les neuf camions au dépôt](images/flotte.jpg)
+![Les camions au dépôt](images/flotte.jpg)
 
 
 ## Jouer à plusieurs
@@ -37,7 +37,13 @@ Menu, puis Multijoueur. L'un ouvre sa partie et reçoit un code de cinq caractè
 
 ![Les neuf télécommandes](images/telecommandes.jpg)
 
-- **Le porte-engins :** tracteur et semi surbaissée à trois essieux, doubles rampes hydrauliques, treuil de 12 t, 30 t de charge.
+- **Le porte-engins :** semi surbaissée à trois essieux, doubles rampes hydrauliques, treuil de 12 t, 30 t de charge. Elle se dételle : descends les béquilles, tire le verrou, et reprends-la avec un autre tracteur en reculant dessous.
+- **Le torpédo V8 :** capot long et deux ponts moteurs, en tracteur pour le porte-engins ou en dépanneuse à grue rotative de 50 t.
+
+![Le torpédo V8 et le porte-engins](images/torpedo.jpg)
+
+![La dépanneuse torpédo à grue rotative](images/torpedo_grue.jpg)
+
 - **La carrière :** les clients appellent, tu choisis l'intervention, tu es payé selon l'heure, le temps, la rapidité et les dégâts. L'argent sert à acheter des camions, à les améliorer et à construire le dépôt.
 - **Le dépôt :** terrain voisin à acheter, clôture, portail motorisé, grand hangar trois travées, atelier de réparation avec ponts et colonnes de levage, station de lavage à rouleaux, bureaux à étage, magasin de pièces, pont-bascule, ombrière solaire, lampadaires et plus encore. Chaque construction se pose où tu veux.
 - **La fourrière et l'atelier :** les véhicules ramenés au dépôt rapportent un gardiennage par jour, et se réparent contre facture.
@@ -73,7 +79,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Ave
 
 ## Crédits
 
-Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « MAN TGX 2010 V8 » par DevPoly3D, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery, « GAZelle Next » par Savelliy 07, « LCT 3000 '07 » par Daniel Zhabotinsky, « Generic passenger car pack » et « Generic civil service vehicles pack » par Comrade1280. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
+Modèles 3D adaptés pour le jeu, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) : « Truck DAF CF 75.310 » par Max, « Vulcan-V70 » par tspielman10, « MAN TGX 2010 V8 » par DevPoly3D, « scania Torpedo » par yarifmx, « Flatbed Trailer » par Arsen Ismailov, « Truck covered in snow » par Stefan Vermeulen, « Kalmar DRU450 » par Valery, « GAZelle Next » par Savelliy 07, « LCT 3000 '07 » par Daniel Zhabotinsky, « Generic passenger car pack » et « Generic civil service vehicles pack » par Comrade1280. Leurs logos ont été retirés : le jeu n'a aucun lien avec ces marques.
 
 Photos de sols, de ciels et de feuillages, outillage et mobilier du dépôt : [Poly Haven](https://polyhaven.com) (CC0). Corps de l'opérateur : MakeHuman (CC0). Trompe : Pierre Sibanarco, [LaSonothèque](https://bigsoundbank.com) (CC0). Arbres : ez-tree de Daniel Greenheck (MIT).
 

@@ -79,14 +79,29 @@ export const FICHES = {
       boites: [[1.15, .24, 4.4, 0, .86, .6], [1.22, 1.3, 1.1, 0, 2.05, -3.32], [.30, .70, .30, -.70, 1.75, -1.62]] },
   },
   porte: {
-    id: 'porte', nom: 'Tracteur et porte-engins 3 essieux', court: 'Porte-engins', texte: 'Semi surbaissée avec col de cygne et doubles rampes hydrauliques. Pour les engins de chantier et les camions qui ne roulent plus.', prix: 118000, coul: 0xb3141a, grue: 0xb3141a, essieux: '4x2 + 3', dz: 2, cuve: 700, charge: 30,
+    id: 'porte', nom: 'Tracteur et porte-engins 3 essieux', court: 'Porte-engins', texte: 'Semi surbaissée avec col de cygne et doubles rampes hydrauliques. Pour les engins de chantier et les camions qui ne roulent plus. La remorque se dételle et va avec tous les tracteurs.', prix: 118000, coul: 0xb3141a, grue: 0xb3141a, essieux: '4x2 + 3', dz: 2, cuve: 700, charge: 30,
     carac: [['Plancher', '8,6 m'], ['Charge utile', '30 t'], ['Treuil', '12 t'], ['Longueur', '17 m']],
     geo: { fixe: true, pieds: [], repos: 0 }, masses: { m0: 7900, c0: [0, .98, -.75] }, treuil: 12000, e1: -2, piv: 1.775, pont: 2.95, moteur: 1.0, freins: [20000, 21000], sellette: [0, 1.22, 1.22],
     spec: { m: 7900, com: [0, .98, -.75], I: [2.1e4, 2.2e4, 6.6e3], groupe: 'camion', trainee: 7.6, roues: [...[-1.04, 1.04].map(x => roue(x, -2, 1, false, 2850)), ...[-.93, .93].map(x => roue(x, 1.775, 0, true, 3300))], boites: [[1.05, .20, 2.75, 0, .92, -.30], [1.22, 1.35, 1.1, 0, 2.3, -2.4]] },
-    remorque: {
+  },
+  torpedo: {
+    id: 'torpedo', nom: 'Tracteur torpédo V8 6x4', court: 'Torpédo V8', texte: 'Capot long, V8 de 650 ch et deux ponts moteurs. Il s\'attelle au porte-engins, livré avec si tu n\'en as pas.', prix: 164000, coul: 0x9d1218, grue: 0xb3141a, essieux: '6x4', dz: 1.4, pz: -1.65, cuve: 900, charge: 30, ech: [1.0, 4.14, -.20], flex: .80,
+    carac: [['Moteur', 'V8, 650 ch'], ['Charge utile', '30 t'], ['Treuil', '12 t sur la remorque']],
+    geo: { fixe: true, pieds: [], repos: 0 }, masses: { m0: 10200, c0: [0, 1.04, -.95] }, treuil: 12000, e1: -2.6, piv: 1.81, pont: 2.95, moteur: 1.16, freins: [22000, 17500], sellette: [0, 1.22, 1.80],
+    spec: { m: 10200, com: [0, 1.04, -.95], I: [3.4e4, 3.5e4, 7.4e3], groupe: 'camion', trainee: 7.2, roues: essieux([-2.6], [1.16, 2.46], 3700, 2500), boites: [[1.05, .20, 3.3, 0, .92, .15], [1.22, 1.22, 1.08, 0, 2.52, -1.10], [1.16, .62, .86, 0, 1.36, -3.05]] },
+  },
+  titan: {
+    id: 'titan', nom: '6x4 torpédo V8 grue rotative 50 t', court: 'Torpédo rotative', texte: 'La grue rotative de 50 t sur un torpédo V8 à deux ponts : la même force, avec un essieu de moins et un capot devant.', prix: 352000, coul: 0x17191d, grue: 0xe2560c, essieux: '6x4', torpedo: true, dz: -.335, pz: -3.385, ech: [1.0, 4.14, -1.93],
+    geo: { tour: [0, 2.6, 1.35], recul: 1, base: 5.7, sortie: 6.6, elMax: 66 * DEG, elMin: -2 * DEG, repos: 12 * DEG, poulie: .29, panier: [5.4, 1.8, 1.95], pieds: [[-1, -1.1, 1.12, 2.2], [1, -1.1, 1.12, 2.2], [-1, 4.98, 1, 1.8], [1, 4.98, 1, 1.8]], course: 1.05, haut: .62 },
+    masses: { m0: 25600, c0: [0, 1.06, .17], mt: 1900, yt: 1.9, mb: 2500, mx: 1600 }, fl: [.27, .33, 2.2], cap: capRot, capPan: pan(22.5, 5.6), treuil: 22.5e3, tPan: '22,5',
+    e1: -4.335, piv: 3.1675, pont: 3.30, moteur: 1.16, freins: [26000, 21000],
+    spec: { m: 31600, com: [0, 1.3, .65], I: [2.4e5, 2.45e5, 3.4e4], groupe: 'camion', trainee: 7.4, roues: essieux([-4.335], [2.48, 3.855], 5300, 5250), boites: null },
+  },
+};
+/* la remorque : elle n'appartient à aucun tracteur */
+export const REMORQUE = {
       geo: { y: .90, l: 1.27, z0: -5.15, z1: 3.15, yc: 1.48, c0: -10.35, c1: -6.35, pivot: [0, 1.22, -9.35], r: [.38, 1.24], lr: 3.55, leve: -88 * DEG, basse: 17 * DEG },
       spec: { m: 10400, com: [0, .72, -2.1], I: [1.35e5, 1.4e5, 8.8e3], groupe: 'charge', trainee: 1.2, fr: .5, roues: [.9, 2.25, 3.6].flatMap(z => [-1, 1].map(s => ({ x: s * .96, z: z - 2.25, R: .40, N0: 2700 * G, dir: false, mot: true, dbl: true, f: .1, Iw: 14 }))),
         boites: [[1.25, .13, 4.1, 0, .72, -1.0], [1.25, .10, 1.95, 0, 1.36, -8.35]] },
-    },
-  },
 };
+FICHES.titan.spec.boites = [...FICHES.rotator.spec.boites.filter(b => b[5] > -1.5), [1.22, 1.22, 1.08, 0, 2.52, -2.835], [1.16, .62, .86, 0, 1.36, -4.785]];

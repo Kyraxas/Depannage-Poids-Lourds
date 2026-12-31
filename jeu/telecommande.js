@@ -168,7 +168,7 @@ export const TELES = {
   grue: { fait: manettes, nom: 'Boîtier de grue à cinq manettes', court: 'cinq manettes', coque: 'coqueB', fond: '#e4e7e7', encre: '#16191b', L: [['GRUE', [['ROTATION', 'b0'], ['BRAS', 'b1'], ['FLÉCHETTE', 'b2'], ['SORTIE', 'b3'], ['CÂBLE', 'b4']], '#1a4f9c']], I: [['PIED G', 'p0'], ['PIED D', 'p1']] },
   rampes: { fait: touches, tor: true, nom: 'Boîtier de porte-engins', court: 'six touches', titre: 'PORTE-ENGINS', coque: 'coqueN', garde: 'coqueJ', fond: '#f0c400', encre: '#17191b', touche: '#17191b', signe: '#ffd21a', cadre: true, L: [['RAMPES', 'lever', H_, B_], ['TREUIL', 't0', H_, B_], ['LUMIÈRES', 'gyro', 'GYRO', 'PHARE', null, ['gyro', 'travail']]] },
 };
-const POUR = { rotator: ['manches'], fixe: ['sept'], secours: ['septN'], fixe6: ['six'], court: ['dix'], plateau: ['trois'], alu: ['quatre'], bras: ['trois', 'grue', 'grue'], porte: ['rampes'] };
+const POUR = { rotator: ['manches'], fixe: ['sept'], secours: ['septN'], fixe6: ['six'], court: ['dix'], plateau: ['trois'], alu: ['quatre'], bras: ['trois', 'grue', 'grue'], porte: ['rampes'], torpedo: ['rampes'], titan: ['manches'] };
 /* la télécommande d'un camion, sur ce panneau */
 export const quelleTele = (id, p = 1) => { const l = POUR[id] || POUR.rotator; return l[p - 1] || l[0]; };
 export const nomsTele = id => [...new Set(POUR[id] || [])].map(k => TELES[k].court).join(' et ');

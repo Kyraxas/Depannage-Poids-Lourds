@@ -1,9 +1,11 @@
 {
- "numero": 28,
- "version": "1.3.1",
+ "numero": 29,
+ "version": "1.4.0",
  "date": "2026-12-31",
  "notes": [
-  "Correction : les roues des camions garés n'apparaissent plus toutes noires"
+  "Torpédo V8 6x4 : un tracteur à capot long pour le porte-engins, et une dépanneuse à grue rotative de 50 t",
+  "Le porte-engins se dételle : béquilles, air, verrou, et on le reprend avec un autre tracteur en reculant dessous",
+  "Spirales d'air entre la cabine et la remorque, caméra de recul à l'arrière de la remorque ou au-dessus de la sellette"
  ],
  "web": [
   {
@@ -23,13 +25,13 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "dd270fafd5caac8e2d65ebfc845de8ea6d18b57b757b9c9e8ac71aa1ccdc0b75",
-   "taille": 33106
+   "sha256": "8ce53539e057c23bb5aeb2bd4869ae7aa9768093060862ca1a06f8b079bcb2b2",
+   "taille": 35682
   },
   {
    "nom": "carriere.js",
-   "sha256": "03a19684ce421db758ca67f9b791373b3e4bfd68996f747b9b87d581b5afaa4e",
-   "taille": 14942
+   "sha256": "19c00bdb7ff2f89b75224b1f098ac578f02f61deca7487076b8d973565b7fb39",
+   "taille": 14955
   },
   {
    "nom": "clients.js",
@@ -78,8 +80,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "683823fda3b384193d826872847cfcc4080fc793835455b359ac0c3c3164f7dc",
-   "taille": 24047
+   "sha256": "2026e89fe016a968c5cbe09b35a48d7757b3343877b79eea3830fa0fe105ea48",
+   "taille": 25499
   },
   {
    "nom": "equipement.js",
@@ -103,8 +105,8 @@
   },
   {
    "nom": "gestion.js",
-   "sha256": "59c39d3ff60f09a10f96923465a17bdcf5082fdcdc92a4f1992afe3ec52dca4a",
-   "taille": 8399
+   "sha256": "ad026b2e406df87a67d1182457a12ec9653af2a80d60ab71295c028fa212dcba",
+   "taille": 8416
   },
   {
    "nom": "homme.js",
@@ -113,8 +115,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "84737abc9159e1d8d18b0482ab4ece11f3dfd972ddf4558c8a13c4ce758cdb7e",
-   "taille": 20260
+   "sha256": "ddd2d9c796241e6ad4825fb433f9b10aa44b079a8065d0c98c35677499178347",
+   "taille": 20320
   },
   {
    "nom": "interventions.js",
@@ -123,8 +125,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "d657010eedd721737bec79e6df7fca630162f88192637886ab7b1f421e6071f0",
-   "taille": 126545
+   "sha256": "06b90fa4b0fc527cbbce7796286dc65a858395e518c7597c2d58780142cbad22",
+   "taille": 134567
   },
   {
    "nom": "lanceur.html",
@@ -847,6 +849,16 @@
    "taille": 2890446
   },
   {
+   "nom": "m/torpedo.bin",
+   "sha256": "8fb635cadf7ffa57e85c5fa91176875733901b215659dbbb14551bf2d3f35061",
+   "taille": 6842172
+  },
+  {
+   "nom": "m/torpedo.json",
+   "sha256": "76f3fc5c2391ec3daf735071224e53602b479d2eff3bc67bfc74205cf2afd565",
+   "taille": 2784
+  },
+  {
    "nom": "m/tracteur.bin",
    "sha256": "7470ca94ca07a6e0df64f6ed46ffabcb77ae0324fbefa4d65864aacb53119dc6",
    "taille": 400848
@@ -1263,8 +1275,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "4cd2c07cfe2eba3491bc6b5b9fad44cd9371fe33365a22ee2d37dbc5fc4f7ce0",
-   "taille": 27998
+   "sha256": "14873a1276fc1da16ad33e6e8a212fcb8f9869519ce986ffafa5df3a7896e71f",
+   "taille": 28502
   },
   {
    "nom": "modeles.js",
@@ -1318,13 +1330,13 @@
   },
   {
    "nom": "porteengins.js",
-   "sha256": "7945288b1bd4edc148f28a62e7a5559fc2d9bbb27c85231c1227ac1928430c5e",
-   "taille": 8847
+   "sha256": "596baf7fdc1e341d47d35a1074e4b02bfbf632c20726ab1323ba18fe202b1504",
+   "taille": 11366
   },
   {
    "nom": "porteenginsvue.js",
-   "sha256": "5032e7ab26f7daf300509df5005cbe94040696f6d41ecb76780afa272a6fad9b",
-   "taille": 14774
+   "sha256": "5bf584fe7d288ac2f426650409ea3fc43f3f9ecdab2bbe3dc610ce4a1bf1e2f2",
+   "taille": 18493
   },
   {
    "nom": "post.js",
@@ -1343,7 +1355,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "9049cc4ec67039b76ddc00dc6cccdd4c38fd4b0af8ad814c0126002f869d2b88",
+   "sha256": "d5cf734b204b5a8ac70476afbedff0baeb917487aa3fab1667d0dd40903e1629",
    "taille": 6893
   },
   {
@@ -1353,8 +1365,8 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "e17e1f3dc88d3ef4cb45f2277d80d31de71ec166ef202ea2a8576fe0c5021a3d",
-   "taille": 4971
+   "sha256": "201aa96ae809d8df6f65cc1e001abb67e770ee087c16d663a093b783464468ca",
+   "taille": 6101
   },
   {
    "nom": "son.js",
@@ -1363,13 +1375,18 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "88aa72f477d785ade8eee08b1ff005ed5991ffac82d4dd617e54a6eff38e9213",
-   "taille": 36089
+   "sha256": "fb022e06efcfb183954bb6f512eba9119d3ae8b2aad1d25d95d1f679dadd886c",
+   "taille": 36130
   },
   {
    "nom": "three.module.min.js",
    "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
    "taille": 691648
+  },
+  {
+   "nom": "torpedo.js",
+   "sha256": "b1e96ae4cd13ab942cd5d49aaa58bb7a2d202582264168a93b8617ea4f11798e",
+   "taille": 5868
   },
   {
    "nom": "trafic.js",
@@ -1378,8 +1395,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "8e9e4971b8005e25323feb012efa979f161e9ba2af9aa713e96611e566abf358",
-   "taille": 12438
+   "sha256": "6cb271d95baf521a0cffc596182b50b45ccaf562c641fc077cbfa0bfa85314c5",
+   "taille": 14693
   },
   {
    "nom": "voitures.js",

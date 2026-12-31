@@ -17,6 +17,9 @@ allégés, repeints, et leurs logos retirés.
   https://sketchfab.com/3d-models/truck-covered-in-snow-acef5e5d307348629217ddafe0f1dabf
 - « MAN TGX 2010 V8 – High-Detail Semi-Truck », par DevPoly3D
   (Sketchfab) : grande cabine des camions à flèche fixe, tracteur du porte-engins.
+- « scania Torpedo », par yarifmx (Sketchfab) : cabine à capot, intérieur
+  et châssis du torpédo V8, sans les logos ni les autocollants.
+  https://sketchfab.com/3d-models/scania-torpedo-266cadc667ee48f48b29f8c05140dedb
 - « Kalmar DRU450 », par Valery (Fab) : couronne et pignons de la grue.
 - « GAZelle Next », par Savelliy 07 (Sketchfab) : cabine et roues du
   plateau coulissant.
