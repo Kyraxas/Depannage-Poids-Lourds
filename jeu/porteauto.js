@@ -4,7 +4,7 @@ import { Crochet } from './depanneuse.js';
 import { poserSangles, oterSangles, surPlans } from './sangles.js';
 /* y : dessus du plateau ; piv : l'axe de bascule ; br : bascule ; lr : longueur des rampes ; voie : bandes de roulement. Repère posé au sol, entre les essieux. */
 export const PORTEAUTO = { y: .575, l: 1.03, z0: -2.55, z1: 2.45, ess: [-.38, .38], x: 1.185, R: .312, boule: [0, .43, -4.30], piv: [.455, .62], br: 7 * DEG, lr: 1.42, voie: [.46, .985], pivot: [0, .43, -4.30], jockey: [.22, -3.36], leve: 0, treuil: 2700 };
-const SPEC = { m: 690, com: [0, .46, -.30], I: [1150, 1500, 420], groupe: 'charge', trainee: .7, fr: .5, roues: PORTEAUTO.ess.flatMap(z => [-1, 1].map(s => ({ x: s * PORTEAUTO.x, z, R: PORTEAUTO.R, N0: 800 * G, dir: false, mot: true, dbl: false, f: .075, Iw: .9 }))), boites: [[.98, .04, 1.85, 0, .485, -.45], [.07, .06, .85, 0, .42, -3.35]] };
+const SPEC = { m: 690, com: [0, .46, -.30], I: [1150, 1500, 420], groupe: 'charge', trainee: .7, fr: .5, roues: PORTEAUTO.ess.flatMap(z => [-1, 1].map(s => ({ x: s * PORTEAUTO.x, z, R: PORTEAUTO.R, N0: 800 * G, dir: false, mot: true, dbl: false, f: .075, Iw: .9 }))), boites: [[.98, .04, 1.60, 0, .485, -.70], [.98, .04, .70, 0, .30, 1.64], /* sous l'arrière basculé : une roue ne doit jamais la toucher */ [.07, .06, .85, 0, .42, -3.35]] };
 class CrochetTreuil extends Crochet {
   libere() { this.etat = 'range'; this.cible = null; this.cable.actif = false; this.cable.L = .4; this.vt = 0; this.cache(true); }
   ou() { if (this.etat === 'range') return this.dep.point(this.dep.tete(0)); return super.ou(); }

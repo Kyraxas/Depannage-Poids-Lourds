@@ -4,7 +4,7 @@ import { clamp, lerp } from './phys.js';
 import { LOIN } from './ombre.js';
 import { octets } from './matieres.js';
 import { Atelier, std, toile, lisser, NEIGE } from './modeles.js';
-import { lireGant, GANT, telecommande } from './telecommande.js';
+import { lireGant, GANT, telecommande, mainsCivil } from './telecommande.js';
 const V3 = THREE.Vector3, PI = Math.PI, P = {}; let D, D3, VOL, POSE;
 const BR = 'float hH(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float nH(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hH(i),hH(i+vec3(1,0,0)),f.x),mix(hH(i+vec3(0,1,0)),hH(i+vec3(1,1,0)),f.x),f.y),mix(mix(hH(i+vec3(0,0,1)),hH(i+vec3(1,0,1)),f.x),mix(hH(i+vec3(0,1,1)),hH(i+vec3(1,1,1)),f.x),f.y),f.z);}float bd(float x,float a,float b){float w=fwidth(x)*.7+1e-5;return smoothstep(a-w,a+w,x)*smoothstep(b+w,b-w,x);}';
 /* code : fixe C (couleur), R (rugosité), Mt (métal), E (lueur) selon la position au repos vP, vO.x (creux) et vO.y (repère du vêtement) */
@@ -31,6 +31,16 @@ float sy=1.6925+.004*sin(ax*95.)-.22*max(0.,ax-.042);float so=smoothstep(.0052,.
 C=mix(C,vec3(.09,.06,.045),smoothstep(.0,.015,vP.z+.02)*smoothstep(1.60,1.63,vP.y)*smoothstep(.086,.074,ax)*(.7+.3*gr));C*=1.-.35*exp(-pow(length(vec2((ax-.030)/.019,(vP.y-1.678)/.011)),2.))*av;`, { abri }),
     oeil: tissu('float a=vO.y;vO;C=mix(vec3(.62,.58,.55),vec3(.10,.14,.13),smoothstep(.930,.940,a));C=mix(C,vec3(.004),smoothstep(.9880,.9905,a));R=.08;C*=1./mix(1.,.42,clamp(vO.x,0.,1.));', { abri }),
     casque: new THREE.MeshPhysicalMaterial({ color: 0xf2f2ee, roughness: .34, clearcoat: .3 }), casquette: std(0x1b2126, .88), noir: std(0x15171a, .6), stop: std(0xc31414, .4), sangle: std(0x17191c, .85) };
+}
+/* les clients en panne : doudoune sans manches, veste et jean, quatre tenues */
+const TENUES = [['.030,.050,.120', '.012,.016,.030', 0x1b2a44], ['.170,.022,.030', '.030,.030,.034', 0x2a2c30], ['.085,.110,.060', '.050,.038,.024', 0x4a4a3a], ['.330,.235,.140', '.022,.045,.060', 0x5b2320]], CIV = []; let peauM = null;
+function matieresCivil(abri, n) {
+  const k = n * 2 + abri; if (CIV[k]) return CIV[k]; const [v, g, c] = TENUES[(n - 1) % 4], b = matieresHomme(abri);
+  return CIV[k] = { ...b, casquette: std(c, .9),
+    gilet: tissu(`C=vec3(${g})*(.9+.25*n1+.08*n3);R=.62;float q=abs(fract(vP.y*17.)-.5)*2.;C*=.62+.38*smoothstep(.0,.22,1.-q);float z=step(vP.z,-.01)*bd(vP.x,-.006,.006);C=mix(C,vec3(.30),z);Mt=.6*z;C*=1.-.0*vO.y;`, { abri }),
+    blouson: tissu(`C=vec3(${v})*(.88+.24*n1+.06*n3);R=.9;C*=1.-.22*smoothstep(.55,.9,nH(vP*8.+9.));`, { abri }),
+    pantalon: tissu('C=vec3(.050,.082,.160)*(.8+.3*n1)*(.86+.28*n3);C=mix(C,vec3(.16,.21,.31),.35*exp(-pow((abs(vP.x)-.105)/.045,2.))*smoothstep(.95,.62,vP.y)*smoothstep(.1,.3,vP.y));R=.95;', { abri, plie: abri }),
+    bottes: tissu('float s=smoothstep(.030,.026,vP.y);C=mix(vec3(.045,.028,.018)*(.8+.4*n1),vec3(.35,.34,.32),s);R=mix(.5,.8,s);', { abri, plie: abri }) };
 }
 export async function chargerHomme() {
   D = JSON.parse(new TextDecoder().decode(await octets('homme.json'))); const b0 = await octets('homme.bin'); [VOL, POSE] = await Promise.all(['gant_volant', 'gant_pose'].map(lireGant)); const D2 = JSON.parse(new TextDecoder().decode(await octets('homme2.json'))), b2 = await octets('homme2.bin'); D3 = JSON.parse(new TextDecoder().decode(await octets('homme3.json'))); const b3 = await octets('homme3.bin');
@@ -65,22 +75,23 @@ let CASQ = null; function casquette() {
 }
 const maille = (g, m) => { const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; return x; };
 /* assis : true pour le chauffeur, mains sur le volant (avec vol, il règle aussi ses jambes) ; { sol, th, ec } pour un passager. Sinon debout, télécommande en main. */
-export function modeleHomme(assis) {
-  const M = matieresHomme(assis), G = new THREE.Group(), H = new THREE.Group(), T = new THREE.Group(), A = new Atelier(), nu = D.nuque; G.add(H);
+export function modeleHomme(assis, civil = 0) {
+  const M = civil ? matieresCivil(!!assis, civil) : matieresHomme(assis), G = new THREE.Group(), H = new THREE.Group(), T = new THREE.Group(), A = new Atelier(), nu = D.nuque; G.add(H);
   const blouson = maille(!assis ? P.blouson : assis === true || assis.vol ? P.blouson_vol : P.blouson_pass, M.blouson); H.add(maille(P.gilet, M.gilet), blouson); T.position.set(...nu); H.add(T); const tete = new THREE.Group(); tete.position.set(-nu[0], -nu[1], -nu[2]); T.add(tete); tete.add(maille(P.tete, M.peau), maille(P.yeux, M.oeil));
   /* casque de chantier : calotte nervurée, visière, jugulaire */
-  if (!assis) { const y = -.017, z = -.052, c = [[.1265, 1.735], [.128, 1.739], [.1255, 1.76], [.112, 1.812], [.082, 1.848], [.042, 1.866], [.001, 1.870]], k = lisser(new THREE.LatheGeometry(c.map(a => new THREE.Vector2(...a)), 48), 60); k.scale(.90, 1, 1.10); A.geo('casque', k, 0, y, z); const v = new THREE.CylinderGeometry(.1375, .1425, .010, 48); v.scale(.90, 1, 1.10); A.geo('casque', v, 0, 1.735 + y, z); const vi = new THREE.CylinderGeometry(.112, .118, .007, 36, 1, false, PI * .62, PI * .76); vi.scale(.90, 1, 1.0); A.geo('casque', vi, 0, 1.729 + y, z - .062, -.13); for (const x of [-.036, 0, .036]) A.t('casque', [[x, 1.800 + y, z - .115], [x * .95, 1.848 + y, z - .07], [x * .9, 1.868 - Math.abs(x) * .16 + y, z], [x * .95, 1.846 + y, z + .07], [x, 1.800 + y, z + .112]], .0065, 8, 28); A.b('stop', .058, .030, .004, 0, 1.783 + y, z - .137, .0015, .30); for (const s of [-1, 1]) A.t('sangle', [[s * .083, 1.722, z - .045], [s * .074, 1.66, z - .035], [s * .058, 1.59, z - .038], [s * .022, 1.553, z - .052], [0, 1.549, z - .056]], .0032, 6, 26); tete.add(A.fin(M)); }
+  if (!assis && !civil) { const y = -.017, z = -.052, c = [[.1265, 1.735], [.128, 1.739], [.1255, 1.76], [.112, 1.812], [.082, 1.848], [.042, 1.866], [.001, 1.870]], k = lisser(new THREE.LatheGeometry(c.map(a => new THREE.Vector2(...a)), 48), 60); k.scale(.90, 1, 1.10); A.geo('casque', k, 0, y, z); const v = new THREE.CylinderGeometry(.1375, .1425, .010, 48); v.scale(.90, 1, 1.10); A.geo('casque', v, 0, 1.735 + y, z); const vi = new THREE.CylinderGeometry(.112, .118, .007, 36, 1, false, PI * .62, PI * .76); vi.scale(.90, 1, 1.0); A.geo('casque', vi, 0, 1.729 + y, z - .062, -.13); for (const x of [-.036, 0, .036]) A.t('casque', [[x, 1.800 + y, z - .115], [x * .95, 1.848 + y, z - .07], [x * .9, 1.868 - Math.abs(x) * .16 + y, z], [x * .95, 1.846 + y, z + .07], [x, 1.800 + y, z + .112]], .0065, 8, 28); A.b('stop', .058, .030, .004, 0, 1.783 + y, z - .137, .0015, .30); for (const s of [-1, 1]) A.t('sangle', [[s * .083, 1.722, z - .045], [s * .074, 1.66, z - .035], [s * .058, 1.59, z - .038], [s * .022, 1.553, z - .052], [0, 1.549, z - .056]], .0032, 6, 26); tete.add(A.fin(M)); }
   /* en cabine, le casque reste sur la couchette : une casquette */
   else { A.geo('casquette', CASQ ||= casquette(), 0, 0, 0); A.c('casquette', .0075, .006, 'y', 0, 1.802, -.048, 12); tete.add(A.fin(M)); }
-  const main = (g, s) => { const x = maille(g, GANT.m); H.add(x); return x; }; let tc = null, os = null;
+  if (civil) { peauM ||= std(0xffffff, .62); peauM.color.setRGB(.47, .25, .165); } const main = (g, s) => { const x = maille(g, civil ? peauM : GANT.m); H.add(x); return x; }; let tc = null, os = null;
   if (assis) {
     const v = assis === true || !!assis.vol, q = assis === true ? {} : assis, m = v ? VOL : POSE, J = assoir(q.th ?? 1.5, q.sol ?? .33, q.ec ?? .14); H.add(maille(J.pantalon, M.pantalon), maille(J.bottes, M.bottes)); if (v) { H.position.set(...D3.dec); for (const g of [m.d, m.g]) G.add(maille(g, GANT.m)); } else { main(m.d); main(m.g); }
   }
   else {
-    tc = telecommande(false); H.add(tc.G);
-    let sangle; { const B = new Atelier(); for (const s of [-1, 1]) { B.t('sangle', [[s * .150, 1.115, -.262], [s * .150, 1.20, -.205], [s * .128, 1.32, -.168], [s * .100, 1.44, -.112], [s * .088, 1.502, -.045], [s * .075, 1.515, .035], [s * .02, 1.47, .125], [0, 1.45, .134]], .0075, 6, 44); } H.add(sangle = B.fin(M)); }
+    if (civil) { const Q = new THREE.Group(), B = new Atelier(); for (const m of mainsCivil(Q)) m.traverse(o => { if (o.isMesh) o.material = peauM; }); B.b('noir', .235, .010, .315, 0, -.004, -.020, .003); B.b('papier', .210, .003, .275, 0, .003, -.012, .001); B.b('papier', .200, .002, .262, .004, .0055, -.008, .001, 0, .04, 0); B.b('fer', .085, .010, .022, 0, .008, .125, .003); for (let i = 0; i < 9; i++) B.b('encre', i % 3 ? .15 : .09, .0006, .004, i % 3 ? 0 : -.03, .0068, -.115 + i * .024, .0002, 0, .04, 0); Q.add(B.fin({ ...M, papier: std(0xe9e7df, .9), encre: std(0x6a7078, .9), fer: std(0xb9bec2, .25, .9) })); Q.position.set(0, 1.150, -.356); Q.rotation.x = .55; H.add(Q); blouson.geometry = P.blouson_main; }
+    else { tc = telecommande(false); H.add(tc.G); }
+    if (tc) { let sangle; { const B = new Atelier(); for (const s of [-1, 1]) { B.t('sangle', [[s * .150, 1.115, -.262], [s * .150, 1.20, -.205], [s * .128, 1.32, -.168], [s * .100, 1.44, -.112], [s * .088, 1.502, -.045], [s * .075, 1.515, .035], [s * .02, 1.47, .125], [0, 1.45, .134]], .0075, 6, 44); } H.add(sangle = B.fin(M)); }
     /* boîtier au ventre, ou petit boîtier à touches tenu devant soi : les bras ne sont pas au même endroit */
-    tc.quand = main => { blouson.geometry = main ? P.blouson_main : P.blouson; sangle.visible = !main; tc.G.position.set(0, main ? 1.150 : 1.13, main ? -.356 : -.3); tc.G.rotation.x = main ? .3 : .35; }; tc.choisir('rotator', 1);
+    tc.quand = main => { blouson.geometry = main ? P.blouson_main : P.blouson; sangle.visible = !main; tc.G.position.set(0, main ? 1.150 : 1.13, main ? -.356 : -.3); tc.G.rotation.x = main ? .3 : .35; }; tc.choisir('rotator', 1); }
     const [hx, hy, hz] = D.jambes.upperleg01, [kx, ky, kz] = D.jambes.lowerleg01, b = Array.from({ length: 5 }, () => new THREE.Bone()); for (const d of [0, 1]) { const s = d ? 1 : -1; b[1 + d * 2].position.set(s * hx, hy, hz); b[2 + d * 2].position.set(s * (kx - hx), ky - hy, kz - hz); b[0].add(b[1 + d * 2]); b[1 + d * 2].add(b[2 + d * 2]); } G.add(b[0]); G.updateMatrixWorld(true); const sk = new THREE.Skeleton(b); for (const k of ['pantalon', 'bottes']) { const x = new THREE.SkinnedMesh(P[k], M[k]); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; G.add(x); x.bind(sk, new THREE.Matrix4()); } os = b;
   }
   let ry = 0, rx = 0, k = 0;

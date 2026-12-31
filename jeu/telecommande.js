@@ -27,6 +27,8 @@ const PRISES = { pommeau: ['g', 'd', FA, [.186, .051, .088]], manette: ['g', 'd'
 function lesMains(G, prise, manche) {
   const [a, b, F, W, k] = PRISES[prise], E = k ? GANT[k] : GANT, M = MT(); return [-1, 1].map(s => { const g = new THREE.Group(), h = new THREE.Mesh(s < 0 ? E[a] : E[b], GANT.m); h.castShadow = h.receiveShadow = true; g.add(h); G.add(g); if (!manche) return g; const L = .34, pr = []; for (let k = 0; k <= 40; k++) { const t = k / 40; pr.push([(.0335 + .014 * Math.min(1, t * L / .05) + .03 * t * L) * (1 + .035 * Math.sin(t * L * 210) * Math.exp(-t * L * 7)) - (k ? 0 : .006), t * L]); } const T = new Atelier(); T.geo('manche', tour(pr, 26)); const v = T.fin(M); v.position.set(s * (W[0] + F.x * .028), W[1] + F.y * .028, W[2] + F.z * .028); v.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(s * F.x, F.y, F.z)); v.scale.x = 1.08; g.add(v); return g; });
 }
+/* les mains nues d'un client, autour de son constat */
+export const mainsCivil = G => lesMains(G, 'boitier', false);
 /* l'écran : charge, capacité, limiteur */
 function ecran(M, L, H) {
   const ec = toile(512, 300), G = new THREE.Group(), B = new Atelier(), k = L / .178; B.b('noir', L, H, .02, 0, 0, 0, .006); B.b('noir', .1 * k, .03, .03, 0, -.055 * k, -.004, .006); G.add(B.fin(M)); const v = new THREE.Mesh(new THREE.PlaneGeometry(.148 * k, .0867 * k), new THREE.MeshBasicMaterial({ map: ec.t, toneMapped: false, color: 0xd0d0d0 })); v.position.set(0, .002, .0106); G.add(v); let der = 1;

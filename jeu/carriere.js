@@ -73,7 +73,7 @@ export const litre = E => E.objets.some(o => o.id === 'cuve') ? 1.34 : GASOIL;
 /* la facture d'une intervention finie */
 export function facture(E, m, propre) {
   const vite = m.duree < m.but * 60, l = [[m.nom, m.paie]]; const prime = vite ? Math.round(m.paie * .15 / 10) * 10 : 0; if (prime) l.push(['Intervention rapide', prime]); const etoile = etoiles(E.rep); if (etoile) l.push([`Réputation ${etoile} sur 5`, Math.round(m.paie * .02 * etoile / 10) * 10]);
-  const deg = Math.min(Math.round(m.degats / 10) * 10, Math.round(m.paie * .6 / 10) * 10); if (deg) l.push(['Dégâts sur le véhicule', -deg]); const total = l.reduce((a, x) => a + x[1], 0), rep = Math.max(1, Math.round((m.rep * (vite ? 1.25 : 1) + (propre || 0)) * (E.objets.some(o => o.id === 'totem') ? 1.1 : 1) * (1 - deg / m.paie)));
+  if (m.cl?.e) l.push(['Client raccompagné', Math.max(40, Math.round(m.paie * .025 / 10) * 10)]); const deg = Math.min(Math.round(m.degats / 10) * 10, Math.round(m.paie * .6 / 10) * 10); if (deg) l.push(['Dégâts sur le véhicule', -deg]); const total = l.reduce((a, x) => a + x[1], 0), rep = Math.max(1, Math.round((m.rep * (vite ? 1.25 : 1) + (propre || 0)) * (E.objets.some(o => o.id === 'totem') ? 1.1 : 1) * (1 - deg / m.paie)));
   return { quand: Date.now(), nom: m.nom, boite: m.boite, lignes: l, total, rep, propre, duree: Math.round(m.duree) };
 }
 export const amelioration = (E, id) => E.amelio[id] || {};

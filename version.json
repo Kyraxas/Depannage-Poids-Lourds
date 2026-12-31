@@ -1,12 +1,11 @@
 {
- "numero": 35,
- "version": "1.8.0",
+ "numero": 36,
+ "version": "1.9.0",
  "date": "2026-12-31",
  "notes": [
-  "N'importe quelle voiture se charge sur la remorque, les plateaux et le porte-engins : en panne, à toi ou à un ami",
-  "Une vraie sangle sur chaque roue, avec ses tampons, son cliquet et ses rails : les roues ne bougent plus, la caisse travaille sur ses suspensions",
-  "À plusieurs : ton ami monte sa voiture sur ta remorque, tu la sangles et tu l'emmènes",
-  "À plusieurs, tout le monde doit avoir cette version"
+  "Cinq nouvelles voitures : pick-up V8, break 6 cylindres, SUV compact, petit SUV et fourgon V8, avec leur vrai habitacle",
+  "Le client en panne attend au bord de la route : fais-le monter, il voyage avec toi et ça se voit sur la facture",
+  "Porte-voiture : une roue pouvait se poser à côté du plancher basculé et empêcher de sangler, c'est réparé"
  ],
  "web": [
   {
@@ -16,8 +15,8 @@
   },
   {
    "nom": "autosvue.js",
-   "sha256": "767e2957be010efbd6598ac2a38503ea6bb6a38080d55014f9cd0f29313f7750",
-   "taille": 25455
+   "sha256": "ea992a5a1396a707103bbf1c0ec79aef64878814bfb90f1c7508569338878dd2",
+   "taille": 28750
   },
   {
    "nom": "barlow5.woff2",
@@ -41,8 +40,8 @@
   },
   {
    "nom": "carriere.js",
-   "sha256": "b015d71e6a07656c7bfa07dce4ff656b8fbdbc168bd5e5dbbcfa44c04f623f8c",
-   "taille": 14982
+   "sha256": "711ce1d2b5061245e14dbc30929a32625c5a130e25af2ffddc8fdabc6bd4d9f1",
+   "taille": 15079
   },
   {
    "nom": "clients.js",
@@ -75,6 +74,11 @@
    "taille": 46247
   },
   {
+   "nom": "depannes.js",
+   "sha256": "9dbaa4edb3d12fbb7ce73f876b80c17cbfd6b18da72cd8edbd0870919c1ca5a0",
+   "taille": 7140
+  },
+  {
    "nom": "depanneuse.js",
    "sha256": "92958b092752511e2dfb960fd19037fae12ace6d08d6adcbf3d7d01310573a6c",
    "taille": 27615
@@ -91,8 +95,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "101557e45ed93653ebdba376f429838d34534a6bac827b1cd6f370afd1d3955b",
-   "taille": 31648
+   "sha256": "3caf35001d466db813980480d2569dd10542e6bce99ad72b8f374f1ed4ce5d69",
+   "taille": 31836
   },
   {
    "nom": "equipement.js",
@@ -121,13 +125,13 @@
   },
   {
    "nom": "homme.js",
-   "sha256": "732cd85d20ecf92b72a915e7b8a8809cd6c7054a0cce42c0fc9ed1da84ca0eaf",
-   "taille": 17368
+   "sha256": "d4d1474272ae01a64c8b7569e96482def2c371607dc021a370b61b8370946526",
+   "taille": 19514
   },
   {
    "nom": "index.html",
-   "sha256": "dd4aedb64832e4dc80d6fa7852b56687debd5a3922783b1b244ab8b8a810ad6a",
-   "taille": 20501
+   "sha256": "22539c54936d56e8d37635b91f3488f506f8a737913b5d9a6c357dd1c8cb91e0",
+   "taille": 20844
   },
   {
    "nom": "interventions.js",
@@ -136,8 +140,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "19d705ec430449fc633537f2a90aaff87ea32083e89b2a5c566b85887d2ff033",
-   "taille": 158372
+   "sha256": "7bcd883931cde993b62795bbfe48999cdb9c502df7f9c4ce51f4b33f4bb3952b",
+   "taille": 160785
   },
   {
    "nom": "lanceur.html",
@@ -155,6 +159,56 @@
    "taille": 26631
   },
   {
+   "nom": "m/a_break.bin",
+   "sha256": "43fafbd3371df970013ef7327e14ae57e8b429b613406f34f87995e5f74904c4",
+   "taille": 16921272
+  },
+  {
+   "nom": "m/a_break.json",
+   "sha256": "9519bba7fc0f38838bc881fa6f2a374adbd126d16510d4656dce7e2891d25fc7",
+   "taille": 2024
+  },
+  {
+   "nom": "m/a_fourgon.bin",
+   "sha256": "23f8419997c55fc11191f480ef3a7d8e4034fcf03090dba1cab7e0fdf0080e55",
+   "taille": 794748
+  },
+  {
+   "nom": "m/a_fourgon.json",
+   "sha256": "fb9723d2859d3fc282a742cc65e2ab367e0b19055609eb90085ecac00eb80dc7",
+   "taille": 1197
+  },
+  {
+   "nom": "m/a_fourgon_dessous.webp",
+   "sha256": "320e23d4a62a3fcbba7a47704f32d59dce8e814c69d98660fd2702231a609fe9",
+   "taille": 98346
+  },
+  {
+   "nom": "m/a_fourgon_dessous_mr.webp",
+   "sha256": "7001715aa31cebbd6cfefabf48b6949f8d742317b833c59247e18fb8be41ffca",
+   "taille": 131642
+  },
+  {
+   "nom": "m/a_fourgon_habit2.webp",
+   "sha256": "d3bac3fdbb8b79b229bb78f683688ea81e769179c091c6ff352800fa642ec3f9",
+   "taille": 74088
+  },
+  {
+   "nom": "m/a_fourgon_phare.webp",
+   "sha256": "da2b969cb9888860a12337fe0eaf35a12c7f4aaede9dfde5e4d8a2cff6f90117",
+   "taille": 92864
+  },
+  {
+   "nom": "m/a_fourgon_pneuT.webp",
+   "sha256": "d12eb1e84178554ffb7b831a80d56d41bee26375362e3c7e81ba475820fd4976",
+   "taille": 49516
+  },
+  {
+   "nom": "m/a_fourgon_pneu_mr.webp",
+   "sha256": "b5531bac5c594289f3bff7e1fb600b0def97e051e9449bb5bfc4581ad7726fc4",
+   "taille": 122538
+  },
+  {
    "nom": "m/a_golf.bin",
    "sha256": "b98be85ebedbaa0b41c282bc668ccf44d2d12f68007840f0c4ec12666d47b15a",
    "taille": 8986024
@@ -163,6 +217,91 @@
    "nom": "m/a_golf.json",
    "sha256": "b92752faf9d18fe353c5b6a4fec2624413d0e200bace118975590ccbaac89d5c",
    "taille": 1034
+  },
+  {
+   "nom": "m/a_petit.bin",
+   "sha256": "3352aaf7dfe70d174965c2b9b4b986ed7371eefe75680f144f97f09416057eba",
+   "taille": 4057272
+  },
+  {
+   "nom": "m/a_petit.json",
+   "sha256": "b967e6f3f971b67e868d662679bd199ca305e62e58601c2d2fd7bdfc355a3d7d",
+   "taille": 1631
+  },
+  {
+   "nom": "m/a_petit_caisse_n.webp",
+   "sha256": "2459971b3b38a83eaa736e71439d6294f698c88a58d049a02279085b84230fe5",
+   "taille": 22648
+  },
+  {
+   "nom": "m/a_petit_habit2.webp",
+   "sha256": "3bffb33d7c24cb5d51c91d64b3305b4497bb42613ccf9a6fb12c545959978df6",
+   "taille": 110164
+  },
+  {
+   "nom": "m/a_petit_habit2_n.webp",
+   "sha256": "0375e4667d75501dc8ed6d85d15e79fb79bb8b24240dcaa3592cbe9c90cc0c6a",
+   "taille": 20030
+  },
+  {
+   "nom": "m/a_pickup.bin",
+   "sha256": "689a6a2d2cf7df383285d65cb8e08f11ba237544fa924686165dc8b3f4720a83",
+   "taille": 5581124
+  },
+  {
+   "nom": "m/a_pickup.json",
+   "sha256": "6f20d2bb934927d88a63bc83e48b9dc56161cd9c16da1a7e51ecf837e30b1643",
+   "taille": 2419
+  },
+  {
+   "nom": "m/a_pickup_caisse.webp",
+   "sha256": "44bd5fc3b4a5bf0786e5bb1718b55cc08c158ee0e5dd19e17b87c0c610b93c21",
+   "taille": 74598
+  },
+  {
+   "nom": "m/a_pickup_calandre.webp",
+   "sha256": "9cca2ee5a02be66fc7d6375b17065cbe9fd9aa1b9347bebbaf142f5b89b472ca",
+   "taille": 3196
+  },
+  {
+   "nom": "m/a_pickup_divers.webp",
+   "sha256": "14f78fc1668d379efb86a4aa8b40cf88f9f080baa516bf98f1209dc343c9ea0a",
+   "taille": 56460
+  },
+  {
+   "nom": "m/a_pickup_habit2.webp",
+   "sha256": "5abe18f88a601ed6631606ed0dde42eeb60f3f95b28b33b4aeb24f2debeb1a93",
+   "taille": 151954
+  },
+  {
+   "nom": "m/a_pickup_sieges.webp",
+   "sha256": "840e1fbe0d44590c4fc341539fc5ae7e0a7b2883c6ee9cae7632000c9c33e57d",
+   "taille": 30426
+  },
+  {
+   "nom": "m/a_pickup_volant.webp",
+   "sha256": "ad96e5c74bda060325e63f62bcb8f6fbc01e1aa4cca02a9beb2c0cf7339280a1",
+   "taille": 17104
+  },
+  {
+   "nom": "m/a_suv.bin",
+   "sha256": "a46050a77f0615039583f7cc1c034d73c3d3aab41ff2bf194ba3dfb685b529f8",
+   "taille": 4603480
+  },
+  {
+   "nom": "m/a_suv.json",
+   "sha256": "9dd1640243490a124133bd64bb7f2024990ce7d942e09fc6b1583735a70e7fec",
+   "taille": 2060
+  },
+  {
+   "nom": "m/a_suv_bord.webp",
+   "sha256": "14de0ba809be87df0309f3dc0f3383478a51aef795135136dc90f2cafbd84eef",
+   "taille": 103488
+  },
+  {
+   "nom": "m/a_suv_sieges.webp",
+   "sha256": "ab319a53bc3d89eb65ae24546d5e3aa09f1f5de4643f221d3bd8fd7428672fd3",
+   "taille": 4026
   },
   {
    "nom": "m/a_x6.bin",
@@ -1351,8 +1490,8 @@
   },
   {
    "nom": "passagers.js",
-   "sha256": "6dc289723d08ee68825769c47a54a4e82c8c3bc49d1ff9131dfd8f8464a9cdd4",
-   "taille": 4376
+   "sha256": "85820b5c46e64f685324587e1b70cc1f76446d4e72f125b307385be389de5924",
+   "taille": 4443
   },
   {
    "nom": "peerjs.min.js",
@@ -1386,8 +1525,8 @@
   },
   {
    "nom": "porteauto.js",
-   "sha256": "d08cec3bfeaad0825638a140395603a0caae8ebf69616db15c2fab3161d450a3",
-   "taille": 8033
+   "sha256": "41d1d67186cb277a9d6b0e7fbb4015412af706c0d0d088108e068b158c09e19f",
+   "taille": 8132
   },
   {
    "nom": "porteautovue.js",
@@ -1421,7 +1560,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "0f943244aceff44fba96668108d5c546eca08da98c494bdfe5e46ed63dee71c7",
+   "sha256": "b0f4ee537708c42080e8a2f41b3dd62d10f0c6d9c78bf46a748c562e09fba0d6",
    "taille": 6893
   },
   {
@@ -1451,8 +1590,8 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "ee6fb0e9d75a9b239cc7608de2f7b4cf9b211f65c9379dd60b2302539f79d2c7",
-   "taille": 36587
+   "sha256": "f4c0027bbd9dbb9dd10f29b7d756161f4b88deaaa641961362ccd98f4088054a",
+   "taille": 36705
   },
   {
    "nom": "three.module.min.js",
@@ -1471,8 +1610,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "fc85fb1c8dd07d8b0e09eab51223a0adf47333f225ed0d9372482f40f74b5263",
-   "taille": 17892
+   "sha256": "c096dfc04e9d2bbd16f313e9252b6f44238a8d324c420f3c1bf03c1bdc030f96",
+   "taille": 23712
   },
   {
    "nom": "voitures.js",

@@ -99,7 +99,7 @@ export const FICHES = {
   },
 };
 /* ---------- Les voitures : pour se déplacer à plusieurs et tirer le porte-voiture ---------- */
-const vl = (x0, x1, z, R, av, ar, mot) => [[-x0, -z, 1, av], [x0, -z, 1, av], [-x1, z, 0, ar], [x1, z, 0, ar]].map(([x, z, dir, N], i) => ({ x, z, R, N0: N * G, dir: !!dir, mot: mot === 4 || (mot === 'av') === i < 2, dbl: false, f: .075, Iw: 1.1 }));
+const vl = (x0, x1, z, R, av, ar, mot, zr = z) => [[-x0, -z, 1, av], [x0, -z, 1, av], [-x1, zr, 0, ar], [x1, zr, 0, ar]].map(([x, z, dir, N], i) => ({ x, z, R, N0: N * G, dir: !!dir, mot: mot === 4 || (mot === 'av') === i < 2, dbl: false, f: .075, Iw: 1.1 }));
 const inertie = (m, L, l, h) => [m * (L * L + h * h) / 12, m * (L * L + l * l) / 12, m * (l * l + h * h) / 12];
 const auto = o => ({ voiture: true, geo: { fixe: true, pieds: [], repos: 0 }, grue: 0x17191b, treuil: 0, moteur: 1, son: 'essence', tb: .16, dz: 0, ...o });
 Object.assign(FICHES, {
@@ -118,6 +118,46 @@ Object.assign(FICHES, {
     e1: -1.469, piv: 1.469, lum: [.72, .82, -2.10], ech: [-.62, .30, 2.50], pz: .15, attelage: [0, .43, 2.77], charge: 2.7,
     hab: { c: .715, h: .13, s: .375, la: .735, sol: .43, toit: 1.70, zb: -1.04, yb: 1.215, ar: .98, fin: 2.0, siege: 0x6b4128, bord: 0x2a2c30, cuir: 1, ecran: 1, insert: 0x7d8388 },
     spec: { m: 2400, com: [0, .66, 0], I: inertie(2400, 4.93, 1.96, 1.65), groupe: 'camion', trainee: 1.0, roues: vl(.835, .835, 1.469, .382, 600, 600, 4), boites: [[.94, .36, 2.36, 0, .70, .10], [.70, .28, 1.32, 0, 1.34, .45]] },
+  }),
+  pickup: auto({
+    id: 'pickup', nom: 'Pick-up américain V8 4x4', court: 'Pick-up V8', texte: 'Cabine simple, grande benne et V8 de 400 ch sur les quatre roues. Le plus solide des utilitaires légers pour tirer le porte-voiture, livré avec si tu n\'en as pas.', prix: 39000, coul: 0xe9ebec, essieux: '4x4', cuve: 98, nb: 1,
+    carac: [['Moteur', 'V8 essence'], ['Puissance', '400 ch'], ['Couple', '556 Nm'], ['Places', '2'], ['Sur la remorque', '2,7 t']],
+    mot: { type: 'essence', cv: 400, nm: 556, n0: 650, n1: 2400, n2: 4200, nmax: 5800 }, boite: [4.71, 3.14, 2.10, 1.67, 1.29, 1, .84, .67], pont: 3.55, vmax: 50, freins: [4100, 2600], masses: { m0: 2450, c0: [0, 0.78, -0.115] },
+    e1: -1.582, piv: 1.777, lum: [.80, 1.16, -2.30], ech: [.62, .42, 2.45], pz: -0.2, attelage: [0, .43, 2.80], charge: 2.7,
+    hab: { c: .98, h: -.12, s: .485, la: .72, sol: .78, toit: 1.98, ar: 0 },
+    spec: { m: 2450, com: [0, 0.78, -0.115], I: inertie(2450, 5.2, 2.1, 1.95), groupe: 'camion', trainee: 1.35, roues: vl(0.836, 0.836, 1.582, 0.4268, 690, 535, 4, 1.777), boites: [[.98, .38, 2.56, 0, .82, 0], [.80, .36, .76, 0, 1.56, -.20]] },
+  }),
+  break: auto({
+    id: 'break', nom: 'Break familial 6 cylindres', court: 'Break 6 cylindres', texte: 'Un grand break allemand de 390 ch à quatre roues motrices : cinq vraies places, un toit vitré et de quoi suivre le SUV coupé. Livré avec le porte-voiture si tu n\'en as pas.', prix: 46000, coul: 0x3c4249, essieux: '4x4', cuve: 66,
+    carac: [['Moteur', '6 cylindres turbo'], ['Puissance', '390 ch'], ['Couple', '520 Nm'], ['Places', '5'], ['Sur la remorque', '2,2 t']],
+    mot: { type: 'essence', cv: 390, nm: 520, n0: 750, n1: 2300, n2: 5000, nmax: 6500 }, boite: [5.35, 3.24, 2.25, 1.64, 1.21, 1, .87, .72, .60], pont: 3.07, vmax: 69, freins: [2900, 1900], masses: { m0: 1865, c0: [0, 0.56, -0.059] },
+    e1: -1.56, piv: 1.284, lum: [.68, .66, -2.12], ech: [.59, .32, 2.30], pz: -0.02, attelage: [0, .43, 2.55], charge: 2.2,
+    hab: { c: .47, h: -.08, s: .403, la: .69, sol: .29, toit: 1.40, ar: .92 },
+    spec: { m: 1865, com: [0, 0.56, -0.059], I: inertie(1865, 4.75, 1.82, 1.44), groupe: 'camion', trainee: 0.72, roues: vl(0.771, 0.771, 1.56, 0.324, 440, 492, 4, 1.284), boites: [[.86, .29, 2.30, 0, .56, 0], [.62, .23, 1.42, 0, 1.13, .52]] },
+  }),
+  suv: auto({
+    id: 'suv', nom: 'SUV compact diesel', court: 'SUV compact', texte: 'Une voiture de tous les jours : 136 ch, cinq places et peu de gazole. Elle tire le porte-voiture avec une petite auto dessus, pas plus. Livrée avec si tu n\'en as pas.', prix: 21000, coul: 0x3f7d1c, jante: 0x17191c, essieux: '4x2', cuve: 50, son: 'diesel',
+    carac: [['Moteur', '1.6 turbo diesel'], ['Puissance', '136 ch'], ['Couple', '320 Nm'], ['Places', '5'], ['Sur la remorque', '1,6 t']],
+    mot: { type: 'diesel', cv: 136, nm: 320, n0: 800, n1: 1900, n2: 2700, nmax: 4700 }, boite: [3.95, 2.28, 1.46, 1.05, .84, .70, .60], pont: 3.9, vmax: 55, freins: [2500, 1450], masses: { m0: 1450, c0: [0, 0.58, -0.297] },
+    e1: -1.394, piv: 1.258, lum: [.68, .68, -1.98], ech: [.55, .30, 2.22], pz: 0.02, attelage: [0, .43, 2.47], charge: 1.6,
+    hab: { c: .50, h: -.10, s: .37, la: .68, sol: .32, toit: 1.42, ar: .72, ca: .495 },
+    spec: { m: 1450, com: [0, 0.58, -0.297], I: inertie(1450, 4.4, 1.82, 1.5), groupe: 'camion', trainee: 0.8, roues: vl(0.78, 0.78, 1.394, 0.3315, 425, 300, 'av', 1.258), boites: [[.87, .31, 2.10, 0, .62, .08], [.63, .25, 1.15, 0, 1.18, .30]] },
+  }),
+  petit: auto({
+    id: 'petit', nom: 'Petit SUV urbain essence', court: 'Petit SUV', texte: 'Le plus court de tous, facile à garer et facile à charger sur un plateau. 160 ch sous le capot, cinq places. Livré avec le porte-voiture si tu n\'en as pas.', prix: 19000, coul: 0x8d867a, essieux: '4x2', cuve: 48,
+    carac: [['Moteur', '1.5 turbo essence'], ['Puissance', '160 ch'], ['Couple', '250 Nm'], ['Places', '5'], ['Sur la remorque', '1,5 t']],
+    mot: { type: 'essence', cv: 160, nm: 250, n0: 800, n1: 1700, n2: 4000, nmax: 6300 }, boite: [3.9, 2.4, 1.6, 1.18, .92, .76, .62], pont: 4.1, vmax: 54, freins: [2450, 1400], masses: { m0: 1390, c0: [0, 0.6, -0.211] },
+    e1: -1.3235, piv: 1.3435, lum: [.68, .88, -1.93], ech: [.50, .30, 2.05], pz: 0.05, attelage: [0, .43, 2.34], charge: 1.5,
+    hab: { c: .54, h: 0, s: .37, la: .66, sol: .34, toit: 1.48, ar: .77, ca: .58 },
+    spec: { m: 1390, com: [0, 0.6, -0.211], I: inertie(1390, 4.2, 1.76, 1.54), groupe: 'camion', trainee: 0.82, roues: vl(0.747, 0.747, 1.3235, 0.333, 405, 290, 'av', 1.3435), boites: [[.84, .32, 2.02, 0, .68, .04], [.61, .27, 1.05, 0, 1.24, .42]] },
+  }),
+  fourgon: auto({
+    id: 'fourgon', nom: 'Fourgon américain V8', court: 'Fourgon V8', texte: 'Un vieux fourgon de 1992 : V8 qui gronde, propulsion et beaucoup de place derrière. Il ne va pas vite, mais il tire fort. Livré avec le porte-voiture si tu n\'en as pas.', prix: 14500, coul: 0x101113, essieux: '4x2', cuve: 125, nb: 1,
+    carac: [['Moteur', 'V8 essence'], ['Puissance', '210 ch'], ['Couple', '420 Nm'], ['Places', '2'], ['Sur la remorque', '2,5 t']],
+    mot: { type: 'essence', cv: 210, nm: 420, n0: 600, n1: 1900, n2: 3000, nmax: 4600 }, boite: [3.06, 1.63, 1, .70], pont: 3.73, vmax: 44, freins: [3500, 2200], masses: { m0: 2250, c0: [0, 0.76, -0.239] },
+    e1: -1.876, piv: 1.384, lum: [.68, .98, -2.52], ech: [.62, .36, 2.52], pz: -1.05, attelage: [0, .43, 2.70], charge: 2.5,
+    hab: { c: .84, h: -1.02, s: .41, la: .84, sol: .60, toit: 1.94, zb: -1.95, yb: 1.42, ar: 0, fin: -.50, siege: 0x5a5f66, e: .09 },
+    spec: { m: 2250, com: [0, 0.76, -0.239], I: inertie(2250, 5.1, 2.0, 2.0), groupe: 'camion', trainee: 1.6, roues: vl(0.862, 0.862, 1.876, 0.3641, 560, 565, 'ar', 1.384), boites: [[.96, .36, 2.42, 0, .78, -.03], [.84, .42, 2.05, 0, 1.52, .18]] },
   }),
 });
 /* la remorque : elle n'appartient à aucun tracteur */

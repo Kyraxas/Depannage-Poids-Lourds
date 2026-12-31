@@ -20,7 +20,7 @@ function banquette(c) {
 }
 /* Toutes les places d'un véhicule : où s'assoit le corps, d'où l'on regarde, de quel côté on descend. */
 export function places(v) {
-  if (v.places) return v.places; if (v.voiture) { const { c, h, s, sol, ar, la } = v.f.hab, C = Math.cos(INC), N = Math.sin(INC), S = [[SIEGE, s, h, 1], ['place arrière gauche', -la * .60, ar, -1], ['place arrière droite', la * .60, ar, 1], ['place arrière du milieu', 0, ar, -1]]; return v.places = S.slice(0, v.f.nb ?? 4).map(([n, x, z, cote], i) => ({ i, n, inc: INC, p: [x, c - .02 - .865 * C, z - .865 * N], ry: 0, sol: SOL(c - .02 - sol - .02), th: 1.5, pli: false, oeil: [x, c + (i ? .72 : .70), z - (i ? .05 : .03)], cote, banc: null, c: 'voiture' })); }
+  if (v.places) return v.places; if (v.voiture) { const { c: cv, h, s, sol, ar, la, ca = cv } = v.f.hab, C = Math.cos(INC), N = Math.sin(INC), S = [[SIEGE, s, h, 1], ['place arrière gauche', -la * .60, ar, -1], ['place arrière droite', la * .60, ar, 1], ['place arrière du milieu', 0, ar, -1]]; return v.places = S.slice(0, v.f.nb ?? 4).map(([n, x, z, cote], i) => { const c = i ? ca : cv; return { i, n, inc: INC, p: [x, c - .02 - .865 * C, z - .865 * N], ry: 0, sol: SOL(c - .02 - sol - .02), th: 1.5, pli: false, oeil: [x, c + (i ? .72 : .70), z - (i ? .05 : .03)], cote, banc: null, c: 'voiture' }; }); }
   const o = v.poste, E = [-.8 + o[0], 2.2 + o[1], -4.2 + o[2]], c = cabine(v.f);
   return v.places = CABINES[c].map((q, i) => { const y = E[1] + q.cu - .865, z = E[2] + q.ba - .13; return { i, n: q.n, p: [q.x, y, z], ry: q.ry || 0, sol: E[1] + q.fl - y, th: q.th ?? 1.5, pli: !!q.pli, oeil: [q.x + (i ? 0 : -E[0] - q.x), i ? Math.min(y + 1.66, E[1] + .2) : E[1], i ? z - .10 : E[2]], cote: q.x < -.1 ? -1 : 1, banc: [0, E[1] + q.cu, E[2] + q.ba], c }; });
 }
@@ -28,6 +28,6 @@ export function places(v) {
 export function asseoir(v, gens, t = 0) {
   if (!gens.length && !v.gens?.size) return; const G = v.gens ||= new Map(), P = places(v);
   for (const [s, h] of G) if (!gens.some(g => g.s === s && g.c === h.c)) { v.G.remove(h.m.G); G.delete(s); v.frais = 4; }
-  for (const g of gens) { const q = P[g.s]; if (!q) continue; let h = G.get(g.s); if (!h) { const m = modeleHomme({ sol: q.sol, th: q.th, ec: q.ry ? .06 : .14 }); if (g.c) m.teinte(g.c); m.G.position.set(...q.p); m.G.rotation.set(q.inc || 0, q.ry, 0); v.G.add(m.G); G.set(g.s, h = { m, c: g.c }); v.frais = 4; } h.m.G.visible = !g.moi; h.m.maj(0, t, (g.y || 0) - q.ry, (g.x || 0) - (q.inc || 0)); }
+  for (const g of gens) { const q = P[g.s]; if (!q) continue; let h = G.get(g.s); if (!h) { const m = modeleHomme({ sol: q.sol, th: q.th, ec: q.ry ? .06 : .14 }, g.civil); if (g.c && !g.civil) m.teinte(g.c); m.G.position.set(...q.p); m.G.rotation.set(q.inc || 0, q.ry, 0); v.G.add(m.G); G.set(g.s, h = { m, c: g.c }); v.frais = 4; } h.m.G.visible = !g.moi; h.m.maj(0, t, (g.y || 0) - q.ry, (g.x || 0) - (q.inc || 0)); }
   const pli = gens.some(g => P[g.s]?.pli); if (pli && !v.banc) { v.banc = banquette(P[0].c); v.banc.position.set(...P.find(q => q.pli).banc); v.G.add(v.banc); } if (v.banc && v.banc.visible !== pli) { v.banc.visible = pli; v.frais = 4; }
 }

@@ -22,6 +22,18 @@ allégés, repeints, et leurs logos retirés.
   https://sketchfab.com/3d-models/scania-torpedo-266cadc667ee48f48b29f8c05140dedb
 - « Volkswagen VW Golf MK4 - Cycles », par Jay-Artist (Blend Swap 22152), licence CC BY 3.0 : la compacte 5 portes, sans les logos
 - « BMW X6 2014 M », par CVETKO (Blend Swap 86868), licence CC BY 3.0, marqué Fan Art : usage non commercial seulement. Le SUV coupé V8, sans les logos
+- « American pickup truck », par local.yany (Sketchfab) : le pick-up V8.
+  https://sketchfab.com/3d-models/american-pickup-truck-2a3afc6780614a819fb575fee959b3ab
+- « Mercedes-Benz C-Class Estate Free », par SLB (Sketchfab) : le break
+  6 cylindres, sans étoiles ni logos, volant passé à gauche, vitres refaites.
+  https://sketchfab.com/3d-models/mercedes-benz-c-class-estate-free-b108b6f2e9654481af1c02801a98228e
+- « Suv Car », par Futurealiti (Sketchfab) : le SUV compact, sans l'écusson.
+  https://sketchfab.com/3d-models/suv-car-a8cb5f05f13341af8b1cfc0958f88260
+- « MMC Generic Small SUV Car », par MMC Works (Sketchfab) : le petit SUV.
+  https://sketchfab.com/3d-models/mmc-generic-small-suv-car-5db696c6ed5d4bdc87905c1040fa072a
+- « Shvan '92 - Low poly model », par Daniel Zhabotinsky (Sketchfab) : le
+  fourgon V8, sans badges ni plaques, poste de conduite refait pour le jeu.
+  https://sketchfab.com/3d-models/shvan-92-low-poly-model-09d718c9cf72401b8534d265a06a803f
 - « Kalmar DRU450 », par Valery (Fab) : couronne et pignons de la grue.
 - « GAZelle Next », par Savelliy 07 (Sketchfab) : cabine et roues du
   plateau coulissant.
