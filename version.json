@@ -1,11 +1,10 @@
 {
- "numero": 52,
- "version": "1.18.0",
+ "numero": 53,
+ "version": "1.18.1",
  "date": "2027-01-01",
  "notes": [
-  "Nouveau camion : le torpédo V8 6x6 tout-terrain, surélevé, pneus à crampons, trois ponts moteurs, flèche de 24 t et panier de 15 t",
-  "Treuil avant de 15 t dans son pare-chocs : accroche-le à un arbre ou à un véhicule et enroule, même depuis le volant (Page haut, Page bas)",
-  "Il passe dans la boue et l'herbe là où les autres restent plantés"
+  "Torpédo 6x6 : le pare-buffle chromé d'origine est retiré, il ne reste que le noir",
+  "Torpédo 6x6 : le sabot sous le pare-chocs est dans le bon sens"
  ],
  "web": [
   {
@@ -50,8 +49,8 @@
   },
   {
    "nom": "baroudvue.js",
-   "sha256": "aa5bd53aa6afec8fd99d6482991cb5290092b3dea9e6a4214ca52b68aceadd06",
-   "taille": 20860
+   "sha256": "f2b034bbfbd9c7775b1b5d7524235b97da5c74639b4f2be08ad50f73cf589e9a",
+   "taille": 22422
   },
   {
    "nom": "batiments.js",
