@@ -1,10 +1,10 @@
 {
- "numero": 60,
- "version": "1.19.2",
+ "numero": 61,
+ "version": "1.19.3",
  "date": "2027-01-01",
  "notes": [
-  "Petits plateaux : vraie boîte de fourgon, 6 rapports et une marche arrière, au lieu de celle d'un poids lourd",
-  "Petits plateaux : moteur diesel léger, avec son bruit et son régime"
+  "Portes : elles ne remontent plus que si quelque chose est vraiment dessous, avec la vraie longueur de chaque véhicule",
+  "Construction : un petit véhicule ne bloque plus la place d'un grand camion"
  ],
  "web": [
   {
@@ -129,8 +129,8 @@
   },
   {
    "nom": "depot.js",
-   "sha256": "8ce352214cb35d8035487322a2e75eeb1fe988d52e229806909ed23b8213db97",
-   "taille": 38383
+   "sha256": "e48aceb0aa1b073db32ecaef398551ed94e0fb8c33a4919c583faa410a484920",
+   "taille": 39274
   },
   {
    "nom": "editeur.js",
