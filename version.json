@@ -1,11 +1,10 @@
 {
- "numero": 43,
- "version": "1.15.0",
+ "numero": 44,
+ "version": "1.15.1",
  "date": "2027-01-01",
  "notes": [
-  "Stock en vrai : pneus, huile, freins, jerricans, liquide et réservoirs se commandent, un camion les livre et tu les ranges à la main",
-  "Nouveau : rack de stockage à poser dans le hangar, et entrepôt pour six racks avec sa zone de livraison",
-  "Les fourgons et le coffre se rechargent depuis les racks, et l'entretien prend les pièces qui y sont"
+  "Nouveaux sons de moteur : de vrais enregistrements de camion et de diesel, qui suivent le régime et la charge",
+  "Vrai démarreur, air du frein de parc et turbo qui monte en régime"
  ],
  "web": [
   {
@@ -175,8 +174,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "8b3117789f5ce5046fdf3f392f6ae9655a68edcff13cf87755889e86eadeb445",
-   "taille": 21116
+   "sha256": "9a697ce4859348e30fd0ea62a672b72a6d6abcf6975e1f683d3db4e0b6630184",
+   "taille": 21221
   },
   {
    "nom": "interventions.js",
@@ -1214,6 +1213,101 @@
    "taille": 1922336
   },
   {
+   "nom": "m/mot_air.ogg",
+   "sha256": "d2b35733b9dd5f904d2d18290c6434d0aa2188ddc5f3da6aa4a90bfe4a64ec9d",
+   "taille": 11353
+  },
+  {
+   "nom": "m/mot_camion_1240.ogg",
+   "sha256": "10e57641138564de293187bac035ee88f64e3c5a211d14d15ec4f3a3de90f8d4",
+   "taille": 66300
+  },
+  {
+   "nom": "m/mot_camion_1440.ogg",
+   "sha256": "43118830644ab2fb8119f8a5d34f602dc2e5fe13aa4812707a5bdf8d3a7f69a2",
+   "taille": 48127
+  },
+  {
+   "nom": "m/mot_camion_1690.ogg",
+   "sha256": "69097730871fec9662fc1b078e77c099c2d6d029a3c706a936c1839312546aab",
+   "taille": 48122
+  },
+  {
+   "nom": "m/mot_camion_640.ogg",
+   "sha256": "6d166a4089a1da1a8aa45430d989eb1c86891a30fbe0852d115722b47645d7f6",
+   "taille": 58920
+  },
+  {
+   "nom": "m/mot_camion_900.ogg",
+   "sha256": "3f7a20f18819e6822d5acf06d0fc47c5b52830c2c7a7d4432415d263a5c688ad",
+   "taille": 78269
+  },
+  {
+   "nom": "m/mot_dem_camion.ogg",
+   "sha256": "572d1ab1bd3f5e541e66012773014f2977b5992a50c21771e2616b573de6ed78",
+   "taille": 27043
+  },
+  {
+   "nom": "m/mot_dem_diesel.ogg",
+   "sha256": "b8cce59c164a5cf96ba90d02a3fffa4a8f2c5104f06e04f005dcb6907ad9d895",
+   "taille": 26475
+  },
+  {
+   "nom": "m/mot_diesel_1500.ogg",
+   "sha256": "ee4efd11eb4cc116f76d553c0cefc9dc24071eebaf1e1132dfaf8fb1b9333636",
+   "taille": 40769
+  },
+  {
+   "nom": "m/mot_diesel_2280.ogg",
+   "sha256": "e261bb51ffe81e1f169ccdf32c29d03d2ad65cc06361ab8f98469176cc32dc79",
+   "taille": 42907
+  },
+  {
+   "nom": "m/mot_diesel_2760.ogg",
+   "sha256": "c33da366ebdd527ee2bc076e50af6873187ef781330866a6a812df5090577d74",
+   "taille": 47254
+  },
+  {
+   "nom": "m/mot_diesel_3240.ogg",
+   "sha256": "0709dd876112432bcdaae05b08d8a152a74a7a68249d5f8f8da2483f7ebdb65a",
+   "taille": 26112
+  },
+  {
+   "nom": "m/mot_diesel_850.ogg",
+   "sha256": "10beff048c60a6e82535c99d9ca358b1f2a8d30bc249a18d6fdf2947ce228df9",
+   "taille": 58788
+  },
+  {
+   "nom": "m/mot_essence_1400.ogg",
+   "sha256": "7f41148a23e3b8a2c0367900e06085fd94951a810ff552d74ff683684cff3bab",
+   "taille": 31139
+  },
+  {
+   "nom": "m/mot_essence_2200.ogg",
+   "sha256": "d24748467b2f8fe40c78037b46c17e7458206c161058bf0adba0fd5286b19945",
+   "taille": 33126
+  },
+  {
+   "nom": "m/mot_essence_3300.ogg",
+   "sha256": "6bf702aed48a638ce6072fcb322f82de3fabc5b1f7d8eb43fa6c6c73316686c2",
+   "taille": 33337
+  },
+  {
+   "nom": "m/mot_essence_4800.ogg",
+   "sha256": "0b5bfaaeb2009c0a78f262780f4a49145e38083b4fe210f26483816f2ebac635",
+   "taille": 35336
+  },
+  {
+   "nom": "m/mot_essence_6500.ogg",
+   "sha256": "630c74dde24bf3e11a95cd3d9fcf5267afb3474e52a90a84c841883853d3d0a8",
+   "taille": 33400
+  },
+  {
+   "nom": "m/mot_essence_800.ogg",
+   "sha256": "16948fdff1411c96646cce66cfd41fb0f534aebdffeddeb8240f894541887454",
+   "taille": 31628
+  },
+  {
    "nom": "m/props.bin",
    "sha256": "8dfc503ea50fa36801099c664897caaab00346bade750e650b418a60faca523b",
    "taille": 4876156
@@ -1950,8 +2044,8 @@
   },
   {
    "nom": "son.js",
-   "sha256": "4912decd47e6fadb2f034491aede4b11a223c7c404dbe35374c335500807b0eb",
-   "taille": 11777
+   "sha256": "02470b7d3066aa125f7f48620a334edc077f083006bc359335c17aba1ffb55ac",
+   "taille": 12295
   },
   {
    "nom": "stock.js",
