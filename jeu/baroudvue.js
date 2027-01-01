@@ -87,7 +87,7 @@ export function modeleBaroud(f, couleur, coulEquip) {
     maj(d, dt, t) {
       const g = d.g; tour.rotation.y = g.yaw; fl.rotation.x = -g.el; const L = d.longueur, e = (L - geo.base) / 2; s2.position.z = l1 + .28 + e; s3.position.z = L - .3; d.pieds.forEach((p, i) => pieds[i].maj(p, d.plaques)); pan.maj(d, dt);
       d.roues.forEach((r, i) => { const q = Rz[i]; q.g.position.set(r.x, r.y, r.z); q.g.rotation.y = r.br; q.spin.rotation.x = -r.rot; }); for (const { T, i: [a, b] } of ponts) { const y0 = d.roues[a].y, y1 = d.roues[b].y; T.position.y = (y0 + y1) / 2; T.rotation.z = Math.atan2(y1 - y0, 2.08); } tam.rotation.x -= (d.crochets[2]?.vt || 0) * dt / .115;
-      feuxT(M, d, t); const set = (m, v) => { M[m].emissiveIntensity = v; }; set('stop', ((d.frein > .05 || d.retenue > .15) && d.marche ? 7 : 0) + (d.feux ? 1.2 : .06)); set('recul', d.sens < 0 && d.marche ? 5 : 0); set('travail', d.travail ? 12 : .08); const q = t * 7.5; set('gyro', d.gyro ? (Math.sin(q) > .25 ? 13 : Math.sin(q * 2 + 1) > .7 ? 7 : .4) : .05);
+      feuxT(M, d, t); const set = (m, v) => { M[m].emissiveIntensity = v; }; set('stop', ((d.frein > .05 || d.retenue > .15) && d.marche ? 7 : 0) + (d.feux ? 1.2 : .06)); set('posR', d.feux ? 1.1 : .04); set('recul', d.sens < 0 && d.marche ? 5 : 0); set('travail', d.travail ? 12 : .08); const q = t * 7.5; set('gyro', d.gyro ? (Math.sin(q) > .25 ? 13 : Math.sin(q * 2 + 1) > .7 ? 7 : .4) : .05);
       cab.maj(d, dt); vol.userData.v.quaternion.setFromAxisAngle(COLONNE_T, (d.roues[0].br + d.roues[1].br) * 5); },
   };
 }

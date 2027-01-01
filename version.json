@@ -1,9 +1,10 @@
 {
- "numero": 54,
- "version": "1.18.2",
+ "numero": 55,
+ "version": "1.18.3",
  "date": "2027-01-01",
  "notes": [
-  "Torpédo 6x6 : les côtés du pare-chocs sont dans le bon sens, avec leur bande orange"
+  "Au freinage, seuls les vrais feux stop s'allument : plus le panier, les boutons ni les bandes rouges",
+  "Les petits feux rouges du panier s'allument avec les feux du camion"
  ],
  "web": [
   {
@@ -48,8 +49,8 @@
   },
   {
    "nom": "baroudvue.js",
-   "sha256": "1e7a0cbab3d936f9d0bd38e52b62a0f5a3fb97714cb6469cb55d803a4eb5a40f",
-   "taille": 22421
+   "sha256": "a56c118915b4787c97d5271e3f44f6793f6980fa97e88c96841433aa5574f526",
+   "taille": 22454
   },
   {
    "nom": "batiments.js",
@@ -58,13 +59,13 @@
   },
   {
    "nom": "bras.js",
-   "sha256": "6b2c883e1f0f13e22424f9d58f89a2d94d6ee0a9f0689b94db87c2822fa0e183",
+   "sha256": "1cc455c4bf3d5726e03b6a6e6ca32a896bb844628135b99e705253281b1e1b78",
    "taille": 21341
   },
   {
    "nom": "camion.js",
-   "sha256": "63861a03d9452947005309402e6ec6ff0bf10850260c802f2e5bf4ef6eb86537",
-   "taille": 40897
+   "sha256": "989fb345bca0d100ed3e02d58e964427dac9f0a16ec8f27199498174ef996e3f",
+   "taille": 40932
   },
   {
    "nom": "carriere.js",
@@ -88,8 +89,8 @@
   },
   {
    "nom": "colossevue.js",
-   "sha256": "9ff91c9812d66a671ae06cf7237aab0719cbc1a55cec7ab049c24204efd2074b",
-   "taille": 27287
+   "sha256": "a9a21952fbfe1270e52122b570e914de884a8f8eccbf1a436a3d3ffa37bdfc9c",
+   "taille": 27323
   },
   {
    "nom": "commandes.js",
@@ -168,8 +169,8 @@
   },
   {
    "nom": "flechefixe.js",
-   "sha256": "1f9b747be322a28830fc9abd0f59766f9e87f0c9d84096102ee064c5490ebf7d",
-   "taille": 33179
+   "sha256": "e31a8c453077e58c792b32dcee09b3267fbbee5c5150d61fc998f8a63e9316c3",
+   "taille": 33218
   },
   {
    "nom": "foret.js",
@@ -1918,8 +1919,8 @@
   },
   {
    "nom": "modeles.js",
-   "sha256": "e2fd6baa03d9a543272fba13c5a04362a94016d532e4060bb7f3677326635573",
-   "taille": 22277
+   "sha256": "8a0b2aa8d26b740018dfd604329b68cf35c4b6e6189238f5d224d6297ea632e0",
+   "taille": 22489
   },
   {
    "nom": "monde.js",
@@ -1963,13 +1964,13 @@
   },
   {
    "nom": "plateaugruevue.js",
-   "sha256": "5581500d15ec04c355b3d69f6755ed0204ac051d6e5815bf47009da0e8e22b3c",
-   "taille": 14272
+   "sha256": "39ea430d2b13d86babf1d3d0ce9fb60dacada552a414f0ff482a2bcf4c0388f7",
+   "taille": 14308
   },
   {
    "nom": "plateauvue.js",
-   "sha256": "78a39f1ec4241322f7af3ed6dbdafdfc1e86c8ed748e7d342ead961abe239143",
-   "taille": 24359
+   "sha256": "1a029166ddf9f5508aa032c61500b985d7491bc0c767de31a434b87b7d2ecdfc",
+   "taille": 24392
   },
   {
    "nom": "pneus.js",
@@ -1988,8 +1989,8 @@
   },
   {
    "nom": "porteautovue.js",
-   "sha256": "8230d040cec8e2bf6ccbd5aaab655e2e4ebeed2977ec5b13c7921a1bcfd18336",
-   "taille": 20047
+   "sha256": "f51ebe64b5d5f87a4978abd863d8432e9132d1a97722c001b90c4325a1144d47",
+   "taille": 20051
   },
   {
    "nom": "porteengins.js",
@@ -1998,8 +1999,8 @@
   },
   {
    "nom": "porteenginsvue.js",
-   "sha256": "5bf584fe7d288ac2f426650409ea3fc43f3f9ecdab2bbe3dc610ce4a1bf1e2f2",
-   "taille": 18493
+   "sha256": "26968655cfc5e4d0780f5872cc0bed6de05a4c65f92e26146c791a903e68a05a",
+   "taille": 18529
   },
   {
    "nom": "post.js",
@@ -2083,8 +2084,8 @@
   },
   {
    "nom": "torpedo.js",
-   "sha256": "eb2589da25fdcb979b7862be134d90f60e4b3ec2a159a4aa1e2f98a9f1b838b6",
-   "taille": 6641
+   "sha256": "0109449d5c6f4ce822178f83863a826db7edfe1b8d7d6f47aff99c8fbacc7e84",
+   "taille": 6697
   },
   {
    "nom": "trafic.js",
