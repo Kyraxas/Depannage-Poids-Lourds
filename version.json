@@ -1,10 +1,11 @@
 {
- "numero": 65,
- "version": "1.19.7",
+ "numero": 66,
+ "version": "1.20.0",
  "date": "2027-01-01",
  "notes": [
-  "Éditeur de carte : on déplace un véhicule même panier levé, flèche sortie ou stabilisateurs sortis",
-  "Éditeur de carte : seul un véhicule qui porte ou tire quelque chose est refusé"
+  "À plusieurs, tous les véhicules de l'hôte restent au dépôt : chacun les voit et peut prendre ceux qui sont libres",
+  "Ton ami entre dans ta partie : tes véhicules, ton argent, ton stock. Sa partie à lui ne change pas",
+  "Un véhicule laissé quelque part y reste, avec sa grue et sa remorque, et la sauvegarde de l'hôte garde le tout"
  ],
  "web": [
   {
@@ -149,8 +150,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "e0b09410f8599a99eab93c2b588846e05bf35d3ba103e4e6f753a91a04af9763",
-   "taille": 35433
+   "sha256": "1ec518222622a498c5299c8b1d0363a9e619b8b84ab79a4ee821a39f138b7a2e",
+   "taille": 42543
   },
   {
    "nom": "equipement.js",
@@ -199,8 +200,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "1612843e1a19f13183aacd3ed5085f554ccc6cdd1a4591bb0dc84674cb3660a2",
-   "taille": 213863
+   "sha256": "83b4dab158ba457d456880272b746e01218caca48ad799f242ac292fad83a674",
+   "taille": 225992
   },
   {
    "nom": "lanceur.html",
@@ -1914,8 +1915,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "eea01cbcec35466725b9ab17b42e0cbd0b8bdefeb9c01389aaedb0cf1fb8a449",
-   "taille": 35154
+   "sha256": "e853cb1d683b0cfbbc04eb9ef07b67c6b467469f7b1876d60e45c54cfa6e83bc",
+   "taille": 35695
   },
   {
    "nom": "modeles.js",
@@ -2024,7 +2025,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "95e9473bb747f625c049b9e7f5e46de0de0abbdda27f8cd4aee7bb88cecdade3",
+   "sha256": "46ef080809b845f15d921d230bdf2622c46aff6d751f3d94d7fd46b93b283bfa",
    "taille": 6894
   },
   {
