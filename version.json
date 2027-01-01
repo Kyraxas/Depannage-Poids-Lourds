@@ -1,10 +1,10 @@
 {
- "numero": 49,
- "version": "1.15.6",
+ "numero": 50,
+ "version": "1.16.0",
  "date": "2027-01-01",
  "notes": [
-  "Conduite : plus de micro-saccades en roulant, sur tous les véhicules",
-  "Fourgons : les feux arrière refaits, lisses et bien en place"
+  "Éditeur de carte, dans le menu Échap : enlève, déplace, tourne ou ajoute des cônes, des blocs en béton, des camions d'essai et des remorques",
+  "Tout enlever d'un coup, ou tout remettre comme au début"
  ],
  "web": [
   {
@@ -109,8 +109,8 @@
   },
   {
    "nom": "decor.js",
-   "sha256": "39de56363e9844dcd1c48cf870982cc6c8dce5b689ae81a0524f3ced326d82ee",
-   "taille": 47050
+   "sha256": "f2878e44ae34ee62c51041969a135bc7c356f0561d0c7c5e8f8dcdeea0dc92eb",
+   "taille": 47240
   },
   {
    "nom": "depannes.js",
@@ -128,6 +128,11 @@
    "taille": 38184
   },
   {
+   "nom": "editeur.js",
+   "sha256": "40c487ac9cd8365df87987064256298ead39380e075a2cf563676e63c78f4fbe",
+   "taille": 12557
+  },
+  {
    "nom": "engins.js",
    "sha256": "4ca122feb3b9033fb633d51f4bb590e9f09d90096a839884c94ce3bef7bae20b",
    "taille": 7986
@@ -139,8 +144,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "8ae14ed8cd1d072156b57c62ef213d90b7ea795d003886b07b0c5973a69f3c05",
-   "taille": 35134
+   "sha256": "be2ab15fc739fda875c74c15b34a38271b6c4a572555c643bf5d29c9183c4fea",
+   "taille": 35159
   },
   {
    "nom": "equipement.js",
@@ -179,8 +184,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "9a697ce4859348e30fd0ea62a672b72a6d6abcf6975e1f683d3db4e0b6630184",
-   "taille": 21221
+   "sha256": "5925a2e97d0db675b73e79e72c83177d3c08eefa49d6876b1d4748471f320540",
+   "taille": 21886
   },
   {
    "nom": "interventions.js",
@@ -189,8 +194,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "94e04b784c73820b86b62f1e0bee59ec6c3ed14ee4fd3c78b301642b7f45e8d5",
-   "taille": 204639
+   "sha256": "8f4ef568c5da11dacb4675d8c552cb998862cecb9c521e61a3d409949d40e643",
+   "taille": 207641
   },
   {
    "nom": "lanceur.html",
@@ -1904,8 +1909,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "df4afc024953660d24b6598ab29bd006220e1aebaa058c092f2050a0456eddfc",
-   "taille": 33015
+   "sha256": "3ecb583531cdc8a4bfc9f1ac7b6acceb53cb79e556df5b0e144c058748281c6a",
+   "taille": 34173
   },
   {
    "nom": "modeles.js",
@@ -1914,8 +1919,8 @@
   },
   {
    "nom": "monde.js",
-   "sha256": "6c14d197604df5d8a2b9b97542db1dc99ef5fb0abdbe110fdb14211b89bd1b6f",
-   "taille": 19520
+   "sha256": "609f2c0366b3888a26c04b01fc75cbafef7262d65f4dc99d4cb18b24e7728f95",
+   "taille": 19578
   },
   {
    "nom": "ombre.js",
