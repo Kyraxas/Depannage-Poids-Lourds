@@ -1,10 +1,10 @@
 {
- "numero": 68,
- "version": "1.21.1",
+ "numero": 69,
+ "version": "1.21.2",
  "date": "2027-01-01",
  "notes": [
-  "Direction : les véhicules tournent nettement plus en vitesse, et plus vite",
-  "Options : réglage Direction, Douce, Normale ou Vive"
+  "À plusieurs : la grue, les stabilisateurs et le panier bougent vraiment chez ton ami, même sur un véhicule qui était garé",
+  "Ton ami peut accrocher ton crochet à tous les véhicules du dépôt, pas seulement à ceux en panne"
  ],
  "web": [
   {
@@ -149,8 +149,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "2246049a9234408d873e5fde6481529d25f1f66675a336f64aa1899041b8e143",
-   "taille": 43399
+   "sha256": "eab117a98a615fa517258966c9ac2436e70e4c14ef8d61c7b019d325c87c5280",
+   "taille": 43837
   },
   {
    "nom": "equipement.js",
@@ -199,8 +199,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "66cdb519de6b6e6bab5249672055d39ed692c46b1c4c6b24e9ab21108bb99e59",
-   "taille": 230976
+   "sha256": "a1b4f62624f4a455841eae9e6c0448c99c0eb4c42352002f0ee207b4f2aa8f30",
+   "taille": 231385
   },
   {
    "nom": "lanceur.html",
@@ -2024,7 +2024,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "d70b6350f6f5206e8c9676064d7a6b336dde010dad081464cb11cf70c8733071",
+   "sha256": "e11d434c3d6e3f87784e4db9dd6f62ea421b0913752268242cfcc301d1335e1b",
    "taille": 6894
   },
   {
