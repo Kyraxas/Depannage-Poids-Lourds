@@ -99,6 +99,15 @@ export const FICHES = {
     e1: -4.335, piv: 3.1675, pont: 3.30, moteur: 1.16, freins: [26000, 21000],
     spec: { m: 31600, com: [0, 1.3, .65], I: [2.4e5, 2.45e5, 3.4e4], groupe: 'camion', trainee: 7.4, roues: essieux([-4.335], [2.48, 3.855], 5300, 5250), boites: null },
   },
+  /* gros pneus simples, trois ponts moteurs, tout relevé de 26 cm ; avant : le treuil du pare-chocs, d'où sort son câble */
+  baroud: {
+    id: 'baroud', jante: 0x1b1d20, nom: 'Torpédo V8 6x6 tout-terrain', court: 'Torpédo 6x6', texte: 'Surélevé, gros pneus à crampons et trois ponts moteurs : il va chercher les camions dans la boue et les ravins. Flèche de 24 t, panier de 15 t et un treuil de 15 t dans le pare-chocs avant pour se sortir tout seul.', prix: 228000, coul: 0xe2560c, grue: 0x17191d, essieux: '6x6', torpedo: true, dz: .28, pz: -2.77, ech: [1.0, 4.40, -1.32], fumee: 1, cuve: 700, tFl: '24 T', plaque: 'DP-666-TT', adh: 1.06, treuilAv: 15e3,
+    geo: { fixe: true, un: true, tour: [0, 2.30, 1.35], recul: 1, base: 4.38, sortie: 3.8, elMax: 50 * DEG, elMin: 10 * DEG, repos: 12 * DEG, poulie: .16, panier: [4.62, 2.15, 1.85], pieds: [[-1, 4.32, .80, 0], [1, 4.32, .80, 0]], course: .85, haut: .60, avant: [0, .99, -5.56] },
+    masses: { m0: 17800, c0: [0, 1.22, .12], mt: 1000, yt: 2.0, mb: 1600, mx: 850 }, fl: [.21, .27, 1.8], cap: capFixe(14, 24, 5, 8), capPan: pan(15, 4.4), treuil: 16e3, tPan: '15',
+    e1: -3.72, piv: 2.36, pont: 4.75, moteur: 1.16, freins: [22000, 22000],
+    spec: { m: 21250, com: [0, 1.4, .5], I: [1.25e5, 1.3e5, 2.6e4], groupe: 'camion', trainee: 7.8, cram: 1, roues: [[-3.72, 1, 3250], [1.60, 0, 3690], [3.12, 0, 3690]].flatMap(([z, dir, N]) => [-1.04, 1.04].map(x => ({ x, z, R: .66, N0: N * G, dir, mot: true, dbl: false, f: .14, Iw: 46 }))),
+      boites: [[1.05, .22, 3.9, 0, 1.12, .25], [1.22, 1.22, 1.08, 0, 2.78, -2.22], [1.16, .62, .86, 0, 1.64, -4.17], [1.25, .50, 2.65, 0, 1.55, 1.45], [1.18, .17, .16, 0, 1.0, -5.36]] },
+  },
   colosse: {
     id: 'colosse', jante: 0xc4c9cd, nom: 'Torpédo V8 8x4 plateau-grue', court: 'Torpédo plateau-grue', texte: 'Capot long, quatre essieux, un plancher de 7,5 m et une grosse grue noire repliée derrière la cabine. Il porte un tracteur routier entier, ou va poser une charge à plus de 12 m.', prix: 298000, coul: 0xf0b000, grue: 0x17191b, essieux: '8x4', torpedo: true, dz: -.6, pz: -3.65, ech: [1.0, 4.14, -2.20], fumee: 1, cuve: 800, charge: 16, plaque: 'DP-880-VG',
     carac: [['Moteur', 'V8, 650 ch'], ['Plancher', '7,5 m'], ['Charge utile', '16 t'], ['Grue', '18 t'], ['Portée', '12,9 m'], ['Treuil', '12 t']],

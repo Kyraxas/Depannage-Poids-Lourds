@@ -134,14 +134,14 @@ export class Camion extends Vehicule {
 
 export class Depanneuse extends Camion {
   constructor(monde, f, pos, cap = 0) {
-    super(monde, f, pos, cap); this.g.el = this.geo.repos; this.cap = 50; this.crochets = [new Crochet(monde, this, 0), new Crochet(monde, this, 1)]; const [hx, hy, hz] = f.fl;
+    super(monde, f, pos, cap); this.g.el = this.geo.repos; this.cap = 50; this.crochets = [0, 1, ...(this.geo.avant ? [2] : [])].map(i => new Crochet(monde, this, i)); const [hx, hy, hz] = f.fl;
     this.garde = 1; this.fl = [0, 1].map(() => monde.w.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setDensity(0).setFriction(.3).setCollisionGroups(monde.groupes('camion')), this.rb)); this.equilibre();
   }
   get longueur() { return this.geo.base + this.g.ext * this.geo.sortie; }
   /* repère de la flèche : axe, pied et tête, dans le repère du camion */
   axe() { const { yaw, el } = this.g, s = Math.sin(yaw), c = Math.cos(yaw); return [s * Math.cos(el), Math.sin(el), c * Math.cos(el)]; }
   pivot() { const { yaw } = this.g, t = this.geo.tour; return [t[0] - Math.sin(yaw) * this.geo.recul, t[1], t[2] - Math.cos(yaw) * this.geo.recul]; }
-  tete(i) { const p = this.pivot(), a = this.axe(), L = this.longueur, y = this.g.yaw, s = (i ? 1 : -1) * this.geo.poulie; /* le câble sort par le bec du réa : 14 cm devant son axe, 25 cm plus bas */ const l = L + .04; return [p[0] + a[0] * l + Math.cos(y) * s + Math.sin(y) * .137, p[1] + a[1] * l - .23, p[2] + a[2] * l - Math.sin(y) * s + Math.cos(y) * .137]; }
+  tete(i) { if (i === 2) return this.geo.avant; const p = this.pivot(), a = this.axe(), L = this.longueur, y = this.g.yaw, s = (i ? 1 : -1) * this.geo.poulie; /* le câble sort par le bec du réa : 14 cm devant son axe, 25 cm plus bas */ const l = L + .04; return [p[0] + a[0] * l + Math.cos(y) * s + Math.sin(y) * .137, p[1] + a[1] * l - .23, p[2] + a[2] * l - Math.sin(y) * s + Math.cos(y) * .137]; }
   rayonGrue() { return this.longueur * Math.cos(this.g.el) - this.geo.recul; }
   /* jusqu'où la flèche peut être levée sur la route : avec un camion au panier, le bras reste haut */
   get elRoute() { const g = this.geo; return !this.panSorti ? g.repos + 1.2 * DEG : g.un ? this.elDe(1.36) : g.dessus + 8 * DEG; }
@@ -157,7 +157,7 @@ export class Depanneuse extends Camion {
   }
   equipement(dt) {
     const c = this.cmd, g = this.g, on = this.pdf && this.marche, vit = on ? .55 + .45 * lisse(600, 1000, this.regime) : 0, T = this.crochets.map(h => h.cable.T / G / 1000); let bouge = 0;
-    this.cap = this.f.cap(g.ext, g.el); this.charge_ = T[0] + T[1]; this.pct = this.charge_ / this.cap; const plein = this.pct > 1, deux = this.crochets.some(h => h.etat === 'libre' && h.cable.L < .7), pose = !this.range();
+    this.cap = this.f.cap(g.ext, g.el); this.charge_ = T[0] + T[1]; this.pct = this.charge_ / this.cap; const plein = this.pct > 1, pose = !this.range();
     if (this.rangement) this.ranger(c); let rot = c.rot, lev = c.lever, tel = c.tele; const un = this.geo.un; let noteP = ''; if (un && c.ph) lev = clamp(lev + c.ph * .45, -1, 1); if (un) { if (lev < 0 && (this.garde < .09 || this.pan.h < .41)) lev = 0; if (lev > 0 && (this.sousEssieu || this.rotule && (this.pcp > 1 || this.pan.h > 1.39))) { lev = 0; if (this.sousEssieu) noteP = 'Le panier touche le camion : verrouille-le d\'abord.'; } } if (plein) { lev = Math.max(0, lev); tel = Math.min(0, tel); rot *= .35; } if (g.el < this.geo.repos + 2.5 * DEG && g.ext < .02 && Math.abs(Math.sin(g.yaw / 2)) < .02 && !(lev > 0) && !this.rangement) rot = 0; if (this.geo.fixe) rot = 0; this.bloque = c.rot && !rot ? this.geo.fixe ? 'Flèche fixe : c\'est le camion qui se place dans l\'axe.' : 'Lève un peu la flèche avant de tourner.' : plein && (c.lever < 0 || c.tele > 0 || c.t[0] > 0 || c.t[1] > 0) ? 'Limiteur de charge : ce mouvement est coupé.' : '';
     // au-dessus de la cabine, la flèche ne descend pas trop bas
     const y = ((g.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI, ay = Math.abs(y), bas = un ? this.elDe(.40) : this.geo.fixe ? this.geo.elMin : this.panSorti && ay < 42 * DEG ? this.geo.dessus : ay > 128 * DEG ? 31 * DEG : ay < 24 * DEG ? this.geo.repos : ay < 40 * DEG || ay > 112 * DEG ? 8 * DEG : this.geo.elMin; if (g.el < bas + .001 && lev < 0) lev = 0; const loin = Math.sign(rot) * Math.sign(y), pres = (a, e, sens) => loin === sens && g.el < e * DEG && (sens > 0 ? ay > (a - 5) * DEG && ay < (a + 4) * DEG : ay < (a + 5) * DEG && ay > (a - 4) * DEG); if (rot && (pres(128, 31, 1) || pres(112, 8, 1))) { rot = 0; this.bloque = 'Lève la flèche pour passer au-dessus de la cabine.'; } if (rot && (pres(24, 17, -1) || pres(40, 8, -1))) { rot = 0; this.bloque = 'Lève la flèche pour revenir au-dessus de l\'arrière.'; } if (rot && !un && this.panSorti && loin === -1 && ay < 47 * DEG && ay > 40 * DEG && g.el < this.geo.dessus) { rot = 0; this.bloque = 'Lève la flèche : le bras du panier est dessous.'; } if (noteP && !this.bloque) this.bloque = noteP;
@@ -165,13 +165,18 @@ export class Depanneuse extends Camion {
     if (g.vy || g.ve || g.vx) { g.yaw += g.vy * dt; g.el = clamp(g.el + g.ve * dt, Math.min(bas, g.el), this.geo.elMax); g.ext = clamp(g.ext + g.vx * dt, 0, 1); if (g.el === bas || g.el === this.geo.elMax) g.ve = 0; if (!g.ext || g.ext === 1) g.vx = 0; if (g.el < bas) g.el = Math.min(bas, g.el + 5 * DEG * dt); }
     this.equilibre(); bouge = Math.max(Math.abs(g.vy) / (9 * DEG), Math.abs(g.ve) / (4 * DEG), Math.abs(g.vx) * this.geo.sortie / .26);
     this.crochets.forEach((h, i) => {
-      const w = h.cable; w.a = this.tete(i); let t = c.t[i]; if (h.etat === 'range') { h.vt = 0; if (pose && this.pdf) h.libere(); else return; } if (h.etat === 'main') { h.vt = 0; return; }
+      if (i === 2) return this.treuilAvant(h, dt); const w = h.cable; w.a = this.tete(i); let t = c.t[i]; if (h.etat === 'range') { h.vt = 0; if (pose && this.pdf) h.libere(); else return; } if (h.etat === 'main') { h.vt = 0; return; }
       if (t > 0 && (plein || w.T > this.f.treuil * G || (h.etat === 'libre' && w.L < .55) || (h.etat === 'pris' && w.d < 1))) t = 0; if (plein && h.vt > 0) h.vt = 0; if (t < 0 && w.L > w.d + 1.6 && h.etat === 'libre') t = 0;
       h.vt = vers(h.vt || 0, t * (c.vite ? .6 : .22) * vit, dt * .6); if (h.vt) { w.L = clamp(w.L - h.vt * dt, .5, 60); bouge = Math.max(bouge, Math.abs(h.vt) / .3); } if (w.T > this.f.treuil * 1.045 * G) w.L += dt * .5; // le frein de treuil patine
       if (h.etat === 'libre' && !pose && w.L < .9 && !t) { h.etat = 'range'; h.cache(true); w.actif = false; }
     });
     bouge = Math.max(bouge, this.majPieds(dt, vit, on), this.majPanier(dt, vit));
     this.hyd += ((on ? clamp(bouge, 0, 1) : 0) - this.hyd) * Math.min(1, dt * 6);
+  }
+  /* le treuil du pare-chocs : il marche moteur tournant, sans prise de force, même au volant */
+  treuilAvant(h, dt) {
+    const w = h.cable, c = this.cmd, F = this.f.treuilAv * G; w.a = this.geo.avant; if (h.etat === 'range' || h.etat === 'main') { h.vt = 0; if (h.etat === 'range') w.L = .10; return; } const p = h.etat === 'pris'; let t = this.marche ? c.t[2] || 0 : 0; if (t > 0 && (w.T > F || w.L < (p ? 1.1 : .36)) || t < 0 && !p && w.L > w.d + 1.6) t = 0;
+    h.vt = vers(h.vt || 0, t * (c.vite ? .55 : .24), dt * .7); if (h.vt) { /* du mou à reprendre : il l'avale vite */ w.L = clamp(w.L - h.vt * (h.vt > 0 && w.L > w.d + .1 ? 3 : 1) * dt, .35, 45); } if (w.T > F * 1.05) w.L += dt * .5; if (!p && w.L < .37 && c.t[2] > 0) { h.etat = 'range'; h.cache(true); w.actif = false; h.vt = 0; }
   }
   /* Rangement automatique : crochets remontés, flèche rentrée, ramenée dans l'axe, puis couchée. */
   ranger(c) {

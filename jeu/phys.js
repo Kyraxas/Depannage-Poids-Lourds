@@ -83,7 +83,7 @@ export class Vehicule extends Corps {
       const o = this.point([r.x, H, r.z], r.P), a = r.ap; r.couple ||= 0;
       let h = up[1] > .25 ? M.rayon(o, dn, H + r.f + .02) : null, pl = null;
       for (const p of M.plans) if (p.A !== this && p.on) { const t = p.coupe(o, dn, h ? h.d : H + r.f + .02); if (t !== null) { h = { d: t, n: { x: p.Y[0], y: p.Y[1], z: p.Y[2] }, fixe: true }; pl = p; } }
-      /* dans la boue, la roue s'enfonce : le sol est plus bas qu'il n'en a l'air */ const so = h && !pl ? M.matiere(o[0] + dn.x * h.d, o[2] + dn.z * h.d, h.fixe) : null; if (so?.enf) h.d += so.enf * Math.min(1, r.R * 1.6);
+      /* dans la boue, la roue s'enfonce : le sol est plus bas qu'il n'en a l'air */ const so = h && !pl ? this.crampe(M.matiere(o[0] + dn.x * h.d, o[2] + dn.z * h.d, h.fixe)) : null; if (so?.enf) h.d += so.enf * Math.min(1, r.R * 1.6);
       if (pl !== r.plan) { r.plan = pl; a.a = a.b = 0; } r.A = pl && !pl.A.hors ? pl.A : null;
       if (!h || H - h.d + r.f <= 0) { r.plan = r.A = null; a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, this.tire && this.essieu && Math.abs(r.z - (this.arr ? this.essieuAr : this.essieu)[2]) < .3 ? r.R : r.R - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
       const yg = H - h.d, x = r.comp = yg + r.f; r.y = yg + r.R; a.touche = true; const n = r.N; n[0] = h.n.x; n[1] = h.n.y; n[2] = h.n.z;
@@ -119,6 +119,8 @@ export class Vehicule extends Corps {
     }
   }
   apres(dt) { for (const r of this.roues) r.rot += r.om * dt; }
+  /* des pneus à crampons mordent la terre, l'herbe et la neige, et s'enfoncent moins dans la boue */
+  crampe(m) { if (!this.s.cram || !(m.mou || m.enf)) return m; const k = this.cr_ ||= new Map(); if (!k.has(m)) k.set(m, { ...m, mu: Math.min(.88, m.mu * 1.4), crr: m.crr * (m.enf ? .34 : .6), ...(m.enf ? { enf: m.enf * .45 } : null) }); return k.get(m); }
   /* charge sur chaque roue, en kg */
   poids(r) { return r.ap.n / PAS / G; }
 }
@@ -176,6 +178,8 @@ export class Cable {
   apres(dt) { const T = this.actif ? this.lam / dt : 0; this.T += (T - this.T) * .06; }
 }
 
+/* un arbre, pour le treuil avant : un point d'ancrage qui ne bouge pas */
+export const ARBRE = { ancres: [], v: [0, 0, 0], point: l => [...l], K: () => 0, vit: () => 0, pousse() { } };
 /* couple pur autour d'un axe : résistance et impulsion */
 const tourne = (c, n) => { const J = c.J; return n[0] * (J[0] * n[0] + J[1] * n[1] + J[2] * n[2]) + n[1] * (J[3] * n[0] + J[4] * n[1] + J[5] * n[2]) + n[2] * (J[6] * n[0] + J[7] * n[1] + J[8] * n[2]); };
 const vrille = (c, n, k) => { const J = c.J, w = c.w; w[0] += (J[0] * n[0] + J[1] * n[1] + J[2] * n[2]) * k; w[1] += (J[3] * n[0] + J[4] * n[1] + J[5] * n[2]) * k; w[2] += (J[6] * n[0] + J[7] * n[1] + J[8] * n[2]) * k; };

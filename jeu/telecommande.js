@@ -173,7 +173,7 @@ export const TELES = {
   lourd: { fait: touches, tor: true, nom: 'Boîtier de grand plateau', court: 'huit touches', titre: 'GRAND PLATEAU', coque: 'coqueJ', fond: '#17191b', encre: '#f2f3f1', touche: '#e9ebea', signe: '#17191b', L: [['PLANCHER', 'tele', B_, H_], ['BASCULE', 'lever', H_, B_], ['TREUIL', 't0', H_, B_], ['LUMIÈRES', 'gyro', 'GYRO', 'PHARE', null, ['gyro', 'travail']]] },
   neuf: { fait: manettes, nom: 'Boîtier de grue à neuf manettes', court: 'neuf manettes', coque: 'coqueJ', fond: '#1b1e21', encre: '#f2f3f1', L: [['GRUE', [['ROTATION', 'b0'], ['BRAS', 'b1'], ['FLÉCHETTE', 'b2'], ['SORTIE', 'b3'], ['CÂBLE', 'b4']], '#f0b400'], ['PIEDS', [['AVANT G', 'p0'], ['AVANT D', 'p1'], ['ARR. G', 'p2'], ['ARR. D', 'p3']], '#1a4f9c']], I: [['PHARES', 'travail'], ['GYRO', 'gyro']] },
 };
-const POUR = { rotator: ['manches'], fixe: ['sept'], secours: ['septN'], fixe6: ['six'], court: ['dix'], plateau: ['trois'], alu: ['quatre'], bras: ['trois', 'grue', 'grue'], porte: ['rampes'], torpedo: ['rampes'], titan: ['manches'], colosse: ['lourd', 'neuf', 'neuf'], auto: ['auto'] };
+const POUR = { rotator: ['manches'], fixe: ['sept'], secours: ['septN'], fixe6: ['six'], baroud: ['septN'], court: ['dix'], plateau: ['trois'], alu: ['quatre'], bras: ['trois', 'grue', 'grue'], porte: ['rampes'], torpedo: ['rampes'], titan: ['manches'], colosse: ['lourd', 'neuf', 'neuf'], auto: ['auto'] };
 /* la télécommande d'un camion, sur ce panneau */
 /* le porte-voiture a son boîtier à lui, quelle que soit la voiture */
 export const idT = d => d.porteAuto ? 'auto' : d.f.id;

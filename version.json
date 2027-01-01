@@ -1,11 +1,11 @@
 {
- "numero": 51,
- "version": "1.17.0",
+ "numero": 52,
+ "version": "1.18.0",
  "date": "2027-01-01",
  "notes": [
-  "Éditeur de carte : on déplace aussi les bâtiments déjà posés, avec leurs racks, et les véhicules de la société",
-  "Conteneurs, piles de pneus et lampadaires : on les déplace ou on les enlève ; les conteneurs s'empilent",
-  "Les piles de pneus ont de vrais pneus"
+  "Nouveau camion : le torpédo V8 6x6 tout-terrain, surélevé, pneus à crampons, trois ponts moteurs, flèche de 24 t et panier de 15 t",
+  "Treuil avant de 15 t dans son pare-chocs : accroche-le à un arbre ou à un véhicule et enroule, même depuis le volant (Page haut, Page bas)",
+  "Il passe dans la boue et l'herbe là où les autres restent plantés"
  ],
  "web": [
   {
@@ -49,6 +49,11 @@
    "taille": 22724
   },
   {
+   "nom": "baroudvue.js",
+   "sha256": "aa5bd53aa6afec8fd99d6482991cb5290092b3dea9e6a4214ca52b68aceadd06",
+   "taille": 20860
+  },
+  {
    "nom": "batiments.js",
    "sha256": "922e26dcc87bfc24418b4cd6cf5356ff31b273d03fb9c3b7c10df8c801cd8786",
    "taille": 39361
@@ -90,8 +95,8 @@
   },
   {
    "nom": "commandes.js",
-   "sha256": "72b55e2109d8ec16e337b33961f594729ddad74682e103eff1af3d7f505c9090",
-   "taille": 6351
+   "sha256": "528c8b9d6c969d039db4e3b9b54bd8d5d6bda7cba109df0d2d9c80b6937d1049",
+   "taille": 6456
   },
   {
    "nom": "cond6.woff2",
@@ -120,8 +125,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "34e53b199b6f060ff99e3831dcabb5f4b05652701e30d400bd1a71ac13f5a30e",
-   "taille": 36559
+   "sha256": "38a17812329991fc6256758fb52a5c4cebb8d84425375b154d88b16f0e5bb6ae",
+   "taille": 37391
   },
   {
    "nom": "depot.js",
@@ -145,8 +150,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "3a322254ac11cdd306103631dc4b3824dabf5a48b1d6178d5e5642baa11e1c05",
-   "taille": 35184
+   "sha256": "e0b09410f8599a99eab93c2b588846e05bf35d3ba103e4e6f753a91a04af9763",
+   "taille": 35433
   },
   {
    "nom": "equipement.js",
@@ -165,8 +170,8 @@
   },
   {
    "nom": "flechefixe.js",
-   "sha256": "fae8126d4c407f2212ed7c059b61e6189d44e55176e0b1bd659971c77e66ad35",
-   "taille": 33158
+   "sha256": "1f9b747be322a28830fc9abd0f59766f9e87f0c9d84096102ee064c5490ebf7d",
+   "taille": 33179
   },
   {
    "nom": "foret.js",
@@ -195,8 +200,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "726333a175df23a9bb68a9eaed0af4f63b719074c1e090d708abe00bfa0a4e3e",
-   "taille": 208279
+   "sha256": "044cee7fde2f42d1ec75feb6d7305452194ca41ca169d353191b4a48be9cd390",
+   "taille": 210763
   },
   {
    "nom": "lanceur.html",
@@ -1945,8 +1950,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "88d2b4a26af1e5e93a98ac7d79af4e486bd165be2f1fd0fb0ae73490758166ec",
-   "taille": 22523
+   "sha256": "55bf3ed57a4ccd86e63e5cac273c122ab2dc5d0ee5f5bf1357edfe9bc1857dbf",
+   "taille": 23082
   },
   {
    "nom": "plateau.js",
@@ -2020,7 +2025,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "8aca1edf1b02e932474ec3bcc72bda21ff4f0fd94ff94e3de42be985b5ac2724",
+   "sha256": "95e9473bb747f625c049b9e7f5e46de0de0abbdda27f8cd4aee7bb88cecdade3",
    "taille": 6894
   },
   {
@@ -2045,8 +2050,8 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "97d644c51600d98d7794c566394474ed149a83d428c713c216a30d36bae045f5",
-   "taille": 8811
+   "sha256": "53c6dd2ff31d69ee05ac2c5c5bc419e9a8487f3fdea249999714fdcc791bed2a",
+   "taille": 9146
   },
   {
    "nom": "sites.js",
@@ -2070,8 +2075,8 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "f1dc6d49a30023e10322f011e74300586c0f8209e48b7de09a2c83da2796ec7e",
-   "taille": 37557
+   "sha256": "b8fbd410520d45c3766a13ff0ac50546acf530264d638fd0f347db4b2de07e12",
+   "taille": 37576
   },
   {
    "nom": "three.module.min.js",
@@ -2090,8 +2095,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "cbbfe3cfde39e3046c97ea7a8ca7ea6d9e93fd3b3b51bf401ef0d04b508894c7",
-   "taille": 28498
+   "sha256": "22895f99fcc60de99bbf9f35375276ec55b203cf51f69b11942f499ca798fff3",
+   "taille": 30191
   },
   {
    "nom": "voitures.js",
