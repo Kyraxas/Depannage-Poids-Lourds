@@ -1,10 +1,9 @@
 {
- "numero": 61,
- "version": "1.19.3",
+ "numero": 62,
+ "version": "1.19.4",
  "date": "2027-01-01",
  "notes": [
-  "Portes : elles ne remontent plus que si quelque chose est vraiment dessous, avec la vraie longueur de chaque véhicule",
-  "Construction : un petit véhicule ne bloque plus la place d'un grand camion"
+  "Voitures et fourgons : la caméra de recul montre la boule d'attelage, et la remorque une fois attelée"
  ],
  "web": [
   {
@@ -199,8 +198,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "0270a9193c0a1f572da930bb41e124d4149a83454017862313e05a0a3da4229c",
-   "taille": 213228
+   "sha256": "f440841c0e423c8c05a89348cec2229e44d564e99ac168c81e9a1579fe7c4129",
+   "taille": 213308
   },
   {
    "nom": "lanceur.html",
