@@ -9,7 +9,7 @@ const surPlateau = (b, s) => { const d = [b.p[0] - s.p[0], b.p[1] - s.p[1], b.p[
 /* Chaque étape : ce qu'il faut faire, le conseil, la cible et le test. c : le véhicule du client, j : le jeu, m : la mission */
 export const ETAPES = {
   aller: { t: 'Va sur place', a: () => 'Suis la flèche du plan.', ou: (m, c) => c.p, ok: (m, c, j) => j.tous().some(p => hd(p, c.p) < 30) },
-  prendre: { t: 'Prends-le au panier par l\'essieu avant', a: () => `Recule face à lui, télécommande (${touche('tele')}), panneau 3, puis ${touche('verrou')} pour verrouiller.`, ou: (m, c) => c.p, ok: (m, c) => c.tire },
+  prendre: { t: 'Prends-le au panier par l\'essieu avant', a: () => `Recule face à lui, télécommande (${touche('tele')}), panneau 3, puis ${touche('verrou')} pour verrouiller. Avec une grue rotative, lève-la d'abord.`, ou: (m, c) => c.p, ok: (m, c) => c.tire },
   air: { t: 'Branche l\'air et les feux', a: () => `À pied près du panier : ${touche('agir')}. Lève aussi le panier avant de rouler.`, ou: (m, c) => c.p, ok: (m, c) => c.airOK, retour: (m, c) => !c.tire && 'prendre' },
   sortir: { t: 'Sors-le du fossé jusqu\'à la route', a: () => `Accroche un crochet au châssis et treuille doucement.`, ou: (m, c) => c.p, ok: (m, c) => c.tire || Math.abs(distRoute(c.p[0], c.p[2])) < 5.8 && c.R[4] > .97 },
   relever: { t: 'Remets-le sur ses roues', a: () => 'Accroche les élingues du haut, sors les bêches ou les pieds, puis lève en douceur.', ou: (m, c) => c.p, ok: (m, c, j) => c.R[4] > .965 && vl(c.v) < .15 && !j.accroche(c) },

@@ -29,8 +29,12 @@ On peut aussi partir dans le même camion. À pied, près de la porte passager, 
 - **La grue :** flèche de 5,7 à 12,3 m, rotation complète, angle jusqu'à 66°, 50 t rentrée et 5,9 à 12,5 t sortie, limiteur de charge. Sans calage, le camion bascule pour de vrai.
 - **Les treuils :** deux câbles de 60 m tirant 22,5 t. À pied, tu prends le crochet et tu vas l'accrocher où tu veux.
 - **Les stabilisateurs :** réglables un par un ou calage automatique, charge affichée sur chaque patin, plaques pour les sols mous.
-- **Le panier :** 22,5 t rentré, 5,6 t sorti. Sans l'air branché, les roues du camion remorqué restent bloquées.
+- **Le panier :** un vrai bras complet, avec son coude, sa jambe et son pied qui se déplie. Sur les flèches fixes, le bras et la flèche ne font qu'une pièce : lever la flèche lève le camion. Sur les deux rotatives, le bras est articulé derrière la tourelle et la grue passe au-dessus : il faut la lever avant de déplier. Les roues avant se posent dans deux paniers qui s'écartent à la largeur du camion, avec une sangle par-dessus. 22,5 t rentré, 5,6 t sorti. Sans l'air branché, les roues du camion remorqué restent bloquées.
 - **Le temps :** sec, pluie ou neige, de jour, le soir ou la nuit. L'adhérence change.
+
+![Flèche fixe : bras et flèche d'une seule pièce](images/panier_fixe.jpg)
+
+![Rotative : la grue passe au-dessus du bras](images/panier_rotatif.jpg)
 
 ![Vue de la cabine](images/cabine.jpg)
 
@@ -79,7 +83,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Ave
 ## Pour modifier le jeu
 
 - `jeu/phys.js` : le moteur physique. `jeu/depanneuse.js` : la dépanneuse et les camions à dépanner. `jeu/monde.js` : le terrain.
-- `jeu/vehicules.js` : la fiche de chaque camion. `jeu/camion.js`, `jeu/flechefixe.js`, `jeu/equipement.js`, `jeu/modeles.js` : les camions, les stabilisateurs, les vérins et le panier. `jeu/homme.js`, `jeu/telecommande.js` : l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
+- `jeu/vehicules.js` : la fiche de chaque camion. `jeu/camion.js`, `jeu/bras.js`, `jeu/flechefixe.js`, `jeu/equipement.js`, `jeu/modeles.js` : les camions, les stabilisateurs, les vérins et le panier. `jeu/homme.js`, `jeu/telecommande.js` : l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
 - `jeu/depot.js`, `jeu/batiments.js`, `jeu/props.js` : le dépôt et ses constructions. `jeu/carriere.js`, `jeu/gestion.js`, `jeu/parc.js` : l'argent, les interventions, la fourrière et les employés.
 - `lanceur.go` et `fenetre_windows.go` : le launcher Windows et ses mises à jour.
 - `python3 outils/publier.py 0.4 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.

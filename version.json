@@ -1,13 +1,13 @@
 {
- "numero": 37,
- "version": "1.10.0",
+ "numero": 38,
+ "version": "1.11.0",
  "date": "2027-01-01",
  "notes": [
-  "Nouveau camion : le torpédo V8 8x4 plateau-grue, avec sa grosse grue noire repliée derrière la cabine et son plancher de 7,5 m qui descend jusqu'au sol.",
-  "Il porte un tracteur routier, un porteur ou une chargeuse entiers, sanglés par les roues, et il fait les missions de transport et d'épave.",
-  "Quatre pieds, treuil de 12 t, grue de 18 t avec plus de 12 m de portée, et deux télécommandes rien qu'à lui.",
-  "Corrigé : un camion aux freins bloqués, accroché au treuil, peut maintenant redescendre du plateau ou du porte-engins.",
-  "À plusieurs, tout le monde doit avoir cette version."
+  "Le panier est refait entièrement comme sur les vrais camions : un bras complet avec son coude, sa jambe et son pied, sur les six dépanneuses.",
+  "Flèches fixes : le bras et la flèche sont d'une seule pièce. Lever la flèche lève le panier, et la rallonge noire sort pour lever au câble.",
+  "Rotatives : la grue passe au-dessus du bras. Il faut la lever avant de pouvoir déplier le panier.",
+  "Les roues se posent dans des paniers qui s'écartent à la largeur du camion, avec une sangle par-dessus.",
+  "Tes parties d'avant sont reprises. En multijoueur, tout le monde doit avoir cette version."
  ],
  "web": [
   {
@@ -36,9 +36,14 @@
    "taille": 35391
   },
   {
+   "nom": "bras.js",
+   "sha256": "a7190214fd74c321d3b7304c0d8a480df7baf3c77d734ac5607293ca5e544686",
+   "taille": 19371
+  },
+  {
    "nom": "camion.js",
-   "sha256": "e4f43d99ce1d358978543e6f782e05c37c14998e50d9f1d55e8b8867f8befce1",
-   "taille": 35695
+   "sha256": "4b11ee7e9e28ec50945065805b00b123a606905a05145660e3298dca66cf29a1",
+   "taille": 35662
   },
   {
    "nom": "carriere.js",
@@ -47,7 +52,7 @@
   },
   {
    "nom": "clients.js",
-   "sha256": "8afb17e9ff5d31f5ef068beac7da73044612f79d469c045f297b057231289685",
+   "sha256": "397e3b274f8070bde52b493fb467d3c6afc77b63ecfbc846135f3fd54e3d0925",
    "taille": 3228
   },
   {
@@ -87,8 +92,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "2cd418e828dc2c3f56994d1b0bf1040d06fb901be780f42d4f5440c7c47f260d",
-   "taille": 27679
+   "sha256": "d85090689d121399c1c4f7942ed5661ea39da2bf341fc323f256be9938369967",
+   "taille": 32037
   },
   {
    "nom": "depot.js",
@@ -107,8 +112,8 @@
   },
   {
    "nom": "equipement.js",
-   "sha256": "caef2b3e38243dd7c4a3f013e5c6d5373d645d2c91095d2b01bbb324ac380752",
-   "taille": 24801
+   "sha256": "b0a60045c2a7c66a169ac61e4260dc33aedd68aefcd09d27cc1918e7ebdee9cf",
+   "taille": 12727
   },
   {
    "nom": "fige.js",
@@ -117,8 +122,8 @@
   },
   {
    "nom": "flechefixe.js",
-   "sha256": "ba68a5f813246c9f7dc88054713861d2253930f5ce9a4907f74e6a735ea2acbf",
-   "taille": 33414
+   "sha256": "fae8126d4c407f2212ed7c059b61e6189d44e55176e0b1bd659971c77e66ad35",
+   "taille": 33158
   },
   {
    "nom": "foret.js",
@@ -137,18 +142,18 @@
   },
   {
    "nom": "index.html",
-   "sha256": "22539c54936d56e8d37635b91f3488f506f8a737913b5d9a6c357dd1c8cb91e0",
-   "taille": 20844
+   "sha256": "c9578d7f953bad7d97d7d09cbaeb7522199c3e07ab28edda603940643867ce8a",
+   "taille": 20841
   },
   {
    "nom": "interventions.js",
-   "sha256": "f867b984ed29c18c3c18d85e4017b630708c751bfa276683f4d4677a8470703a",
-   "taille": 9429
+   "sha256": "14671976199b0c313fe8884e65eb7aff6a17462be25899d26df9d595c2334797",
+   "taille": 9471
   },
   {
    "nom": "jeu.js",
-   "sha256": "b73dab2da93628b45c1e9f1b1604aec2d7994d90ab0d540dce17fd5b89431721",
-   "taille": 161057
+   "sha256": "e95058afe9fd26987d4ec4066319ba23fd1d71c58575237dc0ceb9e6656af158",
+   "taille": 161827
   },
   {
    "nom": "lanceur.html",
@@ -1507,8 +1512,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "b2e1780b8196127b55de65694f2f5ba94d0d419e068adb235ccc5ec78729cdd3",
-   "taille": 20668
+   "sha256": "2087592b7906691467e881e53a229c89d5d284acddc47e3768f0c826df7bcc74",
+   "taille": 20740
   },
   {
    "nom": "plateau.js",
@@ -1567,7 +1572,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "85758b8d046f854f681c14ff7aa8b645373a3e389f9a6aea93d6b4c7aed8bbdb",
+   "sha256": "6c0c76323305c3fda1105a21bfd10d844d451949a88fe276ee5aa3c62ccef576",
    "taille": 6894
   },
   {
@@ -1587,8 +1592,8 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "a117df7092b08dede2b92b73f1a53decc25d216494b33764b57c42bab0396656",
-   "taille": 7416
+   "sha256": "5dde445316c461b3a503e407ed3053b606a3d78fb3d672d242e3302e140df458",
+   "taille": 7919
   },
   {
    "nom": "son.js",
@@ -1617,8 +1622,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "a37f27d46f33f6ae20ae43c1da31ec8ee1a1b9d806a559b8cfd2ac143077a157",
-   "taille": 25496
+   "sha256": "edc3d17a4aec94a3a730477b753834567d44b56a8966f7dcdd5d3677aaaa4f21",
+   "taille": 25610
   },
   {
    "nom": "voitures.js",

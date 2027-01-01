@@ -1,7 +1,7 @@
 // Dépannage Poids Lourds : la dépanneuse 8x4. Moteur, boîte, freins à air, grue rotative, treuils, stabilisateurs et panier.
 // Ordres de grandeur pris sur de vraies machines de 50 tonnes : flèche 5,7 à 12,3 m, angle 66°, deux treuils de 22,5 t, calage 6,6 m devant et 5,6 m derrière, panier 22,5 t rentré et 5,6 t sorti.
 import { RAPIER, Vehicule, Corps, Pied, Cable, Rotule, clamp, lerp, vers, lisse, DEG, G, PAS } from './phys.js';
-import { FICHES, AXE_T } from './vehicules.js';
+import { FICHES, AXE_T, ECART, PIED } from './vehicules.js';
 export { FICHES, AXE_T };
 export const GEO = FICHES.rotator.geo, SPEC = FICHES.rotator.spec;
 
@@ -28,7 +28,7 @@ export class Camion extends Vehicule {
     super(monde, f.spec, pos, { x: 0, y: Math.sin(cap / 2), z: 0, w: Math.cos(cap / 2) }); this.f = f; this.geo = f.geo; this.nom = f.nom; this.mot = this.roues.filter(r => r.mot);
     Object.assign(this, { marche: false, demarre: 0, regime: 0, gaz: 0, frein: 0, volant: 0, sens: 1, rapport: 3, passe: 0, ralenti: 0, air: 9.4, gasoil: f.cuve || 400, conso: false, boue: .3, parc: true, blocage: false, pdf: false, asr: 1, feux: 0, gyro: false, klaxon: false, alarme: 0, hyd: 0, plaques: false, auto: null, km: 0, travail: false, clign: 0 });
     this.g = { yaw: 0, el: 0, ext: 0, vy: 0, ve: 0, vx: 0 }; this.pieds = (this.geo.pieds || []).map(p => Object.assign(new Pied(this), { sort: p[3] ? 0 : 1, verin: 0 })); this.crochets = []; this.charge_ = 0; this.pct = 0; this.cap = 0; this.clients = [];
-    this.pan = { h: this.geo.repH ?? .95, phi: this.geo.repPhi ?? 90 * DEG, ext: 0, vh: 0, vp: 0, vx: 0, ang: 0 }; this.remorque = null; this.rotule = null; this.garde = 1;
+    this.pan = { h: PIED - ECART, phi: 90 * DEG, ext: 0, vh: 0, vp: 0, vx: 0, ang: 0 }; this.remorque = null; this.rotule = null; this.garde = 1;
     this.cmd = { gaz: 0, frein: 0, volant: 0, rot: 0, lever: 0, tele: 0, t: [0, 0], vite: false, pieds: [0, 0, 0, 0], poutres: [0, 0, 0, 0], ph: 0, pp: 0, px: 0 };
   }
   /* quelque chose pend au crochet, tire ou s'appuie : le camion doit rester calculé */
@@ -38,8 +38,27 @@ export class Camion extends Vehicule {
   /* deux circuits de freinage : 1 à l'arrière, 2 à l'avant. air : le plus bas des deux. */
   get air() { return Math.min(this.air1, this.air2); }
   set air(v) { this.air1 = this.air2 = v; }
+  /* Le bras de remorquage tourne autour d'un seul axe : celui de la flèche quand ils ne font qu'un, sinon le sien, derrière la couronne. Repère : [hauteur, longueur]. */
+  get axeBras() { const g = this.geo; return this.axe_ ||= (() => { const c = g.un ? [g.tour[1], g.tour[2] - g.recul] : g.bras_, y = PIED - c[0], z = g.panier[0] - c[1]; return { c, y, z, r: Math.hypot(y, z), a: Math.atan2(y, z) }; })(); }
+  /* de combien le bras a tourné depuis sa position rangée, pour une hauteur de charge h */
+  tourBras(h = this.pan.h) { const b = this.axeBras; return Math.asin(clamp((h + ECART - b.c[0]) / b.r, -1, 1)) - b.a; }
+  get deltaBras() { return this.geo.un ? this.g.el - this.geo.repos : this.tourBras(); }
+  /* un point du bras rangé [hauteur, longueur], là où il est maintenant */
+  surBras(y, z) { const b = this.axeBras, d = this.deltaBras, s = Math.sin(d), c = Math.cos(d), u = y - b.c[0], v = z - b.c[1]; return [b.c[0] + v * s + u * c, b.c[1] + v * c - u * s]; }
+  /* l'articulation du pied */
+  pinBras() { return this.surBras(PIED, this.geo.panier[0]); }
   /* recul : distance avant le bout ; l'axe où pivote la traverse est à AXE_T de l'essieu porté */
-  boutPanier(recul = 0) { const { h, phi, ext } = this.pan, [z, a, b] = this.geo.panier, L = a + ext * b - recul; return [0, h + Math.sin(phi) * L, z + Math.cos(phi) * L]; }
+  boutPanier(recul = 0) { const { phi, ext } = this.pan, [y, z] = this.pinBras(), [, a, b] = this.geo.panier, L = a + ext * b - recul; return [0, y + Math.sin(phi) * L - Math.cos(phi) * ECART, z + Math.cos(phi) * L + Math.sin(phi) * ECART]; }
+  /* le panier n'est plus replié contre le bras, ou il porte quelque chose */
+  get panSorti() { return !!this.geo.panier && (!!this.rotule || this.pan.phi < 78 * DEG || this.pan.ext > .02 || !this.geo.un && this.pan.h > PIED - ECART + .25); }
+  /* la grue rotative passe au-dessus du bras : couchée dans l'axe, elle l'empêche de bouger */
+  get panBloque() { const g = this.geo; if (!g.dessus) return false; const y = Math.abs(Math.atan2(Math.sin(this.g.yaw), Math.cos(this.g.yaw))); return y < 42 * DEG && this.g.el < g.dessus - .5 * DEG; }
+  /* chocs : la jambe du bras, et le pied quand il est relevé */
+  chocBras() {
+    const g = this.geo; if (!g.panier) return; if (!this.cb) { const M = this.monde; this.cb = [[.27, .80, .24], [.24, .85, .20]].map(h => M.w.createCollider(RAPIER.ColliderDesc.cuboid(...h).setDensity(0).setFriction(.4).setCollisionGroups(M.groupes('camion')), this.rb)); }
+    const d = this.deltaBras, Z = g.panier[0], [y, z] = this.surBras(PIED + .95, Z - .22), [py, pz] = this.pinBras(), { phi } = this.pan, [J, K] = this.cb; J.setTranslationWrtParent({ x: 0, y, z }); J.setRotationWrtParent({ x: -Math.sin(d / 2 + .25), y: 0, z: 0, w: Math.cos(d / 2 + .25) });
+    const on = phi > 45 * DEG; if (K.isEnabled() !== on) K.setEnabled(on); if (on) { const u = .45, v = .42, a = phi - Math.PI / 2; K.setTranslationWrtParent({ x: 0, y: py + Math.sin(phi) * u - Math.cos(phi) * v, z: pz + Math.cos(phi) * u + Math.sin(phi) * v }); K.setRotationWrtParent({ x: -Math.sin(a / 2), y: 0, z: 0, w: Math.cos(a / 2) }); }
+  }
   cale() { return this.pieds.filter(p => p.kg > 800).length; }
   demarrer() { if (!this.marche && this.conso && this.gasoil <= 0) return 'Réservoir vide.'; if (this.marche) { this.marche = false; this.pdf = false; } else if (!this.demarre) this.demarre = 1.3; }
   /* Renvoie la raison du refus, ou rien si c'est fait. */
@@ -85,10 +104,10 @@ export class Camion extends Vehicule {
   }
   majPanier(dt, vit) {
     if (!this.geo.panier) return 0; const c = this.cmd; let bouge = 0; const n = this.pan, L = this.geo.panier[1] + n.ext * this.geo.panier[2], cp = this.f.capPan(n.ext), F = this.rotule ? this.rotule.F / G / 1000 : 0; this.pcp = F / cp; let ph = c.ph, pp = c.pp, px = c.px; if (F > cp) { ph = Math.min(0, ph); pp = Math.min(0, pp); px = Math.min(0, px); }
-    const b = this.boutPanier(), w = this.point(b), sol = this.monde.rayon([w[0], w[1] + .5, w[2]], { x: 0, y: -1, z: 0 }, 3), garde = (sol ? sol.d - .5 : 3) - .26; if (this.rotule) n.ang = clamp(this.biais(this.remorque), -85 * DEG, 85 * DEG); if (!this.rotule) { const p = this.prise(this.clients || []); n.ang = vers(n.ang, p && p.h < 1.6 && n.phi < .5 ? p.ang : 0, dt * 45 * DEG); if (p && p.h < .45 && Math.abs(p.y) < .2 && p.y < .03) { ph = Math.min(0, ph); pp = Math.min(0, pp); } } if (garde < .09) { ph = Math.max(0, ph); pp = Math.max(0, pp); }
-    n.vh = vers(n.vh, ph * .16 * vit, dt * .5); n.vp = vers(n.vp, pp * 13 * DEG * vit * (this.rotule ? .3 : 1), dt * 40 * DEG); n.vx = vers(n.vx, px * .24 * vit / this.geo.panier[2], dt * .4); if (garde < .07) { n.vh = Math.max(0, n.vh); n.vp = Math.max(0, n.vp); }
-    n.h = clamp(n.h + n.vh * dt, .40, 1.4); n.phi = clamp(n.phi + n.vp * dt, -10 * DEG, (this.rotule ? 16 : 90) * DEG); n.ext = clamp(n.ext + n.vx * dt, 0, 1); bouge = Math.max(bouge, Math.abs(n.vh) / .16, Math.abs(n.vp) / (13 * DEG), Math.abs(n.vx) * this.geo.panier[2] / .24); if (this.rotule) this.rotule.a = this.boutPanier(AXE_T);
-    this.garde = garde; return bouge;
+    const b = this.boutPanier(), w = this.point(b), sol = this.monde.rayon([w[0], w[1] + .5, w[2]], { x: 0, y: -1, z: 0 }, 3), garde = (sol ? sol.d - .5 : 3) - .26; if (this.rotule) n.ang = clamp(this.biais(this.remorque), -85 * DEG, 85 * DEG); this.sousEssieu = false; if (!this.rotule) { const p = this.prise(this.clients || []); this.vise = p && p.h < 4 ? p.v : null; n.ang = vers(n.ang, p && p.h < 1.6 && n.phi < .5 ? p.ang : 0, dt * 45 * DEG); if (p && p.h < .45 && Math.abs(p.y) < .2 && p.y < .03) { ph = Math.min(0, ph); pp = Math.min(0, pp); this.sousEssieu = true; } } if (garde < .09) { ph = Math.max(0, ph); pp = Math.max(0, pp); }
+    if (this.panBloque && (ph || pp || px)) { ph = pp = px = 0; this.bloqueP = 'La grue est posée au-dessus du bras : lève-la d\'abord (panneau 1), ou tourne-la sur le côté.'; } else this.bloqueP = ''; if (this.geo.un) ph = 0; n.vh = vers(n.vh, ph * .16 * vit, dt * .5); n.vp = vers(n.vp, pp * 13 * DEG * vit * (this.rotule ? .3 : 1), dt * 40 * DEG); n.vx = vers(n.vx, px * .24 * vit / this.geo.panier[2], dt * .4); if (garde < .07) { n.vh = Math.max(0, n.vh); n.vp = Math.max(0, n.vp); }
+    if (this.geo.un) n.h = this.pinBras()[0] - ECART; else n.h = clamp(n.h + n.vh * dt, .40, 1.4); n.phi = clamp(n.phi + n.vp * dt, -10 * DEG, (this.rotule ? 16 : 90) * DEG); n.ext = clamp(n.ext + n.vx * dt, 0, 1); bouge = Math.max(bouge, Math.abs(n.vh) / .16, Math.abs(n.vp) / (13 * DEG), Math.abs(n.vx) * this.geo.panier[2] / .24); if (this.rotule) this.rotule.a = this.boutPanier(AXE_T);
+    this.garde = garde; if (bouge || this.cbv !== this.g.el + n.h) { this.cbv = this.g.el + n.h; this.chocBras(); } return bouge;
   }
   /* Calage automatique : poutres, puis vérins, puis mise à niveau. */
   calageAuto(P, Q) {
@@ -113,15 +132,19 @@ export class Camion extends Vehicule {
 export class Depanneuse extends Camion {
   constructor(monde, f, pos, cap = 0) {
     super(monde, f, pos, cap); this.g.el = this.geo.repos; this.cap = 50; this.crochets = [new Crochet(monde, this, 0), new Crochet(monde, this, 1)]; const [hx, hy, hz] = f.fl;
-    this.fl = [0, 1].map(() => monde.w.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setDensity(0).setFriction(.3).setCollisionGroups(monde.groupes('camion')), this.rb)); this.equilibre();
+    this.garde = 1; this.fl = [0, 1].map(() => monde.w.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setDensity(0).setFriction(.3).setCollisionGroups(monde.groupes('camion')), this.rb)); this.equilibre();
   }
   get longueur() { return this.geo.base + this.g.ext * this.geo.sortie; }
   /* repère de la flèche : axe, pied et tête, dans le repère du camion */
   axe() { const { yaw, el } = this.g, s = Math.sin(yaw), c = Math.cos(yaw); return [s * Math.cos(el), Math.sin(el), c * Math.cos(el)]; }
   pivot() { const { yaw } = this.g, t = this.geo.tour; return [t[0] - Math.sin(yaw) * this.geo.recul, t[1], t[2] - Math.cos(yaw) * this.geo.recul]; }
   tete(i) { const p = this.pivot(), a = this.axe(), L = this.longueur, y = this.g.yaw, s = (i ? 1 : -1) * this.geo.poulie; /* le câble sort par le bec du réa : 14 cm devant son axe, 25 cm plus bas */ const l = L + .04; return [p[0] + a[0] * l + Math.cos(y) * s + Math.sin(y) * .137, p[1] + a[1] * l - .23, p[2] + a[2] * l - Math.sin(y) * s + Math.cos(y) * .137]; }
-  rayonGrue() { return -Math.cos(this.g.el) * 0 + this.longueur * Math.cos(this.g.el) - this.geo.recul; }
-  range() { const g = this.g; return Math.abs(Math.sin(g.yaw / 2)) < .012 && g.el < this.geo.repos + 1.2 * DEG && g.ext < .01; }
+  rayonGrue() { return this.longueur * Math.cos(this.g.el) - this.geo.recul; }
+  /* jusqu'où la flèche peut être levée sur la route : avec un camion au panier, le bras reste haut */
+  get elRoute() { const g = this.geo; return !this.panSorti ? g.repos + 1.2 * DEG : g.un ? this.elDe(1.36) : g.dessus + 8 * DEG; }
+  /* l'angle de la flèche qui met le panier à la hauteur h, quand le bras et la flèche ne font qu'un */
+  elDe(h) { return this.geo.repos + this.tourBras(h); }
+  range() { const g = this.g; return Math.abs(Math.sin(g.yaw / 2)) < .012 && g.el < this.elRoute && g.ext < .01; }
   /* la grue bouge, le centre de gravité aussi */
   equilibre() {
     const p = this.pivot(), a = this.axe(), L = this.longueur, M = this.f.masses, m = M.m0 + M.mt + M.mb + M.mx, c = [0, 0, 0], T = this.geo.tour;
@@ -132,11 +155,11 @@ export class Depanneuse extends Camion {
   equipement(dt) {
     const c = this.cmd, g = this.g, on = this.pdf && this.marche, vit = on ? .55 + .45 * lisse(600, 1000, this.regime) : 0, T = this.crochets.map(h => h.cable.T / G / 1000); let bouge = 0;
     this.cap = this.f.cap(g.ext, g.el); this.charge_ = T[0] + T[1]; this.pct = this.charge_ / this.cap; const plein = this.pct > 1, deux = this.crochets.some(h => h.etat === 'libre' && h.cable.L < .7), pose = !this.range();
-    if (this.rangement) this.ranger(c); let rot = c.rot, lev = c.lever, tel = c.tele; if (plein) { lev = Math.max(0, lev); tel = Math.min(0, tel); rot *= .35; } if (g.el < this.geo.repos + 2.5 * DEG && g.ext < .02 && Math.abs(Math.sin(g.yaw / 2)) < .02 && !(lev > 0) && !this.rangement) rot = 0; if (this.geo.fixe) rot = 0; this.bloque = c.rot && !rot ? this.geo.fixe ? 'Flèche fixe : c\'est le camion qui se place dans l\'axe.' : 'Lève un peu la flèche avant de tourner.' : plein && (c.lever < 0 || c.tele > 0 || c.t[0] > 0 || c.t[1] > 0) ? 'Limiteur de charge : ce mouvement est coupé.' : '';
+    if (this.rangement) this.ranger(c); let rot = c.rot, lev = c.lever, tel = c.tele; const un = this.geo.un; let noteP = ''; if (un && c.ph) lev = clamp(lev + c.ph * .45, -1, 1); if (un) { if (lev < 0 && (this.garde < .09 || this.pan.h < .41)) lev = 0; if (lev > 0 && (this.sousEssieu || this.rotule && (this.pcp > 1 || this.pan.h > 1.39))) { lev = 0; if (this.sousEssieu) noteP = 'Le panier touche le camion : verrouille-le d\'abord.'; } } if (plein) { lev = Math.max(0, lev); tel = Math.min(0, tel); rot *= .35; } if (g.el < this.geo.repos + 2.5 * DEG && g.ext < .02 && Math.abs(Math.sin(g.yaw / 2)) < .02 && !(lev > 0) && !this.rangement) rot = 0; if (this.geo.fixe) rot = 0; this.bloque = c.rot && !rot ? this.geo.fixe ? 'Flèche fixe : c\'est le camion qui se place dans l\'axe.' : 'Lève un peu la flèche avant de tourner.' : plein && (c.lever < 0 || c.tele > 0 || c.t[0] > 0 || c.t[1] > 0) ? 'Limiteur de charge : ce mouvement est coupé.' : '';
     // au-dessus de la cabine, la flèche ne descend pas trop bas
-    const y = ((g.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI, ay = Math.abs(y), bas = this.geo.fixe ? this.geo.elMin : ay > 128 * DEG ? 31 * DEG : ay < 24 * DEG ? this.geo.repos : ay < 40 * DEG || ay > 112 * DEG ? 8 * DEG : this.geo.elMin; if (g.el < bas + .001 && lev < 0) lev = 0; const loin = Math.sign(rot) * Math.sign(y), pres = (a, e, sens) => loin === sens && g.el < e * DEG && (sens > 0 ? ay > (a - 5) * DEG && ay < (a + 4) * DEG : ay < (a + 5) * DEG && ay > (a - 4) * DEG); if (rot && (pres(128, 31, 1) || pres(112, 8, 1))) { rot = 0; this.bloque = 'Lève la flèche pour passer au-dessus de la cabine.'; } if (rot && (pres(24, 17, -1) || pres(40, 8, -1))) { rot = 0; this.bloque = 'Lève la flèche pour revenir au-dessus de l\'arrière.'; }
+    const y = ((g.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI, ay = Math.abs(y), bas = un ? this.elDe(.40) : this.geo.fixe ? this.geo.elMin : this.panSorti && ay < 42 * DEG ? this.geo.dessus : ay > 128 * DEG ? 31 * DEG : ay < 24 * DEG ? this.geo.repos : ay < 40 * DEG || ay > 112 * DEG ? 8 * DEG : this.geo.elMin; if (g.el < bas + .001 && lev < 0) lev = 0; const loin = Math.sign(rot) * Math.sign(y), pres = (a, e, sens) => loin === sens && g.el < e * DEG && (sens > 0 ? ay > (a - 5) * DEG && ay < (a + 4) * DEG : ay < (a + 5) * DEG && ay > (a - 4) * DEG); if (rot && (pres(128, 31, 1) || pres(112, 8, 1))) { rot = 0; this.bloque = 'Lève la flèche pour passer au-dessus de la cabine.'; } if (rot && (pres(24, 17, -1) || pres(40, 8, -1))) { rot = 0; this.bloque = 'Lève la flèche pour revenir au-dessus de l\'arrière.'; } if (rot && !un && this.panSorti && loin === -1 && ay < 47 * DEG && ay > 40 * DEG && g.el < this.geo.dessus) { rot = 0; this.bloque = 'Lève la flèche : le bras du panier est dessous.'; } if (noteP && !this.bloque) this.bloque = noteP;
     g.vy = vers(g.vy, rot * 9 * DEG * vit, dt * 9 * DEG); g.ve = vers(g.ve, lev * 4 * DEG * vit, dt * 6 * DEG); g.vx = vers(g.vx, tel * .26 * vit / this.geo.sortie, dt * .4 / this.geo.sortie);
-    if (g.vy || g.ve || g.vx) { g.yaw += g.vy * dt; g.el = clamp(g.el + g.ve * dt, bas, this.geo.elMax); g.ext = clamp(g.ext + g.vx * dt, 0, 1); if (g.el === bas || g.el === this.geo.elMax) g.ve = 0; if (!g.ext || g.ext === 1) g.vx = 0; if (g.el < bas) g.el = bas; }
+    if (g.vy || g.ve || g.vx) { g.yaw += g.vy * dt; g.el = clamp(g.el + g.ve * dt, Math.min(bas, g.el), this.geo.elMax); g.ext = clamp(g.ext + g.vx * dt, 0, 1); if (g.el === bas || g.el === this.geo.elMax) g.ve = 0; if (!g.ext || g.ext === 1) g.vx = 0; if (g.el < bas) g.el = Math.min(bas, g.el + 5 * DEG * dt); }
     this.equilibre(); bouge = Math.max(Math.abs(g.vy) / (9 * DEG), Math.abs(g.ve) / (4 * DEG), Math.abs(g.vx) * this.geo.sortie / .26);
     this.crochets.forEach((h, i) => {
       const w = h.cable; w.a = this.tete(i); let t = c.t[i]; if (h.etat === 'range') { h.vt = 0; if (pose && this.pdf) h.libere(); else return; } if (h.etat === 'main') { h.vt = 0; return; }
@@ -150,7 +173,7 @@ export class Depanneuse extends Camion {
   /* Rangement automatique : crochets remontés, flèche rentrée, ramenée dans l'axe, puis couchée. */
   ranger(c) {
     const g = this.g; if (!this.pdf || this.crochets.some(h => h.etat === 'pris' || h.etat === 'main')) { this.rangement = false; return; } c.rot = c.lever = c.tele = 0; c.vite = true; let p = false; this.crochets.forEach((h, i) => { c.t[i] = 0; if (h.etat === 'libre' && h.cable.L > .8) { c.t[i] = 1; p = true; } });
-    if (g.ext > .001) { c.tele = -1; return; } if (p) return; const e = Math.round(g.yaw / (2 * Math.PI)) * 2 * Math.PI - g.yaw; if (Math.abs(e) > .004) { const haut = Math.abs(e) > 105 * DEG ? 33 : 20; if (g.el < haut * DEG && Math.abs(e) > .03) { c.lever = 1; return; } c.rot = clamp(e * 5, -1, 1); return; } g.vy = 0; if (g.el > this.geo.repos + .006) c.lever = -clamp((g.el - this.geo.repos) * 6, .15, 1); else { g.el = this.geo.repos; g.yaw = 0; this.rangement = false; }
+    if (g.ext > .001) { c.tele = -1; return; } if (p) return; const e = Math.round(g.yaw / (2 * Math.PI)) * 2 * Math.PI - g.yaw; if (Math.abs(e) > .004) { const haut = Math.abs(e) > 105 * DEG ? 33 : 20; if (g.el < haut * DEG && Math.abs(e) > .03) { c.lever = 1; return; } c.rot = clamp(e * 5, -1, 1); return; } g.vy = 0; const but = this.rotule && this.geo.un ? g.el : !this.geo.un && this.panSorti ? this.geo.dessus : this.geo.repos; if (g.el > but + .006) c.lever = -clamp((g.el - but) * 6, .15, 1); else { if (!this.geo.un || !this.rotule) g.el = Math.max(but, g.el); g.yaw = 0; this.rangement = false; }
   }
 }
 export const qmul = (a, b) => ({ x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y, y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x, z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w, w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z });

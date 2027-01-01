@@ -79,7 +79,7 @@ export class Vehicule extends Corps {
       let h = up[1] > .25 ? M.rayon(o, dn, H + r.f + .02) : null, pl = null;
       for (const p of M.plans) if (p.A !== this && p.on) { const t = p.coupe(o, dn, h ? h.d : H + r.f + .02); if (t !== null) { h = { d: t, n: { x: p.Y[0], y: p.Y[1], z: p.Y[2] }, fixe: true }; pl = p; } }
       if (pl !== r.plan) { r.plan = pl; a.a = a.b = 0; } r.A = pl && !pl.A.hors ? pl.A : null;
-      if (!h || H - h.d + r.f <= 0) { r.plan = r.A = null; a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, r.R - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
+      if (!h || H - h.d + r.f <= 0) { r.plan = r.A = null; a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, this.tire && this.essieu && Math.abs(r.z - this.essieu[2]) < .3 ? r.R : r.R - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
       const yg = H - h.d, x = r.comp = yg + r.f; r.y = yg + r.R; a.touche = true; const n = r.N; n[0] = h.n.x; n[1] = h.n.y; n[2] = h.n.z;
       o[0] += dn.x * h.d; o[1] += dn.y * h.d; o[2] += dn.z * h.d; r.sol = pl ? pl.sol : M.matiere(o[0], o[2], h.fixe); const Q = r.A;
       r.vv = pl ? pl.vit(o, n) : 0; const vn = this.vit(o, n) - (Q ? Q.vit(o, n) : 0) - r.vv, but = .24, k = x > but ? (r.k * x + r.k * 9 * (x - but)) / x : r.k, c = r.am * (vn > 0 ? 1.5 : .8) * (x > but ? 3 : 1);
