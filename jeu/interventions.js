@@ -13,7 +13,7 @@ const livre = (m, v, j) => !v.tire && !v.arrime && !v.rampe && !v.avec?.tire && 
 /* le réservoir plein : livré quand il est dans la zone, sangles enlevées, même encore sur le plateau */
 const sacLivre = (m, s, j) => !s.arrime && rect(lieuDe(m).zone, s.p[0], s.p[2]) < 4 && s.R[4] > .9 && vl(s.v) < .25 && !j.accroche(s), sacEtat = (m, s, j) => sacLivre(m, s, j) ? 'livré' : s.arrime ? rect(lieuDe(m).zone, s.p[0], s.p[2]) < 4 ? 'enlève les sangles' : 'en route' : j.accroche(s) ? 'pose-le à plat sur le plateau, puis sangle-le (au-dessus du plancher, la corde le met droit)' : 'à lever à la grue et à poser sur un plateau';
 const arrive = (m, c) => rect(lieuDe(m).zone, c.p[0], c.p[2]) < 1.5;
-const avisP = (m, c, j) => { const d = j.vanP(c); return !d && !j.aVanP() ? { t: 'Il te faut le fourgon pneus : il est au magasin.', ou: c.p } : conseil(c, c.roues[m.roue || 1], d, j.porteM(), j.pst()); }, etapeP = (t, n) => ({ t, a: (m, c, j) => avisP(m, c, j).t, ou: (m, c, j) => avisP(m, c, j).ou, ok: (m, c) => (c.pn || 0) >= n });
+const avisP = (m, c, j) => { const d = j.vanP(c); return !d && !j.aVanP() ? { t: 'Il te faut le fourgon pneus : il est au magasin.', ou: c.p } : conseil(c, c.roues[m.roue ?? 1], d, j.porteM(), j.pst()); }, etapeP = (t, n) => ({ t, a: (m, c, j) => avisP(m, c, j).t, ou: (m, c, j) => avisP(m, c, j).ou, ok: (m, c) => (c.pn || 0) >= n });
 /* Chaque étape : ce qu'il faut faire, le conseil, la cible et le test. c : le véhicule du client, j : le jeu, m : la mission */
 export const ETAPES = {
   aller: { t: 'Va sur place', a: () => 'Suis la flèche du plan.', ou: (m, c) => c.p, ok: (m, c, j) => j.tous().some(p => hd(p, c.p) < 30 || hd(p, [m.x, 0, m.z]) < 20) },

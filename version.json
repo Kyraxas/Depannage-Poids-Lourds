@@ -1,13 +1,11 @@
 {
- "numero": 41,
- "version": "1.14.0",
+ "numero": 42,
+ "version": "1.14.1",
  "date": "2027-01-01",
  "notes": [
-  "Nouveau : le fourgon pneus, avec sa machine qui bascule dehors par la porte latérale",
-  "Mission pneu éclaté : cric, clé à choc, roue à rouler, vieux pneu décollé, pneu neuf monté et gonflé",
-  "Pneus de camion au magasin, 460 €, quatre à bord",
-  "À pied : C pour s'accroupir, X pour se coucher et ramper sous les camions",
-  "L'arbre de transmission se démonte maintenant couché sous le camion",
+  "Pneu éclaté : ce peut être n'importe laquelle des quatre roues, avant ou arrière, gauche ou droite",
+  "À l'arrière, les roues sont jumelées : on sort celle du dehors, celle du dedans reste en place",
+  "L'appel dit quelle roue est crevée",
   "En ligne, tout le monde doit avoir cette version"
  ],
  "web": [
@@ -68,13 +66,13 @@
   },
   {
    "nom": "carriere.js",
-   "sha256": "0cf97eb1ff9ea4f7e265ff543c4c75d147561fa10771d3348056e77ee49a4e5b",
-   "taille": 23320
+   "sha256": "c047842ea6ee16494c1ea7b1c14a10bf25d5139b59e26c8fe1291a2156a331d7",
+   "taille": 23435
   },
   {
    "nom": "changepneu.js",
-   "sha256": "19e32ed7d6abbde333118060aeb02286e808341c4f1844f909f2d09bf7eb40fa",
-   "taille": 12487
+   "sha256": "af40014b4ef5d43997d66d73e28f75d53da2b6ccbac5a18521703ad8811c3231",
+   "taille": 12818
   },
   {
    "nom": "citerne.js",
@@ -183,12 +181,12 @@
   },
   {
    "nom": "interventions.js",
-   "sha256": "cbe5bf088aba4b3a690db48207ea71347d6c65c90e8967455501caf83bf923b5",
+   "sha256": "8265bbcce7d5e59a8244aca2513ec93375a222fc1ef4c5e10052cc29ff5870b3",
    "taille": 17263
   },
   {
    "nom": "jeu.js",
-   "sha256": "6227783acfd4dfc3e29a153cf051f425a29703ca9d14054689058fb9ae87f752",
+   "sha256": "d33fe57531902c07cf0103ca4fd9cc4e15555ff2142aed6608dbbb415a28c693",
    "taille": 195438
   },
   {
@@ -1918,7 +1916,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "0761cf6a290d0fba6f9ae3b2b2d409b8cff8f333103ef62e1e574b4c01edcd73",
+   "sha256": "983e87fb68a8751c3e4044ac5e9e371774cf309e5a2e3918c9a790d050ec62b1",
    "taille": 6894
   },
   {
