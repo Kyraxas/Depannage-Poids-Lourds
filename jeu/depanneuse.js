@@ -79,8 +79,8 @@ export class Camion extends Vehicule {
   majPieds(dt, vit, on) {
     const c = this.cmd; let mp = 0; const P = c.pieds.slice(), Q = c.poutres.slice(); if (this.auto && on) this.calageAuto(P, Q); else if (this.auto && !on) this.auto = null;
     this.pieds.forEach((p, i) => {
-      const [s, z, x0, dx] = this.geo.pieds[i]; let j = P[i], b = Q[i]; if (p.kg > 300 && b) b = 0; if (j > 0 && p.kg > 26000) j = 0; if (dx) p.sort = clamp(p.sort + b * dt * .32 * vit, 0, 1); const a = p.verin; p.verin = clamp(p.verin + j * dt * .17 * vit, 0, 1); if (p.verin !== a || (b && p.sort > 0 && p.sort < 1)) mp = 1;
-      p.l[0] = s * (x0 + dx * p.sort); p.l[1] = this.geo.haut - p.verin * this.geo.course; p.l[2] = z;
+      const [s, z, x0, dx, haut = this.geo.haut, course = this.geo.course] = this.geo.pieds[i]; let j = P[i], b = Q[i]; if (p.kg > 300 && b) b = 0; if (j > 0 && p.kg > 26000) j = 0; if (dx) p.sort = clamp(p.sort + b * dt * .32 * vit, 0, 1); const a = p.verin; p.verin = clamp(p.verin + j * dt * .17 * vit, 0, 1); if (p.verin !== a || (b && p.sort > 0 && p.sort < 1)) mp = 1;
+      p.l[0] = s * (x0 + dx * p.sort); p.l[1] = haut - p.verin * course; p.l[2] = z;
     }); return mp * .8;
   }
   majPanier(dt, vit) {
@@ -167,7 +167,7 @@ export const CLIENTS = {
 };
 export class Client extends Vehicule {
   constructor(monde, type, pos, q) { const s = CLIENTS[type]; if (!s) throw new Error('véhicule inconnu : ' + type); super(monde, s, pos, q); this.type = type; this.nom = s.nom; this.ancres = s.ancres; this.essieu = s.essieu; this.parc = true; this.airOK = false; this.tire = false; this.leger = !!s.leger; }
-  piloter(dt, f = 0) { for (const r of this.roues) r.frein = this.arrime ? 9e4 : this.leger ? (this.libre ? 40 : this.m * 3.2) : r.mot && this.parc && !this.airOK ? 9e4 : f * 15000; }
+  piloter(dt, f = 0) { for (const r of this.roues) r.frein = this.arrime ? 9e4 : this.leger ? (this.libre ? 40 : this.m * 3.2) : r.mot && this.parc && !this.airOK && !this.libre ? 9e4 : this.libre ? 150 : f * 15000; }
   avant(dt) { if (!this.tire) this.piloter(dt); }
   /* 1 debout, 0 couché */
   debout() { return this.R[4]; }

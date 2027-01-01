@@ -97,6 +97,16 @@ export const FICHES = {
     e1: -4.335, piv: 3.1675, pont: 3.30, moteur: 1.16, freins: [26000, 21000],
     spec: { m: 31600, com: [0, 1.3, .65], I: [2.4e5, 2.45e5, 3.4e4], groupe: 'camion', trainee: 7.4, roues: essieux([-4.335], [2.48, 3.855], 5300, 5250), boites: null },
   },
+  colosse: {
+    id: 'colosse', jante: 0xc4c9cd, nom: 'Torpédo V8 8x4 plateau-grue', court: 'Torpédo plateau-grue', texte: 'Capot long, quatre essieux, un plancher de 7,5 m et une grosse grue noire repliée derrière la cabine. Il porte un tracteur routier entier, ou va poser une charge à plus de 12 m.', prix: 298000, coul: 0xf0b000, grue: 0x17191b, essieux: '8x4', torpedo: true, dz: -.6, pz: -3.65, ech: [1.0, 4.14, -2.20], fumee: 1, cuve: 800, charge: 16, plaque: 'DP-880-VG',
+    carac: [['Moteur', 'V8, 650 ch'], ['Plancher', '7,5 m'], ['Charge utile', '16 t'], ['Grue', '18 t'], ['Portée', '12,9 m'], ['Treuil', '12 t']],
+    /* un pied : côté, z, x rentré, sortie de poutre, hauteur du patin rentré, course du vérin */
+    geo: { fixe: true, lourd: true, haute: true, repos: 0, pieds: [[-1, -1.86, 1.10, 2.0, 1.17, 1.42], [1, -1.86, 1.10, 2.0, 1.17, 1.42], [-1, 5.43, 1.03, 0, .42, .70], [1, 5.43, 1.03, 0, .42, .70]], course: 1.42, haut: 1.17, plat: { y: 1.40, l: 1.22, z0: -1.05, z1: 6.45, course: 3.95, piv: [1.02, 5.75], incMax: 22 * DEG, treuil: [0, .19, .18], tet: .95, pres: .48 },
+      bras: { p: [-.95, 3.05, -1.50], l1: 2.15, l2: 2.25, d: .20, sortie: 8.5, n: 5, doux: .45, ep: [.14, .17], elMin: -2 * DEG, elMax: 80 * DEG, plMin: -80 * DEG, max: 18, moment: 55, cab: -2.14, toit: 4.15 } },
+    masses: { m0: 14000, c0: [0, 1.02, -.9], mp: 2300, mg: 4900 }, treuil: 12000, e1: -4.6, piv: 3.75, pont: 3.30, moteur: 1.16, freins: [20000, 21000],
+    spec: { m: 21200, com: [0, 1.3, -.6], I: [1.9e5, 1.95e5, 2.6e4], groupe: 'camion', trainee: 7.4, roues: huit(-4.6, -1.15, 2.85, 4.65, 3900, 3900),
+      boites: [[1.2, .28, 5.65, 0, .92, .25], [1.22, 1.22, 1.08, 0, 2.52, -3.10], [1.16, .62, .86, 0, 1.36, -5.05], [.24, .95, .26, -.95, 2.20, -1.50]] },
+  },
 };
 /* ---------- Les voitures : pour se déplacer à plusieurs et tirer le porte-voiture ---------- */
 const vl = (x0, x1, z, R, av, ar, mot, zr = z) => [[-x0, -z, 1, av], [x0, -z, 1, av], [-x1, zr, 0, ar], [x1, zr, 0, ar]].map(([x, z, dir, N], i) => ({ x, z, R, N0: N * G, dir: !!dir, mot: mot === 4 || (mot === 'av') === i < 2, dbl: false, f: .075, Iw: 1.1 }));

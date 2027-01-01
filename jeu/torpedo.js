@@ -15,10 +15,12 @@ export function matTorpedo(M) {
   M.dash = std(0x3b3e43, .74); for (const k of D2) if (M[k]) M[k].side = THREE.DoubleSide; return M;
 }
 /* C : un groupe posé à l'essieu avant */
-export function cabineTorpedo(M, C) {
+/* coupe les bas de caisse net à cette distance de l'essieu avant, quand une roue vient juste derrière */
+const rogne = (G, zc) => { G.traverse(o => { if (!o.isMesh) return; const g = o.geometry = o.geometry.clone(), p = g.attributes.position = g.attributes.position.clone(); for (let i = 0; i < p.count; i++) if (p.getZ(i) > zc && Math.abs(p.getX(i)) > .54) p.setZ(i, zc); }); return G; };
+export function cabineTorpedo(M, C, zc) {
   const ext = new THREE.Group(), vol = new THREE.Group(), v = new THREE.Group(); ext.add(piece('tv_cab', M), piece('tv_dos', M)); v.add(piece('tv_vol', M, { ombre: false, h: 2.4 })); v.position.set(...VOLANT); vol.add(v); vol.userData.v = v;
   const cab = tableau(), e = cab.g.children[0]; cab.g.position.set(.1285, .520, 5.198); e.rotation.x = -.53; e.scale.setScalar(.93); const conducteur = modeleHomme(true).G; conducteur.position.set(VOLANT[0], VOLANT[1] - 1.4438, VOLANT[2] + .4951);
-  C.add(ext, piece('tv_int', M, { ombre: false }), piece('tv_av', M), vol, cab.g, conducteur); cab.ext = ext; const A = new Atelier();
+  C.add(ext, piece('tv_int', M, { ombre: false }), zc ? rogne(piece('tv_av', M), zc) : piece('tv_av', M), vol, cab.g, conducteur); cab.ext = ext; const A = new Atelier();
   /* une seule rampe basse, boulonnée sur le plat du toit (3,84 m), avec son panneau au milieu ; verre du lanterneau dans la pente */
   const z = 1.52, y = 3.888; for (const x of [-.78, -.30, .30, .78]) { A.b('noir', .09, .10, .17, x, 3.842, z, .012); A.b('galva', .13, .012, .21, x, 3.852 - Math.abs(x) * .025, z, .004); for (const q of [-.085, .085]) A.c('inox', .010, .012, 'y', x, 3.863 - Math.abs(x) * .025, z + q, 12); }
   A.b('noir', 1.78, .022, .27, 0, y, z, .010); A.b('noir', 1.78, .014, .25, 0, y + .088, z, .007); for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) A.b('gyro', .134, .066, .232, s * (.822 - i * .140), y + .044, z, .016); A.b('noir', .018, .078, .245, s * .885, y + .044, z, .008); A.b('noir', .014, .078, .236, s * .325, y + .044, z, .004); }

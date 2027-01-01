@@ -1,11 +1,13 @@
 {
- "numero": 36,
- "version": "1.9.0",
- "date": "2026-12-31",
+ "numero": 37,
+ "version": "1.10.0",
+ "date": "2027-01-01",
  "notes": [
-  "Cinq nouvelles voitures : pick-up V8, break 6 cylindres, SUV compact, petit SUV et fourgon V8, avec leur vrai habitacle",
-  "Le client en panne attend au bord de la route : fais-le monter, il voyage avec toi et ça se voit sur la facture",
-  "Porte-voiture : une roue pouvait se poser à côté du plancher basculé et empêcher de sangler, c'est réparé"
+  "Nouveau camion : le torpédo V8 8x4 plateau-grue, avec sa grosse grue noire repliée derrière la cabine et son plancher de 7,5 m qui descend jusqu'au sol.",
+  "Il porte un tracteur routier, un porteur ou une chargeuse entiers, sanglés par les roues, et il fait les missions de transport et d'épave.",
+  "Quatre pieds, treuil de 12 t, grue de 18 t avec plus de 12 m de portée, et deux télécommandes rien qu'à lui.",
+  "Corrigé : un camion aux freins bloqués, accroché au treuil, peut maintenant redescendre du plateau ou du porte-engins.",
+  "À plusieurs, tout le monde doit avoir cette version."
  ],
  "web": [
   {
@@ -40,13 +42,18 @@
   },
   {
    "nom": "carriere.js",
-   "sha256": "711ce1d2b5061245e14dbc30929a32625c5a130e25af2ffddc8fdabc6bd4d9f1",
-   "taille": 15079
+   "sha256": "e231c4d0bd558cac22332177f2f4cafbcb76d1e2bd8d4ea47ad62bd9f964c2c8",
+   "taille": 15313
   },
   {
    "nom": "clients.js",
    "sha256": "8afb17e9ff5d31f5ef068beac7da73044612f79d469c045f297b057231289685",
    "taille": 3228
+  },
+  {
+   "nom": "colossevue.js",
+   "sha256": "9ff91c9812d66a671ae06cf7237aab0719cbc1a55cec7ab049c24204efd2074b",
+   "taille": 27287
   },
   {
    "nom": "commandes.js",
@@ -80,8 +87,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "92958b092752511e2dfb960fd19037fae12ace6d08d6adcbf3d7d01310573a6c",
-   "taille": 27615
+   "sha256": "2cd418e828dc2c3f56994d1b0bf1040d06fb901be780f42d4f5440c7c47f260d",
+   "taille": 27679
   },
   {
    "nom": "depot.js",
@@ -120,8 +127,8 @@
   },
   {
    "nom": "gestion.js",
-   "sha256": "497a5efe595f025b1eb0fa97840015ecd5fd40a7c3a6be27039818155b8cee45",
-   "taille": 8431
+   "sha256": "99332e76cabd2c44a4d25ef13eba7ebcff7b45e08d865a34fd88da835f666b2d",
+   "taille": 8522
   },
   {
    "nom": "homme.js",
@@ -140,8 +147,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "7bcd883931cde993b62795bbfe48999cdb9c502df7f9c4ce51f4b33f4bb3952b",
-   "taille": 160785
+   "sha256": "b73dab2da93628b45c1e9f1b1604aec2d7994d90ab0d540dce17fd5b89431721",
+   "taille": 161057
   },
   {
    "nom": "lanceur.html",
@@ -1505,13 +1512,13 @@
   },
   {
    "nom": "plateau.js",
-   "sha256": "21332e451ccd5b9599caa691ccba59c8e503281b6df1cfd758fae9f14f895391",
-   "taille": 6637
+   "sha256": "5bdbdc4f49d6cd48587a9b3cfb737b6683a183e6b4e13b89f571dbdcce2dfded",
+   "taille": 6649
   },
   {
    "nom": "plateaugrue.js",
-   "sha256": "e409bf3eb6446e3546cfda927de43e946db098b0b3014bfff23c5d799b136a43",
-   "taille": 7861
+   "sha256": "437e6719d2b7b6db4c477140719cf012bc3ed31ef59f09e6faf153a72e589db6",
+   "taille": 8242
   },
   {
    "nom": "plateaugruevue.js",
@@ -1520,8 +1527,8 @@
   },
   {
    "nom": "plateauvue.js",
-   "sha256": "99f32bd92a5228be05b7887569243df1a8c5ef667e1b89e0e792cd1ae5a4b830",
-   "taille": 24222
+   "sha256": "78a39f1ec4241322f7af3ed6dbdafdfc1e86c8ed748e7d342ead961abe239143",
+   "taille": 24359
   },
   {
    "nom": "porteauto.js",
@@ -1560,8 +1567,8 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "b0f4ee537708c42080e8a2f41b3dd62d10f0c6d9c78bf46a748c562e09fba0d6",
-   "taille": 6893
+   "sha256": "85758b8d046f854f681c14ff7aa8b645373a3e389f9a6aea93d6b4c7aed8bbdb",
+   "taille": 6894
   },
   {
    "nom": "roues.js",
@@ -1590,8 +1597,8 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "f4c0027bbd9dbb9dd10f29b7d756161f4b88deaaa641961362ccd98f4088054a",
-   "taille": 36705
+   "sha256": "f1dc6d49a30023e10322f011e74300586c0f8209e48b7de09a2c83da2796ec7e",
+   "taille": 37557
   },
   {
    "nom": "three.module.min.js",
@@ -1600,8 +1607,8 @@
   },
   {
    "nom": "torpedo.js",
-   "sha256": "b1e96ae4cd13ab942cd5d49aaa58bb7a2d202582264168a93b8617ea4f11798e",
-   "taille": 5868
+   "sha256": "c541fc43f4a50d70ffc27011def5f3872b06fd7133a562b80a458a17385aef18",
+   "taille": 6301
   },
   {
    "nom": "trafic.js",
@@ -1610,8 +1617,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "c096dfc04e9d2bbd16f313e9252b6f44238a8d324c420f3c1bf03c1bdc030f96",
-   "taille": 23712
+   "sha256": "a37f27d46f33f6ae20ae43c1da31ec8ee1a1b9d806a559b8cfd2ac143077a157",
+   "taille": 25496
   },
   {
    "nom": "voitures.js",

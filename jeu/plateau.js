@@ -38,7 +38,7 @@ export class Plateau extends Camion {
     p.va = vers(p.va, s * .20 * vit / P.course, dt * .5 / P.course); p.vi = vers(p.vi, i * 2.6 * DEG * vit * (bas < .12 && i > 0 ? .35 : 1), dt * 5 * DEG); const a0 = p.av, i0 = p.inc; p.av = clamp(p.av + p.va * dt, 0, 1); p.inc = clamp(p.inc + p.vi * dt, 0, P.incMax); if (p.av === a0) p.va = 0; if (p.inc === i0) p.vi = 0;
     if (p.va || p.vi || !this.pret) { this.pret = true; this.equilibre(); } else { this.plan.vz = this.plan.va = 0; } bouge = Math.max(Math.abs(p.va) * P.course / .2, Math.abs(p.vi) / (2.6 * DEG));
     // treuil
-    w.a = this.tete(); let t = c.t[0]; if (h.etat !== 'pris') h.vt = 0; else { if (t > 0 && (w.T > this.f.treuil * G || w.d < 1.0 || this.porte)) t = 0; h.vt = vers(h.vt || 0, t * (c.vite ? .42 : .17) * (on ? 1 : 0), dt * .5); if (h.vt) { w.L = clamp(w.L - h.vt * dt, .4, 32); bouge = Math.max(bouge, Math.abs(h.vt) / .3); } if (w.T > this.f.treuil * 1.045 * G) w.L += dt * .4; }
+    w.a = this.tete(); let t = c.t[0]; if (h.etat !== 'pris') h.vt = 0; else { if (t > 0 && (w.T > this.f.treuil * G || w.d < (P.pres || 1.0) || this.porte)) t = 0; h.vt = vers(h.vt || 0, t * (c.vite ? .42 : .17) * (on ? 1 : 0), dt * .5); if (h.vt) { w.L = clamp(w.L - h.vt * dt, .4, 32); bouge = Math.max(bouge, Math.abs(h.vt) / .3); } if (w.T > this.f.treuil * 1.045 * G) w.L += dt * .4; }
     this.charge_ = this.porte ? this.porte.m / 1000 : 0; this.pct = Math.max(this.charge_ / this.f.charge, w.T / this.f.treuil / G); this.hyd += ((on ? clamp(bouge, 0, 1) : 0) - this.hyd) * Math.min(1, dt * 6);
   }
   avant(dt) { this.piloter(dt); this.equipement(dt); }

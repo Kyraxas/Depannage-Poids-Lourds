@@ -75,7 +75,7 @@ const urgence = (A, x, y, z, k = 1) => { A.c('jaune', .030 * k, .004, 'y', x, y 
 const bascule = (A, x, z, y = 0) => { A.c('chrome', .0085, .004, 'y', x, y + .003, z, 6); A.c('chrome', .0058, .008, 'y', x, y + .008, z, 14); };
 /* un petit interrupteur à levier qui bouge */
 const petit = (G, M, x, z) => { const g = new THREE.Group(), T = new Atelier(); T.t('chrome', [[0, 0, 0], [0, .010, 0], [0, .022, 0]], .0027, 8, 8); T.geo('chrome', new THREE.SphereGeometry(.0044, 12, 8), 0, .0235, 0); g.add(T.fin(M)); g.position.set(x, .010, z); G.add(g); return g; };
-const SENS = { lever: 1, tele: -1, t0: 1, t1: 1, pp: 1, ph: 1, px: -1, b0: 1, b1: 1, b2: 1, b3: -1, b4: 1, p0: -1, p1: -1 };
+const SENS = { lever: 1, tele: -1, t0: 1, t1: 1, pp: 1, ph: 1, px: -1, b0: 1, b1: 1, b2: 1, b3: -1, b4: 1, p0: -1, p1: -1, p2: -1, p3: -1, travail: 1, gyro: 1 };
 /* le voisin le plus proche : les mains glissent d'une manette à l'autre */
 const glisse = (g, x, z, y, k) => { g.position.x += (x - g.position.x) * k; g.position.z += (z - g.position.z) * k; g.position.y += (y - g.position.y) * k; };
 
@@ -170,8 +170,10 @@ export const TELES = {
   grue: { fait: manettes, nom: 'Boîtier de grue à cinq manettes', court: 'cinq manettes', coque: 'coqueB', fond: '#e4e7e7', encre: '#16191b', L: [['GRUE', [['ROTATION', 'b0'], ['BRAS', 'b1'], ['FLÉCHETTE', 'b2'], ['SORTIE', 'b3'], ['CÂBLE', 'b4']], '#1a4f9c']], I: [['PIED G', 'p0'], ['PIED D', 'p1']] },
   auto: { fait: touches, tor: true, nom: 'Boîtier de remorque', court: 'six touches', titre: 'REMORQUE', coque: 'coqueB', garde: 'coqueO', fond: '#0f1214', encre: '#f2f3f1', touche: '#e8590c', signe: '#fff', ronde: true, L: [['BASCULE', 'lever', H_, B_], ['RAMPES', 'tele', B_, H_], ['TREUIL', 't0', H_, B_]] },
   rampes: { fait: touches, tor: true, nom: 'Boîtier de porte-engins', court: 'six touches', titre: 'PORTE-ENGINS', coque: 'coqueN', garde: 'coqueJ', fond: '#f0c400', encre: '#17191b', touche: '#17191b', signe: '#ffd21a', cadre: true, L: [['RAMPES', 'lever', H_, B_], ['TREUIL', 't0', H_, B_], ['LUMIÈRES', 'gyro', 'GYRO', 'PHARE', null, ['gyro', 'travail']]] },
+  lourd: { fait: touches, tor: true, nom: 'Boîtier de grand plateau', court: 'huit touches', titre: 'GRAND PLATEAU', coque: 'coqueJ', fond: '#17191b', encre: '#f2f3f1', touche: '#e9ebea', signe: '#17191b', L: [['PLANCHER', 'tele', B_, H_], ['BASCULE', 'lever', H_, B_], ['TREUIL', 't0', H_, B_], ['LUMIÈRES', 'gyro', 'GYRO', 'PHARE', null, ['gyro', 'travail']]] },
+  neuf: { fait: manettes, nom: 'Boîtier de grue à neuf manettes', court: 'neuf manettes', coque: 'coqueJ', fond: '#1b1e21', encre: '#f2f3f1', L: [['GRUE', [['ROTATION', 'b0'], ['BRAS', 'b1'], ['FLÉCHETTE', 'b2'], ['SORTIE', 'b3'], ['CÂBLE', 'b4']], '#f0b400'], ['PIEDS', [['AVANT G', 'p0'], ['AVANT D', 'p1'], ['ARR. G', 'p2'], ['ARR. D', 'p3']], '#1a4f9c']], I: [['PHARES', 'travail'], ['GYRO', 'gyro']] },
 };
-const POUR = { rotator: ['manches'], fixe: ['sept'], secours: ['septN'], fixe6: ['six'], court: ['dix'], plateau: ['trois'], alu: ['quatre'], bras: ['trois', 'grue', 'grue'], porte: ['rampes'], torpedo: ['rampes'], titan: ['manches'], auto: ['auto'] };
+const POUR = { rotator: ['manches'], fixe: ['sept'], secours: ['septN'], fixe6: ['six'], court: ['dix'], plateau: ['trois'], alu: ['quatre'], bras: ['trois', 'grue', 'grue'], porte: ['rampes'], torpedo: ['rampes'], titan: ['manches'], colosse: ['lourd', 'neuf', 'neuf'], auto: ['auto'] };
 /* la télécommande d'un camion, sur ce panneau */
 /* le porte-voiture a son boîtier à lui, quelle que soit la voiture */
 export const idT = d => d.porteAuto ? 'auto' : d.f.id;

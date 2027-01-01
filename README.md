@@ -46,6 +46,10 @@ On peut aussi partir dans le même camion. À pied, près de la porte passager, 
 
 ![La dépanneuse torpédo à grue rotative](images/torpedo_grue.jpg)
 
+- **Le torpédo plateau-grue :** un 8x4 avec un plancher de 7,5 m qui recule et bascule jusqu'au sol, un treuil de 12 t et une grue de 18 t repliée derrière la cabine. Il porte un tracteur routier ou un porteur entier, sanglé par les roues. Quatre pieds, deux télécommandes.
+
+![Le torpédo plateau-grue avec un tracteur routier sur le dos](images/torpedo_plateau.jpg)
+
 - **Le client en panne :** il attend au bord de la route. À pied, près de lui, la touche « agir » le fait monter avec toi ; il descend quand le véhicule est livré et la facture compte le trajet.
 - **La carrière :** les clients appellent, tu choisis l'intervention, tu es payé selon l'heure, le temps, la rapidité et les dégâts. L'argent sert à acheter des camions, à les améliorer et à construire le dépôt.
 - **Le dépôt :** terrain voisin à acheter, clôture, portail motorisé, grand hangar trois travées, atelier de réparation avec ponts et colonnes de levage, station de lavage à rouleaux, bureaux à étage, magasin de pièces, pont-bascule, ombrière solaire, lampadaires et plus encore. Chaque construction se pose où tu veux.
