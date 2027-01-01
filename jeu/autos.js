@@ -37,5 +37,5 @@ export class Voiture extends Tracteur {
     this.km += av * dt;
   }
   equipement(dt) { if (this.semi) this.semi.travaille(dt, this.cmd, this); else { this.hyd = this.pct = this.charge_ = 0; this.bloque = ''; } }
-  avant(dt) { this.piloter(dt); const s = this.semi; if (s) { s.frein = clamp(this.frein + (this.retient || 0), 0, 1); s.serre = !s.air || this.parc; s.boue = this.boue; } this.equipement(dt); }
+  avant(dt) { this.piloter(dt); const s = this.semi; if (s) { s.frein = clamp(this.frein + (this.retient || 0), 0, 1); s.serre = (!s.air || this.parc) && !this.libre; s.boue = this.boue; } this.equipement(dt); }
 }

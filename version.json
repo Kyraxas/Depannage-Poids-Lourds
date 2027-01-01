@@ -1,11 +1,11 @@
 {
- "numero": 45,
- "version": "1.15.2",
+ "numero": 46,
+ "version": "1.15.3",
  "date": "2027-01-01",
  "notes": [
-  "Golf et SUV V8 : plus de barre qui flotte sur le côté, et les pare-soleil sont revenus à l'intérieur",
-  "Fourgons garés moteur éteint : les portes s'ouvrent tout de suite, sans remonter dedans",
-  "Fourgon pneus : plus de vieux pneu ni de machine affichés portes fermées"
+  "Fourgons : vrais feux arrière, freins bien plus forts, gyrophares et projecteurs posés sur le toit, cuve et raccords rentrés",
+  "Fourgon pneus : le vieux pneu et la machine n'apparaissent plus quand il est garé",
+  "Torpédo : feux arrière. Porte-engins : on marche sur la montée, et le treuil s'accroche à tous nos véhicules, camions compris"
  ],
  "web": [
   {
@@ -15,8 +15,8 @@
   },
   {
    "nom": "assistance.js",
-   "sha256": "dc45cdfaf2850f25c86adf6b653aa3317701f6d911708806c66eaa02b43983d3",
-   "taille": 13036
+   "sha256": "aee9dab753286985fec049f310f5132708dc76d8eacde098cb49a0b19d5adcd1",
+   "taille": 13095
   },
   {
    "nom": "attirail.js",
@@ -25,13 +25,13 @@
   },
   {
    "nom": "autos.js",
-   "sha256": "54d1c5d1a8d83d8b0f8c9d1ddd3927d8a8460792462e0edf1cd79f63a3faea44",
-   "taille": 7518
+   "sha256": "570c8a68cac2c3d887e42b0711a432214fbae20718dc0f79619d4a4839684520",
+   "taille": 7535
   },
   {
    "nom": "autosvue.js",
-   "sha256": "8b0e398d388d5cf15bb921d6ae2646adb33b61bf621c8d7f70164f95de63cf75",
-   "taille": 30909
+   "sha256": "7dfcf650c1bd826657badd6d2547336ba651fe458d4b9e62650d52cd4e32e5e1",
+   "taille": 31381
   },
   {
    "nom": "balises.js",
@@ -120,8 +120,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "ee8ce2f586461aa8efc65df47bbf00403a6a84f6af704211af250692266e8e66",
-   "taille": 35494
+   "sha256": "711f2e6b093a37d5bd8fe9327df2c54db841924ae7a1ac980c3291809f0e2e03",
+   "taille": 35919
   },
   {
    "nom": "depot.js",
@@ -149,9 +149,14 @@
    "taille": 12727
   },
   {
+   "nom": "feuxar.js",
+   "sha256": "b489641d948963c15097e23d5901566c4948d5cdbabb466fbc7bed9e35249919",
+   "taille": 6343
+  },
+  {
    "nom": "fige.js",
-   "sha256": "bdf4b6e104fd29c75fecb2f9f28b7d3328ec6ad328ac678adcd1bb055728d919",
-   "taille": 4269
+   "sha256": "677e03872d5b477730715a7aa080ebf2bc970df928e3341574e62b15e1e9d60a",
+   "taille": 4351
   },
   {
    "nom": "flechefixe.js",
@@ -185,8 +190,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "1aeafb75897785f9b8eb96fd64edcd299f1040f24aac080ab542b578fb0181ab",
-   "taille": 203706
+   "sha256": "d40918bd152ecd1f1ee3329a673b306877327b3c55b9b904372eb3f7cdbc4d69",
+   "taille": 203980
   },
   {
    "nom": "lanceur.html",
@@ -1960,12 +1965,12 @@
   },
   {
    "nom": "pneus.js",
-   "sha256": "6cc814468ee2ddef6c81ab5ceb57894379465cd47d348201a41c6dfcb0e8262a",
-   "taille": 13897
+   "sha256": "002ba6d3b423ee287752e07fc05183693bf12b08e85460ed3acc01291c8b61a7",
+   "taille": 14140
   },
   {
    "nom": "pompage.js",
-   "sha256": "38c91ba57c17a20ff4c68364e85bce6d73c6e78c810c3e0421ddc27ffeb6bbda",
+   "sha256": "036e49d53438f64eb5f4193a6583516383be71523d6a9d143ea575c83702da95",
    "taille": 7277
   },
   {
@@ -1980,8 +1985,8 @@
   },
   {
    "nom": "porteengins.js",
-   "sha256": "453469faadc1535220a28478113a3d16d55932d9313ba09ca235be7931b606b1",
-   "taille": 11096
+   "sha256": "d9f6467ce9e26d3bbf4b95ff770113dd1582b49c45130e23fcbd33eac3460d85",
+   "taille": 11409
   },
   {
    "nom": "porteenginsvue.js",
@@ -2005,8 +2010,8 @@
   },
   {
    "nom": "reperes.js",
-   "sha256": "3792d0bc312ce03d4014df3acdd48405f383d90d4eae56ce4b5cff8053eafd1f",
-   "taille": 352
+   "sha256": "1e39327d664dfc08a6c69e7912d69f855b8a3f1f88d332d4192204d54c10d4a9",
+   "taille": 358
   },
   {
    "nom": "reseau.js",
@@ -2070,8 +2075,8 @@
   },
   {
    "nom": "torpedo.js",
-   "sha256": "c541fc43f4a50d70ffc27011def5f3872b06fd7133a562b80a458a17385aef18",
-   "taille": 6301
+   "sha256": "eb2589da25fdcb979b7862be134d90f60e4b3ec2a159a4aa1e2f98a9f1b838b6",
+   "taille": 6641
   },
   {
    "nom": "trafic.js",
@@ -2080,8 +2085,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "277c389fffcb8d81779690ab52b10cf30205206e101acacfe619a98554c4d96d",
-   "taille": 28381
+   "sha256": "cbbfe3cfde39e3046c97ea7a8ca7ea6d9e93fd3b3b51bf401ef0d04b508894c7",
+   "taille": 28498
   },
   {
    "nom": "voitures.js",

@@ -111,7 +111,7 @@ export const FICHES = {
   },
 };
 /* ---------- Les voitures : pour se déplacer à plusieurs et tirer le porte-voiture ---------- */
-const vl = (x0, x1, z, R, av, ar, mot, zr = z) => [[-x0, -z, 1, av], [x0, -z, 1, av], [-x1, zr, 0, ar], [x1, zr, 0, ar]].map(([x, z, dir, N], i) => ({ x, z, R, N0: N * G, dir: !!dir, mot: mot === 4 || (mot === 'av') === i < 2, dbl: false, f: .075, Iw: 1.1 }));
+const vl = (x0, x1, z, R, av, ar, mot, zr = z) => [[-x0, -z, 1, av], [x0, -z, 1, av], [-x1, zr, 0, ar], [x1, zr, 0, ar]].map(([x, z, dir, N], i) => ({ x, z, R, N0: N * G, dir: !!dir, mot: mot === 4 || (mot === 'av') === i < 2, dbl: false, f: .075, /* l'inertie de la roue suit la charge : trop légère, le frein ne mord plus à basse vitesse */ Iw: Math.max(1.3, N / 260) }));
 const inertie = (m, L, l, h) => [m * (L * L + h * h) / 12, m * (L * L + l * l) / 12, m * (l * l + h * h) / 12];
 const auto = o => ({ voiture: true, geo: { fixe: true, pieds: [], repos: 0 }, grue: 0x17191b, treuil: 0, moteur: 1, son: 'essence', tb: .16, dz: 0, ...o });
 Object.assign(FICHES, {

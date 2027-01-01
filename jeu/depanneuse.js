@@ -25,14 +25,14 @@ export class Crochet extends Corps {
 /* ---------- Tout camion que l'on conduit : moteur, boîte, freins à air, direction, prise de force, stabilisateurs, panier ---------- */
 export class Camion extends Vehicule {
   constructor(monde, f, pos, cap = 0) {
-    super(monde, f.spec, pos, { x: 0, y: Math.sin(cap / 2), z: 0, w: Math.cos(cap / 2) }); this.f = f; this.geo = f.geo; this.nom = f.nom; this.mot = this.roues.filter(r => r.mot);
+    super(monde, f.spec, pos, { x: 0, y: Math.sin(cap / 2), z: 0, w: Math.cos(cap / 2) }); this.f = f; this.geo = f.geo; this.nom = f.nom; this.mot = this.roues.filter(r => r.mot); { /* de quoi le tirer au treuil à son tour */ const l = f.spec.boites, a = Math.min(...l.map(b => b[5] - b[2])), z = Math.max(...l.map(b => b[5] + b[2])); this.ancres = [{ nom: 'anneau avant', p: [0, .55, a - .04] }, { nom: 'anneau arrière', p: [0, .62, z + .04] }]; }
     Object.assign(this, { marche: false, demarre: 0, regime: 0, gaz: 0, frein: 0, volant: 0, sens: 1, rapport: 3, passe: 0, ralenti: 0, air: 9.4, gasoil: f.cuve || 400, conso: false, boue: .3, parc: true, blocage: false, pdf: false, asr: 1, feux: 0, gyro: false, klaxon: false, alarme: 0, hyd: 0, plaques: false, auto: null, km: 0, travail: false, clign: 0 });
     this.g = { yaw: 0, el: 0, ext: 0, vy: 0, ve: 0, vx: 0 }; this.pieds = (this.geo.pieds || []).map(p => Object.assign(new Pied(this), { sort: p[3] ? 0 : 1, verin: 0 })); this.crochets = []; this.charge_ = 0; this.pct = 0; this.cap = 0; this.clients = [];
     this.pan = { h: PIED - ECART, phi: 90 * DEG, ext: 0, vh: 0, vp: 0, vx: 0, ang: 0 }; this.remorque = null; this.rotule = null; this.garde = 1;
     this.cmd = { gaz: 0, frein: 0, volant: 0, rot: 0, lever: 0, tele: 0, t: [0, 0], vite: false, pieds: [0, 0, 0, 0], poutres: [0, 0, 0, 0], ph: 0, pp: 0, px: 0 };
   }
   /* quelque chose pend au crochet, tire ou s'appuie : le camion doit rester calculé */
-  occupe() { return !!this.rotule || this.demarre > 0 || Math.abs(this.vz) > .05 || this.crochets.some(h => h.etat !== 'range'); }
+  occupe() { return !!this.rotule || !!this.arrime || this.demarre > 0 || Math.abs(this.vz) > .05 || this.crochets.some(h => h.etat !== 'range'); }
   /* garé et inutilisé : il devient un simple obstacle, très léger à calculer */
   dormir(o) { if (!!this.dort === o) return; this.dort = o; this.hors = o; this.rb.setBodyType(o ? RAPIER.RigidBodyType.Fixed : RAPIER.RigidBodyType.Dynamic, true); if (!o) { this.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); this.rb.setAngvel({ x: 0, y: 0, z: 0 }, true); } }
   /* deux circuits de freinage : 1 à l'arrière, 2 à l'avant. air : le plus bas des deux. */
@@ -91,7 +91,7 @@ export class Camion extends Vehicule {
     const pat = Math.max(...mot.map(r => Math.abs(r.om) * r.R)) - av; this.asr = vers(this.asr, T > 0 && pat > Math.max(.7, av * .14) ? .04 : 1, dt * (pat > .7 ? 9 : 1.6)); if (T > 0) W *= this.asr; this.asrOn = this.asr < .6 && T > 0;
     // le compresseur remplit d'abord le circuit le plus bas, puis les deux ensemble
     { const q = this.marche ? dt * .32 * this.regime / 1000 : 0, e = clamp(.5 + (this.air2 - this.air1) * .9, .08, .92); this.air1 = clamp(this.air1 + (this.air1 < 12.5 ? q * e : 0), 0, 12.6); this.air2 = clamp(this.air2 + (this.air2 < 12.5 ? q * (1 - e) : 0), 0, 12.6); } const urg = this.air < 4.5; this.abs = false;
-    for (const r of R) { const N = r.ap.n / PAS, max = (r.sol?.mu ?? .7) * N * r.R; r.couple = r.mot ? (W * this.sens < 0 ? Math.sign(W) * Math.min(Math.abs(W), max * .7) : this.blocage ? W : Math.sign(W) * Math.min(Math.abs(W), max * (this.adh || 1) * .97 + 300)) : 0; let f = (this.ff ?? 1) * this.frein * (r.mot ? F.freins[1] * clamp(this.air1 / 6, 0, 1) : F.freins[0] * clamp(this.air2 / 6, 0, 1)); if (av > 1.4 && f > max * .93 * (this.ff ?? 1)) { f = max * .93 * (this.ff ?? 1); if (this.frein > .2) this.abs = true; } if ((this.parc || urg) && r.z > F.e1 + .5) f = 9e4; r.frein = f; }
+    for (const r of R) { const N = r.ap.n / PAS, max = (r.sol?.mu ?? .7) * N * r.R; r.couple = r.mot ? (W * this.sens < 0 ? Math.sign(W) * Math.min(Math.abs(W), max * .7) : this.blocage ? W : Math.sign(W) * Math.min(Math.abs(W), max * (this.adh || 1) * .97 + 300)) : 0; let f = (this.ff ?? 1) * this.frein * (r.mot ? F.freins[1] * clamp(this.air1 / 6, 0, 1) : F.freins[0] * clamp(this.air2 / 6, 0, 1)); if (av > 1.4 && f > max * .93 * (this.ff ?? 1)) { f = max * .93 * (this.ff ?? 1); if (this.frein > .2) this.abs = true; } if ((this.parc || urg) && r.z > F.e1 + .5) f = 9e4; /* tiré au treuil, il roule ; sanglé, il ne bouge plus */ if (this.libre || this.arrime) { f = this.arrime ? 9e4 : 60; r.couple = 0; } r.frein = f; }
     if (this.blocage && av < 9) { const m = om; for (const r of mot) r.om = m; }
     const t = this.remorque; if (t) { const f = t.airOK ? this.frein * clamp(this.air / 6, 0, 1) : 0; t.piloter(dt, f); t.derriere?.piloter(dt, f); } this.km += av * dt;
   }

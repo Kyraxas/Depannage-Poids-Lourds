@@ -4,7 +4,7 @@ import { Atelier, matieres, peinture, std, salir, texte, poser } from './modeles
 import { matieresEquip, diodes } from './equipement.js';
 import { roues } from './roues.js';
 import { piece, tableau, matiereCamion } from './camion.js';
-import { modeleHomme } from './homme.js';
+import { feux } from './flechefixe.js'; import { modeleHomme } from './homme.js';
 const V3 = THREE.Vector3, VOLANT = [-.6811, 2.4025, .5357]; export const COLONNE_T = new V3(0, .8132, .582).normalize();
 /* l'œil du chauffeur, compté depuis l'essieu avant */
 export const OEIL = [-.68, 2.79, 1.10];
@@ -35,6 +35,7 @@ export function modeleTorpedo(f, couleur, c2) {
   const { cab, vol, conducteur, ext } = cabineTorpedo(M, C); C.add(piece('tv_ar', M)); const [, ys, zs] = f.sellette;
   /* essieux moteurs : ponts, soufflets, tirants ; prises d'air et électrique derrière la cabine */
   for (const z of [...new Set(S.roues.filter(r => r.dbl).map(r => r.z))]) { A.c('chassis', .10, 1.7, 'x', 0, .52, z, 18); A.geo('chassis', new THREE.SphereGeometry(.26, 22, 14), .05, .53, z); for (const s of [-1, 1]) A.b('chassis', .10, .05, .56, s * .38, .435, z + .20, .012); } A.c('chassis', .075, 1.9, 'x', 0, .52, e1, 16); poser(G, texte('DP-770-VT', .52, .11, { c: '#101214', fond: '#f4f5f4', k: .86 }), 0, .47, e1 - 1.5565, Math.PI); poser(G, texte('DP-770-VT', .52, .11, { c: '#101214', fond: '#f4f5f4', k: .86 }), 0, .62, e1 + 6.05, 0);
+  /* arrière : traverse et deux blocs de feux */ A.b('chassis', 1.90, .09, .06, 0, .67, e1 + 5.99, .012); for (const s of [-1, 1]) { A.b('chassis', .07, .22, .05, s * .42, .78, e1 + 5.97, .01); feux(A, s, .86, .67, e1 + 6.035, false); A.b('chevR', .30, .12, .012, s * .56, .67, e1 + 6.026, .004); }
   G.add(A.fin(M)); const Rz = roues(S.roues, M); for (const q of Rz) G.add(q.g);
   return { f, G, M, solo: true, cab, vol, conducteur, ext, volC: [0, 0], poste: posteT(e1), dz: f.dz, poulies: [], guides: () => [], oriente() { },
     peindre(c, h) { M.caisse.color.set(c); M.grue.color.set(h); },

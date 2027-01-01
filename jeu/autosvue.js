@@ -4,7 +4,7 @@ import { octets, texture } from './matieres.js';
 import { Atelier, matieres, salir, std, texte, poser, lisser } from './modeles.js';
 import { modeleHomme } from './homme.js';
 import { amenage } from './assistance.js';
-import { amenagePneus } from './pneus.js';
+import { amenagePneus } from './pneus.js'; import { feuxArriere } from './feuxar.js';
 const PI = Math.PI, F = {};
 const enCours = {}; export const chargerAuto = id => enCours[id] ||= charge(id).catch(e => { delete enCours[id]; throw e; }), autoPrete = id => !!F[id];
 async function charge(id) { const [j, b] = await Promise.all([octets(`a_${id}.json`), octets(`a_${id}.bin`)]), D = JSON.parse(new TextDecoder().decode(j)), P = {};
@@ -95,6 +95,7 @@ export function modeleAuto(id, couleur) {
 const dessus = G => { const r = new THREE.Raycaster(), bas = new THREE.Vector3(0, -1, 0); G.updateMatrixWorld(true); return (x, z) => { r.set(new THREE.Vector3(x, 3, z), bas); return r.intersectObject(G, true).find(q => q.face && q.point.y > .9)?.point.y ?? 9; }; };
 export function modeleVoitureJ(f, couleur) {
   const V = modeleAuto(f.id, couleur), { G, M, W } = V, H = f.hab; if (!F[f.id].D.vol) Object.assign(M, matHabitacle(H)); M.clign = M.clignG;
+  const fa = f.assistance ? feuxArriere(V, f.id, { xi: .855, xe: .998, z0: 2.436, z1: 2.305, bas: [.745, .745], haut: [1.405, 1.415], l: [['rouge', .36], ['clign', .18], ['blanc', .14], ['rouge', .22], ['fume', .10]] }) : f.pneus ? feuxArriere(V, f.id, { xi: .772, xe: .944, z0: 3.986, z1: 3.812, bas: [.775, .775], haut: [1.258, 1.322], l: [['rouge', .34], ['clign', .22], ['blanc', .16], ['rouge', .28]] }) : null;
   const I = F[f.id].D.vol ? dedans(f, V) : habitacle(M, H, f, dessus(G)); V.pres.add(I.G);
   /* attelage : traverse, col de cygne, boule, prise */
   { const T = new Atelier(), [, yb, zb] = f.attelage, zc = f.spec.boites[0][5] + f.spec.boites[0][2] - .10; T.b('noir', .72, .06, .07, 0, yb - .125, zc - .06, .012); T.t('noir', [[0, yb - .125, zc - .05], [0, yb - .135, zc + .06], [0, yb - .12, zb - .035], [0, yb - .07, zb], [0, yb - .015, zb]], .017, 12, 30); T.geo('chrome', new THREE.SphereGeometry(.025, 24, 18), 0, yb + .004, zb); T.c('chrome', .015, .03, 'y', 0, yb - .025, zb, 18); T.b('noir', .09, .012, .012, .07, yb - .10, zc + .03, .004); T.c('noir', .032, .035, 'z', .115, yb - .10, zc + .04, 24); T.b('noir', .050, .014, .02, .115, yb - .068, zc + .05, .004); G.add(T.fin(M)); } const co = modeleHomme({ vol: true, sol: SOL(H.c - .05 - H.sol - .02), th: 1.5, ec: .16 }).G, hp = [0, 1.055, .08], C = Math.cos(INC), N = Math.sin(INC); co.rotation.x = INC; co.position.set(-H.s, H.c - .05 - (hp[1] * C - hp[2] * N), H.h - (hp[1] * N + hp[2] * C)); G.add(co); { const T = co.userData.homme?.tete; if (T) T.rotation.x = -INC; }
@@ -102,5 +103,5 @@ export function modeleVoitureJ(f, couleur) {
   const op = [M.vitre.opacity, M.vitreF.opacity], e = [-H.s, H.c + .70, H.h - .03];
   return { ...V, f, solo: true, voiture: true, cab: { maj: I.cab.maj, ext: null }, vol: I.vol, volC: [0, 0], conducteur: co, poste: [e[0] + .8, e[1] - 2.2, e[2] + 4.2], dz: 0, phares: [f.lum[0], f.lum[1], f.lum[2]], poulies: [], guides: () => [], oriente() { },
     dansLaCabine(o) { M.vitre.opacity = o ? .06 : op[0]; M.vitreF.opacity = o ? .30 : op[1]; },
-    maj(d, dt, t) { d.roues.forEach((r, i) => { const q = W[i]; q.g.position.set(r.x, r.y, r.z); q.g.rotation.y = r.br; q.s.rotation.x = -r.rot; }); const set = (m, v) => { if (M[m]) M[m].emissiveIntensity = v; }, cl = d.clign && t % .8 < .42 ? 6 : 0; set('phare', d.feux ? (d.feux > 1 ? 9 : 5) : .3); set('clignG', cl); set('clignD', cl); set('stop', (d.frein > .05 && d.marche ? 7 : 0) + (d.feux ? 1.4 : .06)); set('recul', d.sens < 0 && d.marche ? 5 : 0); am?.(d, dt, t); I.cab.maj(d, dt); I.vol.userData.v.rotation.z = (d.roues[0].br + d.roues[1].br) * 6.5; } };
+    maj(d, dt, t) { d.roues.forEach((r, i) => { const q = W[i]; q.g.position.set(r.x, r.y, r.z); q.g.rotation.y = r.br; q.s.rotation.x = -r.rot; }); const set = (m, v) => { if (M[m]) M[m].emissiveIntensity = v; }, cl = d.clign && t % .8 < .42 ? 6 : 0; set('phare', d.feux ? (d.feux > 1 ? 9 : 5) : .3); set('clignG', cl); set('clignD', cl); set('stop', (d.frein > .05 && d.marche ? 7 : 0) + (d.feux ? 1.4 : .06)); set('recul', d.sens < 0 && d.marche ? 5 : 0); am?.(d, dt, t); fa?.(d, t); I.cab.maj(d, dt); I.vol.userData.v.rotation.z = (d.roues[0].br + d.roues[1].br) * 6.5; } };
 }

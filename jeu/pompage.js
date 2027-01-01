@@ -6,7 +6,7 @@ import { sortie } from './citerne.js';
 import { VANNE } from './reservoir.js';
 const V3 = THREE.Vector3, PI = Math.PI;
 /* les deux bouches de la pompe et son pupitre, à l'arrière du fourgon ; longueur d'un tuyau */
-export const BOUCHES = { asp: [-.60, 1.03, 2.50], ref: [-.26, 1.03, 2.50] }, LONG = 20;
+export const BOUCHES = { asp: [-.60, 1.03, 2.34], ref: [-.26, 1.03, 2.34] }, LONG = 20;
 export const NOMT = { asp: 'tuyau d\'aspiration', ref: 'tuyau de remplissage' };
 const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), d2 = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
 /* le fourgon qui sert cette citerne : le plus proche, portes ouvertes ou non */
