@@ -1,10 +1,10 @@
 {
- "numero": 64,
- "version": "1.19.6",
+ "numero": 65,
+ "version": "1.19.7",
  "date": "2027-01-01",
  "notes": [
-  "Éditeur de carte : un véhicule couché ou sur le toit se remet sur ses roues dès qu'on le prend",
-  "Éditeur de carte : la touche R redresse aussi les camions d'essai"
+  "Éditeur de carte : on déplace un véhicule même panier levé, flèche sortie ou stabilisateurs sortis",
+  "Éditeur de carte : seul un véhicule qui porte ou tire quelque chose est refusé"
  ],
  "web": [
   {
@@ -134,8 +134,8 @@
   },
   {
    "nom": "editeur.js",
-   "sha256": "f119420a5aca9460f8b26461d81941fe4e473ebe4a7b839c9927ceda438a159b",
-   "taille": 23331
+   "sha256": "aa18b82a957a68413fb71638899351cd526a9dba683b9837cbef1006349f9816",
+   "taille": 23267
   },
   {
    "nom": "engins.js",
