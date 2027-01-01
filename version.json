@@ -1,9 +1,12 @@
 {
- "numero": 57,
- "version": "1.18.5",
+ "numero": 58,
+ "version": "1.19.0",
  "date": "2027-01-01",
  "notes": [
-  "Construction : clic droit ou Échap annule et ramène à la liste des bâtiments, sans rien poser ni payer"
+  "Éditeur de carte : clic droit deux fois sur un véhicule ou un bâtiment pour le vendre (carrière) ou l'enlever du dépôt (mode libre)",
+  "Mode libre : dans Mes véhicules, choisis ceux que tu gardes au dépôt et remets les autres quand tu veux",
+  "Tracteur MAN : le feu arrière droit a enfin ses verres",
+  "Un véhicule enlevé ou vendu ne laisse plus de plancher invisible derrière lui"
  ],
  "web": [
   {
@@ -133,8 +136,8 @@
   },
   {
    "nom": "editeur.js",
-   "sha256": "c3f59cf6ca7fcb0dd4a4abd4201f2e925ce678ee8a682fe5eacf0e5aee71af41",
-   "taille": 20828
+   "sha256": "a1dd0d842135945c3cc359cd67d4a047bcca370b43344d5cae7e83d846ce950d",
+   "taille": 22132
   },
   {
    "nom": "engins.js",
@@ -198,8 +201,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "7e5d13c33c6980398a400c93f5522aad38c832d3df6c193c05eda323ebcb7365",
-   "taille": 212112
+   "sha256": "216a51291331dc9b20cffd4b6638782e9676d1882bf4f41ae12cb271a58e45c7",
+   "taille": 213079
   },
   {
    "nom": "lanceur.html",
@@ -1913,8 +1916,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "23bb1a0eb9992781778e774ec368d2ce19ddb8b50d737632f102bbb14f628139",
-   "taille": 34316
+   "sha256": "eea01cbcec35466725b9ab17b42e0cbd0b8bdefeb9c01389aaedb0cf1fb8a449",
+   "taille": 35154
   },
   {
    "nom": "modeles.js",
@@ -1948,8 +1951,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "55bf3ed57a4ccd86e63e5cac273c122ab2dc5d0ee5f5bf1357edfe9bc1857dbf",
-   "taille": 23082
+   "sha256": "094fd5ff6fb8721d3422c9f5b350c659c4e02d90f909751dee09b7cb3e9baa04",
+   "taille": 23157
   },
   {
    "nom": "plateau.js",
@@ -1998,8 +2001,8 @@
   },
   {
    "nom": "porteenginsvue.js",
-   "sha256": "26968655cfc5e4d0780f5872cc0bed6de05a4c65f92e26146c791a903e68a05a",
-   "taille": 18529
+   "sha256": "000f0e612a74b931ab43473bdabb85f012d02550148c1647bed7110e93e1a700",
+   "taille": 18833
   },
   {
    "nom": "post.js",

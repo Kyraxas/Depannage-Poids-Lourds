@@ -82,7 +82,7 @@ export class Vehicule extends Corps {
     for (const r of this.roues) {
       const o = this.point([r.x, H, r.z], r.P), a = r.ap; r.couple ||= 0;
       let h = up[1] > .25 ? M.rayon(o, dn, H + r.f + .02) : null, pl = null;
-      for (const p of M.plans) if (p.A !== this && p.on) { const t = p.coupe(o, dn, h ? h.d : H + r.f + .02); if (t !== null) { h = { d: t, n: { x: p.Y[0], y: p.Y[1], z: p.Y[2] }, fixe: true }; pl = p; } }
+      for (const p of M.plans) if (p.A !== this && p.on && !p.A.ote) { /* ote : rangé hors du dépôt, son plancher n'existe plus */ const t = p.coupe(o, dn, h ? h.d : H + r.f + .02); if (t !== null) { h = { d: t, n: { x: p.Y[0], y: p.Y[1], z: p.Y[2] }, fixe: true }; pl = p; } }
       /* dans la boue, la roue s'enfonce : le sol est plus bas qu'il n'en a l'air */ const so = h && !pl ? this.crampe(M.matiere(o[0] + dn.x * h.d, o[2] + dn.z * h.d, h.fixe)) : null; if (so?.enf) h.d += so.enf * Math.min(1, r.R * 1.6);
       if (pl !== r.plan) { r.plan = pl; a.a = a.b = 0; } r.A = pl && !pl.A.hors ? pl.A : null;
       if (!h || H - h.d + r.f <= 0) { r.plan = r.A = null; a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, this.tire && this.essieu && Math.abs(r.z - (this.arr ? this.essieuAr : this.essieu)[2]) < .3 ? r.R : r.R - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
