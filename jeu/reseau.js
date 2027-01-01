@@ -1,5 +1,5 @@
 // Dépannage Poids Lourds : la liaison entre les joueurs. PeerJS met en relation, puis les ordinateurs se parlent directement.
-export const PROTO = 21, MAX = 4;
+export const PROTO = 22, MAX = 4;
 const PRE = 'depannage-pl-', ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TAILLE = 5; let P = null;
 const charger = () => P ? Promise.resolve(P) : new Promise((ok, non) => { const s = document.createElement('script'); s.src = 'peerjs.min.js'; s.onload = () => ok(P = window.Peer || window.peerjs.Peer); s.onerror = () => non(new Error('Le module réseau ne se charge pas.')); document.head.append(s); });
 const hasard = () => { const a = crypto.getRandomValues(new Uint8Array(TAILLE)); return Array.from(a, x => ALPHA[x % ALPHA.length]).join(''); };

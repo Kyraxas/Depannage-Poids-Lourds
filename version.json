@@ -1,11 +1,10 @@
 {
- "numero": 70,
- "version": "1.21.3",
+ "numero": 71,
+ "version": "1.21.4",
  "date": "2027-01-02",
  "notes": [
-  "Points d'accroche sur les flancs de tous les véhicules du dépôt, pour relever un camion couché",
-  "Les anneaux s'affichent sur tous les véhicules proches, plus seulement sur les premiers",
-  "Mes véhicules : bouton pour remettre le tien sur ses roues quand il est retourné"
+  "Éditeur de carte : l'hôte peut déplacer et redresser le véhicule d'un ami, il le retrouve au même endroit chez lui",
+  "Le bouton pour remettre son véhicule sur ses roues cherche une place libre : il ne se recouche plus contre un mur"
  ],
  "web": [
   {
@@ -135,8 +134,8 @@
   },
   {
    "nom": "editeur.js",
-   "sha256": "aa18b82a957a68413fb71638899351cd526a9dba683b9837cbef1006349f9816",
-   "taille": 23267
+   "sha256": "71ccedb4d9bc54e09fc958bd0cfeef6a0c943c237d64cbb0a963c4f0f044066f",
+   "taille": 23637
   },
   {
    "nom": "engins.js",
@@ -150,8 +149,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "eab117a98a615fa517258966c9ac2436e70e4c14ef8d61c7b019d325c87c5280",
-   "taille": 43837
+   "sha256": "39bffc154df15383704406c0dfe9f550c27a15a63398a244a162c54c8adf9e55",
+   "taille": 44042
   },
   {
    "nom": "equipement.js",
@@ -200,8 +199,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "13518ad6e2b468a99ba0690c68cd56d2fd4d6588872daccc78228ad90cfb00e0",
-   "taille": 232398
+   "sha256": "08f70443a5bfb917d784fb665d882f482b33c5c7eaba057f6955246cb92bdf94",
+   "taille": 234162
   },
   {
    "nom": "lanceur.html",
@@ -2025,7 +2024,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "65b7437460dc688f4bab673d18ca96bd8de3d2566bbad7a61ca89fcbc30b695f",
+   "sha256": "077e97ea316dd5751a066de8aa2178a50f87d8cf78c6adf3aabe598553c628eb",
    "taille": 6894
   },
   {
