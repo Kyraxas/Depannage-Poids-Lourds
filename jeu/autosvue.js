@@ -4,6 +4,7 @@ import { octets, texture } from './matieres.js';
 import { Atelier, matieres, salir, std, texte, poser, lisser } from './modeles.js';
 import { modeleHomme } from './homme.js';
 import { amenage } from './assistance.js';
+import { amenagePneus } from './pneus.js';
 const PI = Math.PI, F = {};
 const enCours = {}; export const chargerAuto = id => enCours[id] ||= charge(id).catch(e => { delete enCours[id]; throw e; }), autoPrete = id => !!F[id];
 async function charge(id) { const [j, b] = await Promise.all([octets(`a_${id}.json`), octets(`a_${id}.bin`)]), D = JSON.parse(new TextDecoder().decode(j)), P = {};
@@ -42,7 +43,7 @@ const FINI = {
   'fourgon'(A, G, M) { const pl = (z, y, r, rx) => poser(G, texte('DP-011-FG', .50, .105, { c: '#101214', fond: '#f4f5f4', k: .86 }), 0, y, z, r, rx); pl(-2.58, 0.44, PI, 0); pl(2.525, 0.48, 0, 0); },
   x6(A, G, M) { const pl = (z, y, r, rx) => poser(G, texte('DP-006-XM', .50, .105, { c: '#101214', fond: '#f4f5f4', k: .86 }), 0, y, z, r, rx); pl(-2.372, .565, PI, 0); pl(2.566, .860, 0, 0); },
 };
-const COUL = { golf: 0x7f0d12, x6: 0x0b1f4a, pickup: 0xe9ebec, break: 0x3c4249, suv: 0x3f7d1c, petit: 0x8d867a, fourgon: 0x101113, assistance: 0xf2b705 };
+const COUL = { golf: 0x7f0d12, x6: 0x0b1f4a, pickup: 0xe9ebec, break: 0x3c4249, suv: 0x3f7d1c, petit: 0x8d867a, fourgon: 0x101113, assistance: 0xf2b705, pneus: 0xf2b705 };
 /* le combiné : vitesse, compte-tours, rapport, voyants */
 function compteurs(E, vmax) {
   const c = document.createElement('canvas'); c.width = 640; c.height = 240; const x = c.getContext('2d'), tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; const e = new THREE.Mesh(new THREE.PlaneGeometry(.264, .099), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); let der = 1; const diesel = E.type === 'diesel', max = Math.ceil(E.nmax / 1000) + 1, vm = Math.ceil(vmax * 3.6 / 40) * 40 + 20;
@@ -95,7 +96,7 @@ export function modeleVoitureJ(f, couleur) {
   const I = F[f.id].D.vol ? dedans(f, V) : habitacle(M, H, f); V.pres.add(I.G);
   /* attelage : traverse, col de cygne, boule, prise */
   { const T = new Atelier(), [, yb, zb] = f.attelage, zc = f.spec.boites[0][5] + f.spec.boites[0][2] - .10; T.b('noir', .72, .06, .07, 0, yb - .125, zc - .06, .012); T.t('noir', [[0, yb - .125, zc - .05], [0, yb - .135, zc + .06], [0, yb - .12, zb - .035], [0, yb - .07, zb], [0, yb - .015, zb]], .017, 12, 30); T.geo('chrome', new THREE.SphereGeometry(.025, 24, 18), 0, yb + .004, zb); T.c('chrome', .015, .03, 'y', 0, yb - .025, zb, 18); T.b('noir', .09, .012, .012, .07, yb - .10, zc + .03, .004); T.c('noir', .032, .035, 'z', .115, yb - .10, zc + .04, 24); T.b('noir', .050, .014, .02, .115, yb - .068, zc + .05, .004); G.add(T.fin(M)); } const co = modeleHomme({ vol: true, sol: SOL(H.c - .05 - H.sol - .02), th: 1.5, ec: .16 }).G, hp = [0, 1.055, .08], C = Math.cos(INC), N = Math.sin(INC); co.rotation.x = INC; co.position.set(-H.s, H.c - .05 - (hp[1] * C - hp[2] * N), H.h - (hp[1] * N + hp[2] * C)); G.add(co); { const T = co.userData.homme?.tete; if (T) T.rotation.x = -INC; }
-  const am = f.assistance ? amenage(V) : null;
+  const am = f.assistance ? amenage(V) : f.pneus ? amenagePneus(V) : null;
   const op = [M.vitre.opacity, M.vitreF.opacity], e = [-H.s, H.c + .70, H.h - .03];
   return { ...V, f, solo: true, voiture: true, cab: { maj: I.cab.maj, ext: null }, vol: I.vol, volC: [0, 0], conducteur: co, poste: [e[0] + .8, e[1] - 2.2, e[2] + 4.2], dz: 0, phares: [f.lum[0], f.lum[1], f.lum[2]], poulies: [], guides: () => [], oriente() { },
     dansLaCabine(o) { M.vitre.opacity = o ? .06 : op[0]; M.vitreF.opacity = o ? .30 : op[1]; },

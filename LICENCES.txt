@@ -11,6 +11,9 @@ allégés, repeints, et leurs logos retirés.
 - « Iveco Daily Van 2014 », par Max (Sketchfab) : le fourgon d'assistance,
   sans les logos ni la plaque, arrière aménagé pour le jeu.
   https://sketchfab.com/3d-models/iveco-daily-van-2014-30003fba5b074d6eb7bc74fd5e1e7d19
+- « Mercedes Benz Sprinter 2006 », par Max (Sketchfab) : le fourgon pneus,
+  rallongé, rehaussé, sans les logos ni les plaques, aménagé pour le jeu.
+  https://sketchfab.com/3d-models/mercedes-benz-sprinter-2006-f69de1315bb049c8946d57f6006acd73
 - « Vulcan-V70 », par tspielman10 (Sketchfab) : équipement de dépannage.
   https://sketchfab.com/3d-models/vulcan-v70-9b3b970535de4826bff638e0a23e9135
 - « Flatbed Trailer », par Arsen Ismailov (Sketchfab) : semi-remorque.

@@ -172,6 +172,15 @@ Object.assign(FICHES, {
     hab: { c: 1.10, h: -1.22, s: .5022, la: .84, sol: .60, toit: 2.05, zb: -2.35, yb: 1.45, ar: 0, fin: -.82, siege: 0x3b3f44, e: .05 },
     spec: { m: 4050, com: [0, .86, -.10], I: inertie(4050, 5.8, 2.1, 2.2), groupe: 'camion', trainee: 2.4, roues: vl(.91994, .91994, 2.1179, .3787, 925, 1100, 'ar', 1.5802), boites: [[1.02, .42, 2.86, 0, .86, -.28], [.94, .48, 2.02, 0, 1.74, .58]] },
   }),
+  /* le fourgon pneus : machine à pneus sur coulisse, sortie par la porte latérale */
+  pneus: auto({
+    id: 'pneus', pneus: true, nom: 'Fourgon pneus poids lourds', court: 'Fourgon pneus', texte: 'L\'atelier pneus sur roues : la machine sort par la porte latérale sur sa coulisse, groupe hydraulique, compresseur, cric et pneus de camion à bord.', prix: 64000, coul: 0xf2b705, essieux: '4x2', cuve: 75, nb: 1, son: 'diesel',
+    carac: [['Moteur', 'Diesel 3.0 V6'], ['Puissance', '190 ch'], ['Couple', '440 Nm'], ['Places', '2'], ['Machine à pneus', '13 à 26 pouces'], ['Pneus à bord', '4']],
+    mot: { type: 'diesel', cv: 190, nm: 440, n0: 750, n1: 1500, n2: 2700, nmax: 4200 }, boite: [5.0, 2.61, 1.52, 1, .78, .68], pont: 3.9, vmax: 39, freins: [4800, 4000], masses: { m0: 4400, c0: [0, .92, .50] },
+    e1: -1.9271, piv: 2.4094, lum: [.74, .98, -2.68], ech: [-.62, .33, 3.60], pz: -1.00, attelage: [0, .42, 4.20], charge: 2.5,
+    hab: { c: 1.19, h: -.80, s: .4813, la: .82, sol: .62, toit: 2.40, zb: -2.0, yb: 1.50, ar: 0, fin: -.42, siege: 0x3b3f44, e: .05 },
+    spec: { m: 4400, com: [0, .92, .50], I: inertie(4400, 6.9, 2.0, 2.7), groupe: 'camion', trainee: 2.7, roues: vl(.8361, .8361, 1.9271, .3668, 980, 1220, 'ar', 2.4094), boites: [[.96, .38, 3.40, 0, .82, .55], [.88, .66, 2.55, 0, 1.98, 1.35]] },
+  }),
   fourgon: auto({
     id: 'fourgon', nom: 'Fourgon américain V8', court: 'Fourgon V8', texte: 'Un vieux fourgon de 1992 : V8 qui gronde, propulsion et beaucoup de place derrière. Il ne va pas vite, mais il tire fort. Livré avec le porte-voiture si tu n\'en as pas.', prix: 14500, coul: 0x101113, essieux: '4x2', cuve: 125, nb: 1,
     carac: [['Moteur', 'V8 essence'], ['Puissance', '210 ch'], ['Couple', '420 Nm'], ['Places', '2'], ['Sur la remorque', '2,5 t']],
