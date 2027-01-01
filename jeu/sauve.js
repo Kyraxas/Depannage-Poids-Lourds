@@ -10,7 +10,7 @@ export async function effacer(n) { delete cache[n]; try { localStorage.removeIte
 
 const corps = c => ({ p: l3([...c.p]), q: l3([c.q.x, c.q.y, c.q.z, c.q.w]) });
 const poser = (c, s) => { c.rb.setTranslation({ x: s.p[0], y: s.p[1] + .004, z: s.p[2] }, true); c.rb.setRotation({ x: s.q[0], y: s.q[1], z: s.q[2], w: s.q[3] }, true); c.rb.setLinvel({ x: 0, y: 0, z: 0 }, true); c.rb.setAngvel({ x: 0, y: 0, z: 0 }, true); c.charge(0); };
-const SIMPLES = ['marche', 'air1', 'air2', 'parc', 'blocage', 'pdf', 'feux', 'gyro', 'plaques', 'km', 'travail', 'clign', 'ralenti', 'boue', 'gasoil'];
+const SIMPLES = ['marche', 'air1', 'air2', 'parc', 'blocage', 'pdf', 'feux', 'gyro', 'plaques', 'km', 'travail', 'clign', 'ralenti', 'boue', 'gasoil', 'sansAbs'];
 /* une de mes voitures, chargée sur ce plateau */
 const mienne = d => d.porte?.f && !d.porte.loin ? d.porte.f.id : '';
 /* cibles : tout ce qu'on peut accrocher, toujours dans le même ordre */

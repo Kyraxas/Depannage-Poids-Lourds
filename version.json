@@ -1,9 +1,12 @@
 {
- "numero": 62,
- "version": "1.19.4",
+ "numero": 63,
+ "version": "1.19.5",
  "date": "2027-01-01",
  "notes": [
-  "Voitures et fourgons : la caméra de recul montre la boule d'attelage, et la remorque une fois attelée"
+  "Touche I : coupe ou remet l'ABS et l'antipatinage, sur tous les véhicules",
+  "Différentiels bloqués : l'antipatinage se coupe tout seul, les roues tournent à fond pour sortir d'un fossé",
+  "Torpédo 6x6 : le dessous glisse mieux sur un talus",
+  "Alarme de renversement : elle se tait moteur éteint ou quand tu descends"
  ],
  "web": [
   {
@@ -23,8 +26,8 @@
   },
   {
    "nom": "autos.js",
-   "sha256": "f688ce21605527d895247741b33f17caaab1adbba78ef848f84b3e7c29c65987",
-   "taille": 7555
+   "sha256": "f7b09d89bb8370f7df241e4aca64dbabc34ee8895e2b5fe2b35cd16d8c044aca",
+   "taille": 7591
   },
   {
    "nom": "autosvue.js",
@@ -93,8 +96,8 @@
   },
   {
    "nom": "commandes.js",
-   "sha256": "528c8b9d6c969d039db4e3b9b54bd8d5d6bda7cba109df0d2d9c80b6937d1049",
-   "taille": 6456
+   "sha256": "90cd860c0e45d6a32a432de7caaa19bea2588e982f866108e87d5a03495b88cb",
+   "taille": 6514
   },
   {
    "nom": "cond6.woff2",
@@ -123,8 +126,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "2cafde0ad3681e0185c5514c40c2a2f2c059a32e47967150a0d30f3a43572673",
-   "taille": 37986
+   "sha256": "83d7e9ae0884da5e617c720aa9addf4adb8bb02ecc45d73ccab5b3d65821fdb4",
+   "taille": 38177
   },
   {
    "nom": "depot.js",
@@ -188,8 +191,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "bc6b30ac7c11321c63ae09d8feeb3d9efd348ad7955e03762a4ba6972f9fefac",
-   "taille": 21914
+   "sha256": "fd849ff687e2eb8414eb759ba449606966b0be928b217fc9dcd5dcc5945ffc96",
+   "taille": 21956
   },
   {
    "nom": "interventions.js",
@@ -198,8 +201,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "f440841c0e423c8c05a89348cec2229e44d564e99ac168c81e9a1579fe7c4129",
-   "taille": 213308
+   "sha256": "1612843e1a19f13183aacd3ed5085f554ccc6cdd1a4591bb0dc84674cb3660a2",
+   "taille": 213863
   },
   {
    "nom": "lanceur.html",
@@ -2048,8 +2051,8 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "53c6dd2ff31d69ee05ac2c5c5bc419e9a8487f3fdea249999714fdcc791bed2a",
-   "taille": 9146
+   "sha256": "dcfb41ac500f2f7f3146688cf0e60723b3339d046a362ff9de35b501d53ea657",
+   "taille": 9157
   },
   {
    "nom": "sites.js",
@@ -2093,8 +2096,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "fda4dce1737f18987c79dcba59dbad19af51e6ae94c93983c5c1240fc6ba617d",
-   "taille": 30347
+   "sha256": "d3b52aac97c68a01a8afa10ad27855dbc9da843b921210db0eac2df8ba80fcca",
+   "taille": 30356
   },
   {
    "nom": "voitures.js",

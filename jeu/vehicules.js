@@ -105,7 +105,7 @@ export const FICHES = {
     geo: { fixe: true, un: true, tour: [0, 2.30, 1.35], recul: 1, base: 4.38, sortie: 3.8, elMax: 50 * DEG, elMin: 10 * DEG, repos: 12 * DEG, poulie: .16, panier: [4.62, 2.15, 1.85], pieds: [[-1, 4.32, .80, 0], [1, 4.32, .80, 0]], course: .85, haut: .60, avant: [0, .99, -5.56] },
     masses: { m0: 17800, c0: [0, 1.22, .12], mt: 1000, yt: 2.0, mb: 1600, mx: 850 }, fl: [.21, .27, 1.8], cap: capFixe(14, 24, 5, 8), capPan: pan(15, 4.4), treuil: 16e3, tPan: '15',
     e1: -3.72, piv: 2.36, pont: 4.75, moteur: 1.16, freins: [22000, 22000],
-    spec: { m: 21250, com: [0, 1.4, .5], I: [1.25e5, 1.3e5, 2.6e4], groupe: 'camion', trainee: 7.8, cram: 1, roues: [[-3.72, 1, 3250], [1.60, 0, 3690], [3.12, 0, 3690]].flatMap(([z, dir, N]) => [-1.04, 1.04].map(x => ({ x, z, R: .66, N0: N * G, dir, mot: true, dbl: false, f: .14, Iw: 46 }))),
+    spec: { m: 21250, com: [0, 1.4, .5], I: [1.25e5, 1.3e5, 2.6e4], groupe: 'camion', trainee: 7.8, cram: 1, fr: .20, roues: [[-3.72, 1, 3250], [1.60, 0, 3690], [3.12, 0, 3690]].flatMap(([z, dir, N]) => [-1.04, 1.04].map(x => ({ x, z, R: .66, N0: N * G, dir, mot: true, dbl: false, f: .14, Iw: 46 }))),
       boites: [[1.05, .22, 3.9, 0, 1.12, .25], [1.22, 1.22, 1.08, 0, 2.78, -2.22], [1.16, .62, .86, 0, 1.64, -4.17], [1.25, .50, 2.65, 0, 1.55, 1.45], [1.18, .17, .16, 0, 1.0, -5.36]] },
   },
   colosse: {
