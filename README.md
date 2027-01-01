@@ -61,6 +61,18 @@ On peut aussi partir dans le même camion. À pied, près de la porte passager, 
 - **L'équipe :** un mécano répare à ta place, un chauffeur prend des interventions avec un de tes camions pendant que tu fais autre chose.
 ![Le dépôt agrandi](images/depot.jpg)
 
+- **Les gros chantiers :** semi entière couchée à relever puis à dételer, citerne à vider avec la motopompe avant de la lever, camion au fond d'un ravin à remonter avec 60 m de câble, camion embourbé, camion accidenté à prendre par l'arrière. À partir de deux joueurs en ligne arrivent aussi ceux qui demandent plusieurs dépanneuses : la semi couchée et le carambolage de nuit.
+- **Comme un vrai dépanneur :** cônes et triangle dans le coffre, et les voitures ralentissent et passent à tour de rôle. Avant de rouler, on démonte l'arbre de transmission, on branche l'air et on pose la rampe de feux derrière le camion tiré.
+- **L'entretien :** pneus, freins et vidange s'usent avec les kilomètres et se refont à l'atelier.
+
+![Une citerne couchée, vidée dans une bâche souple](images/citerne.jpg)
+
+![Semi entière couchée](images/semi.jpg)
+
+![Carambolage de nuit, sous la pluie](images/carambolage.jpg)
+
+![Un camion remonté du ravin](images/ravin.jpg)
+
 - **Les dépannages sur place :** crevaison, batterie à plat, moteur qui chauffe, panne sèche. On répare au bord de la route avec l'outillage du camion, sans remorquer.
 - **La partie :** elle s'enregistre toute seule, avec quatre emplacements en plus. La peinture, les jantes (alu poli ou peintes) et le nom de l'entreprise, inscrit sur les portières et le hangar, se changent à l'atelier, au fond du hangar.
 
@@ -85,6 +97,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Ave
 - `jeu/phys.js` : le moteur physique. `jeu/depanneuse.js` : la dépanneuse et les camions à dépanner. `jeu/monde.js` : le terrain.
 - `jeu/vehicules.js` : la fiche de chaque camion. `jeu/camion.js`, `jeu/bras.js`, `jeu/flechefixe.js`, `jeu/equipement.js`, `jeu/modeles.js` : les camions, les stabilisateurs, les vérins et le panier. `jeu/homme.js`, `jeu/telecommande.js` : l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
 - `jeu/depot.js`, `jeu/batiments.js`, `jeu/props.js` : le dépôt et ses constructions. `jeu/carriere.js`, `jeu/gestion.js`, `jeu/parc.js` : l'argent, les interventions, la fourrière et les employés.
+- `jeu/interventions.js`, `jeu/attirail.js`, `jeu/balises.js`, `jeu/citerne.js`, `jeu/ensemble.js`, `jeu/accident.js`, `jeu/sites.js` : le déroulé des missions, la préparation du remorquage, le balisage, la citerne, les semis attelées, les camions enfoncés et les chantiers.
 - `lanceur.go` et `fenetre_windows.go` : le launcher Windows et ses mises à jour.
 - `python3 outils/publier.py 0.4 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.
 

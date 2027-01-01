@@ -119,7 +119,7 @@ export function creerEquipe(j) {
   const defi = v => ({ k: v.def.k, t: v.def.t, c: v.def.c || 0, cle: v.def.cle || '', lie: v.def.lie || '', o: v.def.o || 0, i: v.ido, m: v.maitre, e: objet(v) });
   Eq.valide = d => d && (d.k === 'b' ? typeof d.t === 'number' && d.t > 0 && d.t < 40 : d.k === 'c' && Object.hasOwn(CLIENTS, d.t)) && typeof d.i === 'number' && sain(d.e, 15);
   Eq.poser = (v, d) => { v.ido = d.i; v.maitre = undefined; const e = d.e; v.rb.setTranslation({ x: e[1], y: e[2], z: e[3] }, true); v.rb.setRotation({ x: e[4], y: e[5], z: e[6], w: e[7] }, true); devenir(v, d.m); v.T = [{ t: -1e9, e }]; v.charge(0); };
-  Eq.etat = (v, k, x) => { if (Eq.on && v.ido) R.dit({ k: 'et', i: v.ido, e: k, x: x ? 1 : 0 }); };
+  Eq.prep = (v, k, x) => { if (Eq.on && v.ido) R.dit({ k: 'et', i: v.ido, e: k, x: x ? 1 : 0 }); };
   Eq.balises = l => { if (Eq.on) R.dit({ k: 'bal', l }); };
   Eq.porte = P => { if (Eq.on) R.dit({ k: 'po', c: P.c, b: P.but }); };
   Eq.facture = f => { if (Eq.on && Eq.hote) R.dit({ k: 'fac', f }); };

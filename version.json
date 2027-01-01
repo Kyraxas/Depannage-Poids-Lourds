@@ -1,24 +1,40 @@
 {
- "numero": 38,
- "version": "1.11.0",
+ "numero": 39,
+ "version": "1.12.0",
  "date": "2027-01-01",
  "notes": [
-  "Le panier est refait entièrement comme sur les vrais camions : un bras complet avec son coude, sa jambe et son pied, sur les six dépanneuses.",
-  "Flèches fixes : le bras et la flèche sont d'une seule pièce. Lever la flèche lève le panier, et la rallonge noire sort pour lever au câble.",
-  "Rotatives : la grue passe au-dessus du bras. Il faut la lever avant de pouvoir déplier le panier.",
-  "Les roues se posent dans des paniers qui s'écartent à la largeur du camion, avec une sangle par-dessus.",
-  "Tes parties d'avant sont reprises. En multijoueur, tout le monde doit avoir cette version."
+  "Semi entière couchée et carambolage de nuit : ces chantiers n'arrivent que si vous êtes au moins deux en ligne",
+  "Citerne couchée à vider avec la pompe, camion au fond du ravin, camion embourbé, camion accidenté à prendre par l'arrière",
+  "Cônes et triangle dans le coffre : les voitures ralentissent et passent à tour de rôle",
+  "Arbre de transmission à démonter et rampe de feux à poser avant de rouler",
+  "Entretien à l'atelier : pneus, freins, vidange",
+  "Lampe frontale à pied la nuit, et le camion remorqué ne penche plus dans les virages"
  ],
  "web": [
   {
+   "nom": "accident.js",
+   "sha256": "ad13147480c95dc8d0e3196f162b93defd36e4997bf72cd216d8234d0e77d59a",
+   "taille": 2908
+  },
+  {
+   "nom": "attirail.js",
+   "sha256": "1071b64860271c2029d075b394b590d16858aef65a1bebacd15101ae3a012213",
+   "taille": 7323
+  },
+  {
    "nom": "autos.js",
-   "sha256": "70a3200915ee955c9bc326d0dc089f2a9b2ee087ef4b27c94d5e8bf23e38b47e",
-   "taille": 7448
+   "sha256": "54d1c5d1a8d83d8b0f8c9d1ddd3927d8a8460792462e0edf1cd79f63a3faea44",
+   "taille": 7518
   },
   {
    "nom": "autosvue.js",
    "sha256": "ea992a5a1396a707103bbf1c0ec79aef64878814bfb90f1c7508569338878dd2",
    "taille": 28750
+  },
+  {
+   "nom": "balises.js",
+   "sha256": "3017e9b84f7cd3093a459e536e4f39b424a43f30a302a99c04b88857d947ecdf",
+   "taille": 6190
   },
   {
    "nom": "barlow5.woff2",
@@ -37,18 +53,23 @@
   },
   {
    "nom": "bras.js",
-   "sha256": "a7190214fd74c321d3b7304c0d8a480df7baf3c77d734ac5607293ca5e544686",
-   "taille": 19371
+   "sha256": "6b2c883e1f0f13e22424f9d58f89a2d94d6ee0a9f0689b94db87c2822fa0e183",
+   "taille": 21341
   },
   {
    "nom": "camion.js",
-   "sha256": "4b11ee7e9e28ec50945065805b00b123a606905a05145660e3298dca66cf29a1",
-   "taille": 35662
+   "sha256": "933cf4c4f8a1b2de299b971dd15801f3ff29f4a5f58ad45fba0eeb3d53e7792b",
+   "taille": 40887
   },
   {
    "nom": "carriere.js",
-   "sha256": "e231c4d0bd558cac22332177f2f4cafbcb76d1e2bd8d4ea47ad62bd9f964c2c8",
-   "taille": 15313
+   "sha256": "891e7740a7e5ca03941796aa8c248cbfe83dec9f625a2b142e9f605f207fff07",
+   "taille": 22045
+  },
+  {
+   "nom": "citerne.js",
+   "sha256": "11e42e6f4746898b2b0e311250555a3836d6595d303461b5d03f70722e89f46c",
+   "taille": 16846
   },
   {
    "nom": "clients.js",
@@ -82,18 +103,18 @@
   },
   {
    "nom": "decor.js",
-   "sha256": "da0fb0b2efaa726e1971495195c28caf4a13be8a81b0853222a66bb8cbbf5c5c",
-   "taille": 46247
+   "sha256": "39de56363e9844dcd1c48cf870982cc6c8dce5b689ae81a0524f3ced326d82ee",
+   "taille": 47050
   },
   {
    "nom": "depannes.js",
-   "sha256": "9dbaa4edb3d12fbb7ce73f876b80c17cbfd6b18da72cd8edbd0870919c1ca5a0",
-   "taille": 7140
+   "sha256": "9937d4cf20fdfbedf971ea9c59aa0dfc09c3f664cc6fd623b08a89c8faa47c09",
+   "taille": 7206
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "d85090689d121399c1c4f7942ed5661ea39da2bf341fc323f256be9938369967",
-   "taille": 32037
+   "sha256": "a021e128192b17b4a91aec0611b7cfe30b26d61b6ad05cb59938a0875b8e27c2",
+   "taille": 35493
   },
   {
    "nom": "depot.js",
@@ -106,9 +127,14 @@
    "taille": 7986
   },
   {
+   "nom": "ensemble.js",
+   "sha256": "3f6bbe37fe24028a9be03908582d6424cddb51affba5df1fbb99f4b5d1200f77",
+   "taille": 2633
+  },
+  {
    "nom": "equipe.js",
-   "sha256": "3caf35001d466db813980480d2569dd10542e6bce99ad72b8f374f1ed4ce5d69",
-   "taille": 31836
+   "sha256": "e569eec5b77df3b0b4a7de7f6947ae8f7776347d33fe4ac40e497e1df622a91c",
+   "taille": 34359
   },
   {
    "nom": "equipement.js",
@@ -132,8 +158,8 @@
   },
   {
    "nom": "gestion.js",
-   "sha256": "99332e76cabd2c44a4d25ef13eba7ebcff7b45e08d865a34fd88da835f666b2d",
-   "taille": 8522
+   "sha256": "61c2759cfe19d6c9e14b1882aac772d047a3654aa74c1bab8c830cf204b6e303",
+   "taille": 8604
   },
   {
    "nom": "homme.js",
@@ -142,18 +168,18 @@
   },
   {
    "nom": "index.html",
-   "sha256": "c9578d7f953bad7d97d7d09cbaeb7522199c3e07ab28edda603940643867ce8a",
-   "taille": 20841
+   "sha256": "0ce811d15db55db660fbceb88c7f47d81b1ffe143ed0d7fe68fb3e4199ab3532",
+   "taille": 20891
   },
   {
    "nom": "interventions.js",
-   "sha256": "14671976199b0c313fe8884e65eb7aff6a17462be25899d26df9d595c2334797",
-   "taille": 9471
+   "sha256": "5ef97c2203a6eeac9007022ce7fbb67a008b80c64e3718746501dc53107f49e6",
+   "taille": 14291
   },
   {
    "nom": "jeu.js",
-   "sha256": "e95058afe9fd26987d4ec4066319ba23fd1d71c58575237dc0ceb9e6656af158",
-   "taille": 161827
+   "sha256": "cf2db0538a2bb66072e5037e55627b7e261eb0a1fd74ff82205e9d458c72344b",
+   "taille": 172334
   },
   {
    "nom": "lanceur.html",
@@ -1477,8 +1503,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "650482f0bf77d8d0a81590a7f62d9c85525d8d572dd44a97b1d8ca5c65144f8d",
-   "taille": 29063
+   "sha256": "a2000e2848f8db7abee77460f142e9a19cd7ef8f365ca4bbf4943481b91bbfcb",
+   "taille": 29887
   },
   {
    "nom": "modeles.js",
@@ -1487,8 +1513,8 @@
   },
   {
    "nom": "monde.js",
-   "sha256": "c28b35b8e1fa81f526a8691bd1e75a089f8683f01f036706216893cb965a0e50",
-   "taille": 17055
+   "sha256": "6c14d197604df5d8a2b9b97542db1dc99ef5fb0abdbe110fdb14211b89bd1b6f",
+   "taille": 19520
   },
   {
    "nom": "ombre.js",
@@ -1512,8 +1538,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "2087592b7906691467e881e53a229c89d5d284acddc47e3768f0c826df7bcc74",
-   "taille": 20740
+   "sha256": "d2aff89e90a38f37acb57ff200cd1b392a18bfaea5dc4787b3e1bcd2cdfa64ee",
+   "taille": 21395
   },
   {
    "nom": "plateau.js",
@@ -1572,7 +1598,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "6c0c76323305c3fda1105a21bfd10d844d451949a88fe276ee5aa3c62ccef576",
+   "sha256": "d9f4c601147dde3c75c501df516cbb783cb8dbbfe12280eafbf87b51cb0f6b60",
    "taille": 6894
   },
   {
@@ -1592,13 +1618,18 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "5dde445316c461b3a503e407ed3053b606a3d78fb3d672d242e3302e140df458",
-   "taille": 7919
+   "sha256": "d731d787154f3d7d2c1d12d6585f98eba2c051daa6995f6e46e0488de714164c",
+   "taille": 8293
+  },
+  {
+   "nom": "sites.js",
+   "sha256": "e25cde3e15f10c8821db01e3eeb834a22454d654454c173a28b3bb4c1f139d0d",
+   "taille": 4532
   },
   {
    "nom": "son.js",
-   "sha256": "3a6e0276ef11ec460c76b546838f11e82a73a1c6fca9768323b1fbf8660f2ff4",
-   "taille": 11587
+   "sha256": "4912decd47e6fadb2f034491aede4b11a223c7c404dbe35374c335500807b0eb",
+   "taille": 11777
   },
   {
    "nom": "telecommande.js",
@@ -1617,8 +1648,8 @@
   },
   {
    "nom": "trafic.js",
-   "sha256": "fdd62372f8b5d16803f47c548fcc9f2bcabe7b273b09c09a7d49c52bf1a114f3",
-   "taille": 11000
+   "sha256": "1453095bb8cfcb14e803f72601805addede5164aa112db171a579788d81a6cc0",
+   "taille": 14397
   },
   {
    "nom": "vehicules.js",
