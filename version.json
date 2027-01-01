@@ -1,12 +1,9 @@
 {
- "numero": 58,
- "version": "1.19.0",
+ "numero": 59,
+ "version": "1.19.1",
  "date": "2027-01-01",
  "notes": [
-  "Éditeur de carte : clic droit deux fois sur un véhicule ou un bâtiment pour le vendre (carrière) ou l'enlever du dépôt (mode libre)",
-  "Mode libre : dans Mes véhicules, choisis ceux que tu gardes au dépôt et remets les autres quand tu veux",
-  "Tracteur MAN : le feu arrière droit a enfin ses verres",
-  "Un véhicule enlevé ou vendu ne laisse plus de plancher invisible derrière lui"
+  "Petits plateaux : la marche arrière part tout de suite, sans bégayer"
  ],
  "web": [
   {
@@ -126,8 +123,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "38a17812329991fc6256758fb52a5c4cebb8d84425375b154d88b16f0e5bb6ae",
-   "taille": 37391
+   "sha256": "11c9d41139cc87d5364567ebea38916e47d42919dacec285b17a94ffad4e7ebc",
+   "taille": 37648
   },
   {
    "nom": "depot.js",
