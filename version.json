@@ -1,10 +1,9 @@
 {
- "numero": 53,
- "version": "1.18.1",
+ "numero": 54,
+ "version": "1.18.2",
  "date": "2027-01-01",
  "notes": [
-  "Torpédo 6x6 : le pare-buffle chromé d'origine est retiré, il ne reste que le noir",
-  "Torpédo 6x6 : le sabot sous le pare-chocs est dans le bon sens"
+  "Torpédo 6x6 : les côtés du pare-chocs sont dans le bon sens, avec leur bande orange"
  ],
  "web": [
   {
@@ -49,8 +48,8 @@
   },
   {
    "nom": "baroudvue.js",
-   "sha256": "f2b034bbfbd9c7775b1b5d7524235b97da5c74639b4f2be08ad50f73cf589e9a",
-   "taille": 22422
+   "sha256": "1e7a0cbab3d936f9d0bd38e52b62a0f5a3fb97714cb6469cb55d803a4eb5a40f",
+   "taille": 22421
   },
   {
    "nom": "batiments.js",
