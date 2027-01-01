@@ -1,14 +1,13 @@
 {
- "numero": 39,
- "version": "1.12.0",
+ "numero": 40,
+ "version": "1.13.0",
  "date": "2027-01-01",
  "notes": [
-  "Semi entière couchée et carambolage de nuit : ces chantiers n'arrivent que si vous êtes au moins deux en ligne",
-  "Citerne couchée à vider avec la pompe, camion au fond du ravin, camion embourbé, camion accidenté à prendre par l'arrière",
-  "Cônes et triangle dans le coffre : les voitures ralentissent et passent à tour de rôle",
-  "Arbre de transmission à démonter et rampe de feux à poser avant de rouler",
-  "Entretien à l'atelier : pneus, freins, vidange",
-  "Lampe frontale à pied la nuit, et le camion remorqué ne penche plus dans les virages"
+  "Nouveau : le fourgon d'assistance, avec sa pompe, ses tuyaux, son établi et sa rampe orange",
+  "La citerne se vide par le fourgon : on ouvre l'arrière, on déplie le réservoir, on branche les deux tuyaux",
+  "Le réservoir plein pèse 7 t : il se lève à la grue, se pose et se sangle sur un plateau",
+  "Réservoir pliable neuf au magasin, 1 900 €, pour regarnir le fourgon",
+  "En ligne, tout le monde doit avoir cette version"
  ],
  "web": [
   {
@@ -17,9 +16,14 @@
    "taille": 2908
   },
   {
+   "nom": "assistance.js",
+   "sha256": "3b0d5a9c1f905d74ed38304e90c9d5acd0fd2edcb9169b43fe18b0a81736af05",
+   "taille": 12997
+  },
+  {
    "nom": "attirail.js",
-   "sha256": "1071b64860271c2029d075b394b590d16858aef65a1bebacd15101ae3a012213",
-   "taille": 7323
+   "sha256": "c483a74dafbf5f7fb65f152a5576d6706afae8361dba9fffdb699fb472d9b498",
+   "taille": 7331
   },
   {
    "nom": "autos.js",
@@ -28,8 +32,8 @@
   },
   {
    "nom": "autosvue.js",
-   "sha256": "ea992a5a1396a707103bbf1c0ec79aef64878814bfb90f1c7508569338878dd2",
-   "taille": 28750
+   "sha256": "6761feaadf6e3961baaec2de1a14c8f5e211cbb86a7e12684119f6c4ba79d824",
+   "taille": 30199
   },
   {
    "nom": "balises.js",
@@ -63,13 +67,13 @@
   },
   {
    "nom": "carriere.js",
-   "sha256": "891e7740a7e5ca03941796aa8c248cbfe83dec9f625a2b142e9f605f207fff07",
-   "taille": 22045
+   "sha256": "f53b6740b12ff1e05b296f388e39a1a216dafd82e0009ffad08974cf4bf2de45",
+   "taille": 22721
   },
   {
    "nom": "citerne.js",
-   "sha256": "11e42e6f4746898b2b0e311250555a3836d6595d303461b5d03f70722e89f46c",
-   "taille": 16846
+   "sha256": "b18822195f58bd69ea3386b583fda3b18baf5d971f5457750cc963e7f4802cea",
+   "taille": 10837
   },
   {
    "nom": "clients.js",
@@ -113,8 +117,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "a021e128192b17b4a91aec0611b7cfe30b26d61b6ad05cb59938a0875b8e27c2",
-   "taille": 35493
+   "sha256": "ee8ce2f586461aa8efc65df47bbf00403a6a84f6af704211af250692266e8e66",
+   "taille": 35494
   },
   {
    "nom": "depot.js",
@@ -133,8 +137,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "e569eec5b77df3b0b4a7de7f6947ae8f7776347d33fe4ac40e497e1df622a91c",
-   "taille": 34359
+   "sha256": "f492c6a532d3eac3f4c54b53effc830e730f3433181dbd79bcb2d8d7fa2052b5",
+   "taille": 34492
   },
   {
    "nom": "equipement.js",
@@ -158,8 +162,8 @@
   },
   {
    "nom": "gestion.js",
-   "sha256": "61c2759cfe19d6c9e14b1882aac772d047a3654aa74c1bab8c830cf204b6e303",
-   "taille": 8604
+   "sha256": "716dffe3d50da0669afbca996820621604178c0fde0703a30f5d5219c9562eaa",
+   "taille": 8628
   },
   {
    "nom": "homme.js",
@@ -168,18 +172,18 @@
   },
   {
    "nom": "index.html",
-   "sha256": "0ce811d15db55db660fbceb88c7f47d81b1ffe143ed0d7fe68fb3e4199ab3532",
-   "taille": 20891
+   "sha256": "ef0c63616d8f38981b6700a3c0906a8242946354a1035a666cbed44fc8d6c318",
+   "taille": 20962
   },
   {
    "nom": "interventions.js",
-   "sha256": "5ef97c2203a6eeac9007022ce7fbb67a008b80c64e3718746501dc53107f49e6",
-   "taille": 14291
+   "sha256": "645ce3fb00f26a50fcf698de1ea27c162510618ce2371e24ce486e8caaa2f8c4",
+   "taille": 16317
   },
   {
    "nom": "jeu.js",
-   "sha256": "cf2db0538a2bb66072e5037e55627b7e261eb0a1fd74ff82205e9d458c72344b",
-   "taille": 172334
+   "sha256": "c34765686f6690b46f36b7c048bfa4d3254bb65424d34304de9bc01d1fd5ab81",
+   "taille": 185476
   },
   {
    "nom": "lanceur.html",
@@ -195,6 +199,181 @@
    "nom": "lieuxvue.js",
    "sha256": "1bef98ab27320d30f8f530f83fe4cfa43a804d2b4cbaebd78e32d4f040c30fb8",
    "taille": 26631
+  },
+  {
+   "nom": "m/a_assistance.bin",
+   "sha256": "54c3d1637104efdd79daa673c831adc68eb0763700db9f85f16e01df39950552",
+   "taille": 2896600
+  },
+  {
+   "nom": "m/a_assistance.json",
+   "sha256": "ceb63de8b191c37a10bac2363a7fb87581de829cf0f9f265214b8f2c4c2045f8",
+   "taille": 3235
+  },
+  {
+   "nom": "m/a_assistance_pneuT.webp",
+   "sha256": "6a7236bdf2061804c6d5a7dfb9c888d333d9b7a1c9689927ad9c459f0bce86b9",
+   "taille": 75228
+  },
+  {
+   "nom": "m/a_assistance_pneuT_mr.webp",
+   "sha256": "fc546b0b8ee14514c9714579070475b5134dcbe270137c3891a61af89ec9c7f1",
+   "taille": 23774
+  },
+  {
+   "nom": "m/a_assistance_pneuT_n.webp",
+   "sha256": "ae52bae2b405587d793f072614e0fa675c6c6b35a8c8f0425056ec446bb1fabb",
+   "taille": 126902
+  },
+  {
+   "nom": "m/a_assistance_tArr.webp",
+   "sha256": "f3e4be78579f84164cc6085e8a59ab7d587e8edb4e118cf86297ca2cab1130ff",
+   "taille": 76554
+  },
+  {
+   "nom": "m/a_assistance_tArr_mr.webp",
+   "sha256": "fad1fcb8da9265752e76778c8f7dbfcd605b58af985b716e0bba938531ece16e",
+   "taille": 12688
+  },
+  {
+   "nom": "m/a_assistance_tArr_n.webp",
+   "sha256": "7238788d92119e4d7935fa4738a1c4486612a8b5390105d6a7bf54b9a053d876",
+   "taille": 10464
+  },
+  {
+   "nom": "m/a_assistance_tBas.webp",
+   "sha256": "e727b652f88732c8447d5d517d01e6a3ec4ce56978a2eb689c1e2823bb382c03",
+   "taille": 27192
+  },
+  {
+   "nom": "m/a_assistance_tBas_mr.webp",
+   "sha256": "982eb95e82f20c6af4366780dd6683361fb7727bf1183bf93140c2854d4bcc47",
+   "taille": 19718
+  },
+  {
+   "nom": "m/a_assistance_tBas_n.webp",
+   "sha256": "33a080907662b4e6c1ed6b8e8e162baed14bcb037054ebcc46aef1ea8fc3508f",
+   "taille": 6176
+  },
+  {
+   "nom": "m/a_assistance_tBord.webp",
+   "sha256": "868fdd3da7ba4351d2349e925d3e8f01463ebd38c05c87f07ecedb9e8bc22ecd",
+   "taille": 114540
+  },
+  {
+   "nom": "m/a_assistance_tBord_mr.webp",
+   "sha256": "e4fdb4dbb2dc88cfde919c6b258187fed936e6bb31b70cd02d4cc32413bb98b0",
+   "taille": 22702
+  },
+  {
+   "nom": "m/a_assistance_tBord_n.webp",
+   "sha256": "758c1292cf8d23df6df6366d293ba4fcf5fc1c7361bf2250d1326b7958a2387e",
+   "taille": 10252
+  },
+  {
+   "nom": "m/a_assistance_tCaisse.webp",
+   "sha256": "cef393692f6c77782e98936b6a4e54de3cc6bb7fbe124349509ae6c51e662aa9",
+   "taille": 228708
+  },
+  {
+   "nom": "m/a_assistance_tCaisse_mr.webp",
+   "sha256": "d5b8714093b038cbc5b9cafa9159193b36ce2e0c85d0d833c87b493c18292c0a",
+   "taille": 25474
+  },
+  {
+   "nom": "m/a_assistance_tCaisse_n.webp",
+   "sha256": "f4b27107be18df5d0ba057a210326a396f26b3c8db7a7b2f097cac2ad7c4148c",
+   "taille": 7352
+  },
+  {
+   "nom": "m/a_assistance_tDivers.webp",
+   "sha256": "0da1196683884a92df29bfda347c8e8867e124e8999f4c7becbca6f529e8793c",
+   "taille": 42736
+  },
+  {
+   "nom": "m/a_assistance_tDivers_mr.webp",
+   "sha256": "2bb9d635e31f31dc8b9f36cf4d0b99be57bbcf58359e611dbcd2f66ffe91a5c1",
+   "taille": 15554
+  },
+  {
+   "nom": "m/a_assistance_tDivers_n.webp",
+   "sha256": "ed8dd71582f83712458861ed8f3817bfa38e4ae6a6bcebb672b45b684ea5b9dc",
+   "taille": 6790
+  },
+  {
+   "nom": "m/a_assistance_tInt.webp",
+   "sha256": "e19429d2fa8a2c926192118fea93c4bef904fc29807515a30799759538e850cc",
+   "taille": 51226
+  },
+  {
+   "nom": "m/a_assistance_tInt_mr.webp",
+   "sha256": "fb042c67834237dadb42b7e4694eb8ab3fb8ad33fd8760797e7bd923136376ee",
+   "taille": 34186
+  },
+  {
+   "nom": "m/a_assistance_tInt_n.webp",
+   "sha256": "2fbf04302aa81dcdad9ed902ddc0f5480c1f63418d4045bd2a1b0ae111565798",
+   "taille": 71738
+  },
+  {
+   "nom": "m/a_assistance_tLat.webp",
+   "sha256": "9acf9dd083d0dd85f67374eb24cbf261238f940a438b05c7b76a23aedb4d7282",
+   "taille": 24182
+  },
+  {
+   "nom": "m/a_assistance_tLat_mr.webp",
+   "sha256": "83f083f2f4cd983846cb369b24a2946792e73b7cbd48be5e9a98b1676c7ab7aa",
+   "taille": 7612
+  },
+  {
+   "nom": "m/a_assistance_tLat_n.webp",
+   "sha256": "674c38742a6ef25e495d2620ae031505c6a757a5cb3c58fcd66808afe9dd0547",
+   "taille": 6162
+  },
+  {
+   "nom": "m/a_assistance_tPorte.webp",
+   "sha256": "554e2fc5eb03b4b31a9a0aeace532d8c242c924c27442c23d65248ab77072a40",
+   "taille": 215004
+  },
+  {
+   "nom": "m/a_assistance_tPorte_mr.webp",
+   "sha256": "52310089cf30962e57f9fbfaa3fa6c23814b7218cb90ffae3ed722005a03e5f4",
+   "taille": 36128
+  },
+  {
+   "nom": "m/a_assistance_tSalle.webp",
+   "sha256": "9bf990d5788e5d3b0fca9de4db0479ef667333af9b553d4a0966ecb9f8339b5d",
+   "taille": 44596
+  },
+  {
+   "nom": "m/a_assistance_tSalle_mr.webp",
+   "sha256": "6ee50b7becd343d81d35b84a5f129b306a3cf09f4e9c17fbb3a18593234813c6",
+   "taille": 17460
+  },
+  {
+   "nom": "m/a_assistance_tSalle_n.webp",
+   "sha256": "473fd609a4fab9e6479c8eac6a40f65d630ed5a69e535353fab4b544d9a4826e",
+   "taille": 27850
+  },
+  {
+   "nom": "m/a_assistance_tSiege.webp",
+   "sha256": "a4bc269c34b78aaab642e93e5ce67b2e128ac0daa8f71d292397d7fcf2ad760b",
+   "taille": 35244
+  },
+  {
+   "nom": "m/a_assistance_tSiege_mr.webp",
+   "sha256": "393f08cdca9afbc9a8053a08d1c0faa2c8fb103e808e978f95b8fbe447180116",
+   "taille": 20602
+  },
+  {
+   "nom": "m/a_assistance_tSiege_n.webp",
+   "sha256": "d11b2b919c396d5fbc6a856af9a7cf59ecefa6d82e0b9069f0b6593f348f4aa6",
+   "taille": 65380
+  },
+  {
+   "nom": "m/a_assistance_tVerre.webp",
+   "sha256": "55922e12f6a32927ad6dc450f90ac964c50d89446121545005bab9979e603d37",
+   "taille": 63656
   },
   {
    "nom": "m/a_break.bin",
@@ -1503,8 +1682,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "a2000e2848f8db7abee77460f142e9a19cd7ef8f365ca4bbf4943481b91bbfcb",
-   "taille": 29887
+   "sha256": "8b16770a8c8664c7314f91092771c760c6d02e253fcdecf6b1e3b65f90dd66f8",
+   "taille": 30571
   },
   {
    "nom": "modeles.js",
@@ -1562,6 +1741,11 @@
    "taille": 24359
   },
   {
+   "nom": "pompage.js",
+   "sha256": "38c91ba57c17a20ff4c68364e85bce6d73c6e78c810c3e0421ddc27ffeb6bbda",
+   "taille": 7277
+  },
+  {
    "nom": "porteauto.js",
    "sha256": "41d1d67186cb277a9d6b0e7fbb4015412af706c0d0d088108e068b158c09e19f",
    "taille": 8132
@@ -1598,8 +1782,13 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "d9f4c601147dde3c75c501df516cbb783cb8dbbfe12280eafbf87b51cb0f6b60",
+   "sha256": "65ec6fdc0377e92c2ce7a4fa6bbad499260d239b4f1374a865801207d7eac24a",
    "taille": 6894
+  },
+  {
+   "nom": "reservoir.js",
+   "sha256": "704a46a72f853ee4c7ca6da9336b55146bf2df190b591b74f90188ca96b5fb6b",
+   "taille": 14076
   },
   {
    "nom": "roues.js",
@@ -1608,18 +1797,18 @@
   },
   {
    "nom": "sangles.js",
-   "sha256": "d6dfd87b9d6e7e78934b1832024cacca485cc91166a0c63ed0d8d4b52f8cf1ba",
-   "taille": 5977
+   "sha256": "ed1980913b0a36fe668bd0ecfa29abb57808a0761fdcb52f3fc1bb413e27bf3e",
+   "taille": 7486
   },
   {
    "nom": "sanglesvue.js",
-   "sha256": "92fcf7fe6b61a7abec212d404ea46a127e4c37206da0d2787ba325275f1c9894",
-   "taille": 6076
+   "sha256": "26b72c09805632fadc8fd7cdef5e1f674cee28104eb2cb5e03b314e2f4bf8500",
+   "taille": 6141
   },
   {
    "nom": "sauve.js",
-   "sha256": "d731d787154f3d7d2c1d12d6585f98eba2c051daa6995f6e46e0488de714164c",
-   "taille": 8293
+   "sha256": "0a0a8ff07183160bee6097c26e5c90c73a212a14127121cd60f3b54b449aff61",
+   "taille": 8370
   },
   {
    "nom": "sites.js",
@@ -1653,8 +1842,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "edc3d17a4aec94a3a730477b753834567d44b56a8966f7dcdd5d3677aaaa4f21",
-   "taille": 25610
+   "sha256": "a75bc64c20927df817d86cd9ee460136862827b9e54344e8baea73dcfb5ee6d0",
+   "taille": 27052
   },
   {
    "nom": "voitures.js",

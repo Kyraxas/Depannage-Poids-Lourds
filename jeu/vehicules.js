@@ -163,6 +163,15 @@ Object.assign(FICHES, {
     hab: { c: .54, h: 0, s: .37, la: .66, sol: .34, toit: 1.48, ar: .77, ca: .58 },
     spec: { m: 1390, com: [0, 0.6, -0.211], I: inertie(1390, 4.2, 1.76, 1.54), groupe: 'camion', trainee: 0.82, roues: vl(0.747, 0.747, 1.3235, 0.333, 405, 290, 'av', 1.3435), boites: [[.84, .32, 2.02, 0, .68, .04], [.61, .27, 1.05, 0, 1.24, .42]] },
   }),
+  /* le fourgon d'assistance : une pompe, un réservoir pliable, l'outillage. places() lit « hab » */
+  assistance: auto({
+    id: 'assistance', assistance: true, nom: 'Fourgon d\'assistance poids lourds', court: 'Fourgon d\'assistance', texte: 'L\'atelier roulant : une pompe pour vider les citernes, deux tuyaux de 20 m, un réservoir pliable de 8 000 L, l\'établi et l\'outillage. Rampe orange et projecteurs. Il tire aussi le porte-voiture.', prix: 39000, coul: 0xf2b705, essieux: '4x2', cuve: 90, nb: 1, son: 'diesel',
+    carac: [['Moteur', 'Diesel 3.0'], ['Puissance', '180 ch'], ['Couple', '430 Nm'], ['Places', '2'], ['Pompe', '8 000 L en 45 s'], ['Réservoir pliable', '8 000 L']],
+    mot: { type: 'diesel', cv: 180, nm: 430, n0: 750, n1: 1500, n2: 2700, nmax: 4000 }, boite: [4.7, 3.13, 2.1, 1.67, 1.29, 1, .84, .67], pont: 3.9, vmax: 39, freins: [4800, 3600], masses: { m0: 4050, c0: [0, .86, -.10] },
+    e1: -2.1179, piv: 1.5802, lum: [.744, 1.06, -2.78], ech: [-.72, .36, 2.30], pz: -1.52, attelage: [0, .46, 2.86], charge: 2.5,
+    hab: { c: 1.10, h: -1.22, s: .5022, la: .84, sol: .60, toit: 2.05, zb: -2.35, yb: 1.45, ar: 0, fin: -.82, siege: 0x3b3f44, e: .05 },
+    spec: { m: 4050, com: [0, .86, -.10], I: inertie(4050, 5.8, 2.1, 2.2), groupe: 'camion', trainee: 2.4, roues: vl(.91994, .91994, 2.1179, .3787, 925, 1100, 'ar', 1.5802), boites: [[1.02, .42, 2.86, 0, .86, -.28], [.94, .48, 2.02, 0, 1.74, .58]] },
+  }),
   fourgon: auto({
     id: 'fourgon', nom: 'Fourgon américain V8', court: 'Fourgon V8', texte: 'Un vieux fourgon de 1992 : V8 qui gronde, propulsion et beaucoup de place derrière. Il ne va pas vite, mais il tire fort. Livré avec le porte-voiture si tu n\'en as pas.', prix: 14500, coul: 0x101113, essieux: '4x2', cuve: 125, nb: 1,
     carac: [['Moteur', 'V8 essence'], ['Puissance', '210 ch'], ['Couple', '420 Nm'], ['Places', '2'], ['Sur la remorque', '2,5 t']],

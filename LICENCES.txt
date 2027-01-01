@@ -8,6 +8,9 @@ allégés, repeints, et leurs logos retirés.
 
 - « Truck DAF CF 75.310 », par Max (Sketchfab) : cabine et châssis.
   https://sketchfab.com/3d-models/truck-daf-cf-75310-2f2ced3e54f24b4f8bee695e3261bd30
+- « Iveco Daily Van 2014 », par Max (Sketchfab) : le fourgon d'assistance,
+  sans les logos ni la plaque, arrière aménagé pour le jeu.
+  https://sketchfab.com/3d-models/iveco-daily-van-2014-30003fba5b074d6eb7bc74fd5e1e7d19
 - « Vulcan-V70 », par tspielman10 (Sketchfab) : équipement de dépannage.
   https://sketchfab.com/3d-models/vulcan-v70-9b3b970535de4826bff638e0a23e9135
 - « Flatbed Trailer », par Arsen Ismailov (Sketchfab) : semi-remorque.

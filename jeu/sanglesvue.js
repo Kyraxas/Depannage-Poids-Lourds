@@ -19,7 +19,7 @@ function fabrique(R, av, ar) {
   return A.fin(matS());
 }
 /* pose une sangle sur chaque roue de v, serrée comme la place le permet sur le plancher de A */
-export function sanglesDe(A, v) {
+export function sanglesDe(A, v) { if (!v.roues) return []; /* le réservoir dessine les siennes */
   /* le cliquet est toujours côté milieu de la voiture : devant une roue arrière, derrière une roue avant */
   const mi = v.roues.reduce((a, r) => a + r.z, 0) / v.roues.length; return v.roues.map(r => { const av_ = r.z < mi, [x, y] = surQuoi(A, v, r), a = av_ ? y : x, b = av_ ? x : y, c = d => Math.max(r.R * .62 + .05, Math.min(r.R * 1.30, d - .15)), av = c(a), ar = c(b), k = [r.R, av, ar].map(x => x.toFixed(2)).join(), g = (geo[k] ||= fabrique(r.R, av, ar)).clone(); g.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); g.position.set(r.x, r.y, r.z); if (av_) g.rotation.y = PI; g.userData.r = r; return g; });
 }

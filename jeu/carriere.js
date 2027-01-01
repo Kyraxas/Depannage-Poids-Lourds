@@ -6,7 +6,7 @@ export const euros = v => Math.round(v).toLocaleString('fr-FR').replace(/\u202f|
 /* points de réputation pour chaque étoile */
 export const PALIERS = [0, 40, 110, 220, 380, 600], etoiles = p => { let n = 0; while (n < 5 && p >= PALIERS[n + 1]) n++; return n; };
 export const GASOIL = 1.72, REPRISE = .6;
-export const PEINTURE = 450;
+export const PEINTURE = 450, PRIXSAC = 1900;
 /* améliorations d'un camion, à l'atelier */
 export const AMELIO = [['moteur', 'Moteur reprogrammé', '+ 9 % de couple à chaque étape', 3, 6500], ['pneus', 'Pneus neige et chantier', '+ 7 % d\'adhérence à chaque étape', 2, 4200], ['treuil', 'Treuils renforcés', '+ 12 % de force à chaque étape', 2, 7800], ['cuve', 'Grand réservoir', '+ 200 litres', 1, 1900]];
 /* l'entretien : ce qui s'use, en combien de mètres, à partir de quand ça se sent, ce que ça coûte sur un camion (par roue pour les pneus) et sur une voiture */
@@ -17,7 +17,7 @@ export const neufs = () => ({ pneus: 0, freins: 0, vidange: 0 });
 export const reste = (us, k) => { const [, , , de, perte] = ENTRETIEN[k]; return 1 - perte * cl((us[k] - de) / (1 - de), 0, 1); };
 export const etatMot = u => u < .4 ? 'bon' : u < .7 ? 'correct' : u < .92 ? 'à prévoir' : 'urgent';
 /* la fourrière, l'équipe, le terrain et les travaux */
-export const NEUF = () => ({ garde: [], equipe: {}, sortie: null, terrain: false, portail: false, jours: 0, tj: 0, bilan: null });
+export const NEUF = () => ({ garde: [], equipe: {}, sortie: null, terrain: false, portail: false, jours: 0, tj: 0, bilan: null, sacs: 0 });
 export const neuve = (nom = '') => ({ mode: 'carriere', nom, argent: 20000, rep: 0, possede: ['court'], amelio: {}, gasoil: {}, objets: [], offres: [], mission: null, faites: 0, factures: [], num: 1, attend: 4, agrandi: false, ...NEUF() });
 export const libre = () => ({ mode: 'libre', nom: '', argent: 0, rep: 0, possede: null, amelio: {}, gasoil: {}, objets: [], offres: [], mission: null, faites: 0, factures: [], num: 1, attend: 0, agrandi: false, ...NEUF() });
 
@@ -36,6 +36,10 @@ const BOITES = ['Transports Morel', 'Fret du Causse', 'Gravier et Fils', 'Primeu
 const CONTRATS = ['Autoroutes du Massif', 'Assurances du Rouergue', 'Mutuelle des Transporteurs', 'Conseil départemental', 'Assistance Europe Route'];
 
 /* ---------- Les sortes d'appels ---------- */
+/* le réservoir attend, plié, dans le fourgon */
+const SACPLIE = { k: 'r', t: 8, p: [-590, -50, -590], q: { x: 0, y: 0, z: 0, w: 1 } };
+/* une citerne acceptée avant la 1.13 : on lui ajoute son réservoir */
+export const aJour = m => m?.type === 'citerne' && m.corps?.length === 1 ? { ...m, corps: [...m.corps, { ...SACPLIE, cle: m.id + '-1' }], etapes: TYPES.citerne.etapes, etape: Math.min(m.etape | 0, 3) } : m;
 export const TYPES = {
   panne: { dest: ['depot', 'zone', 'garage'], nom: 'Panne sur la route', niv: 0, base: 2400, but: 9, rep: 9, texte: (v, b) => `${b} : ${v} en panne moteur au bord de la route. À déposer LIEU.`,
     fait(niv, gros) { const t = gros && Math.random() < .55 ? pick(['bus', 'benne', 'pompiers']) : Math.random() < .6 ? 'tracteur' : 'porteur', l = bord(3.15, droit); return l && { corps: [{ k: 'c', t, c: pick(TEINTES), p: [l.x, hauteur(l.x, l.z) + .12, l.z], q: tourne(l.cap) }], x: l.x, z: l.z }; }, etapes: ['aller', 'prendre', 'arbre', 'air', 'rampe', 'ramener', 'poser'] },
@@ -53,8 +57,8 @@ export const TYPES = {
     fait() { const l = bord(1.9, (r, i, R) => droit(r, i, R) && plat(r)); if (!l) return null; const c = Math.random() < .5 ? 1 : -1; return { corps: [{ k: 'c', t: 'porteur', c: pick(TEINTES), p: [l.x, hauteur(l.x, l.z) + 1.42, l.z], q: tourne(l.cap, c * PI / 2) }], x: l.x, z: l.z }; }, etapes: ['aller', 'relever', 'prendre', 'arbre', 'air', 'rampe', 'ramener', 'poser'] },
   ensemble: { equipe: true, dest: ['casse', 'zone'], nom: 'Semi couchée', niv: 2, base: 33000, but: 42, rep: 46, texte: (v, b) => `${b} : un ensemble routier entier, tracteur et semi, couché sur la route. Redresse-le à deux dépanneuses, dételle la semi, puis ramène les deux LIEU.`,
     fait() { const l = bord(1.9, (r, i, R) => droit(r, i, R, 24) && plat(r)); if (!l) return null; const c = Math.random() < .6 ? -1 : 1, y = hauteur(l.x, l.z) + 1.40, q = tourne(l.cap, c * PI / 2), r = tourne(l.cap + (Math.random() < .5 ? -.10 : .10), c * PI / 2), p = [l.x, y, l.z]; return { corps: [{ k: 'c', t: 'tracteur', c: pick(TEINTES), p, q }, { k: 'c', t: 'bachee', c: pick(TEINTES), p: derriere(p, q, r), q: r, lie: 0 }], x: l.x, z: l.z }; }, etapes: ['aller', 'redresser', 'deteler', 'evacuer'] },
-  citerne: { dest: ['depot', 'zone', 'garage'], nom: 'Citerne couchée', niv: 1, base: 18200, but: 30, rep: 31, texte: (v, b) => `${b} : ${v} pleine de gazole, couchée sur la route. Vide-la avec la pompe avant de la relever, elle pèsera deux fois moins, puis dépose-la LIEU.`,
-    fait() { const l = bord(1.9, (r, i, R) => droit(r, i, R) && plat(r)); if (!l) return null; const c = Math.random() < .5 ? 1 : -1; return { corps: [{ k: 'c', t: 'citerne', c: pick(TEINTES), p: [l.x, hauteur(l.x, l.z) + 1.40, l.z], q: tourne(l.cap, c * PI / 2) }], x: l.x, z: l.z }; }, etapes: ['aller', 'vider', 'relever', 'prendre', 'arbre', 'air', 'rampe', 'ramener', 'poser'] },
+  citerne: { dest: ['depot', 'zone', 'garage'], nom: 'Citerne couchée', niv: 1, base: 25500, but: 45, rep: 36, texte: (v, b) => `${b} : ${v} pleine de gazole, couchée sur la route. Viens avec le fourgon d'assistance, vide-la dans le réservoir pliable, relève-la, puis ramène les deux LIEU. Le réservoir plein pèse 7 t : il faut une grue et un plateau.`,
+    fait() { const l = bord(1.9, (r, i, R) => droit(r, i, R) && plat(r)); if (!l) return null; const c = Math.random() < .5 ? 1 : -1; return { corps: [{ k: 'c', t: 'citerne', c: pick(TEINTES), p: [l.x, hauteur(l.x, l.z) + 1.40, l.z], q: tourne(l.cap, c * PI / 2) }, { ...SACPLIE }], x: l.x, z: l.z }; }, etapes: ['aller', 'pomper', 'relever', 'evacuer'] },
   /* trois véhicules emmêlés, la nuit, sous la pluie : un camion à panier pour le porteur, un plateau pour les voitures */
   carambolage: { equipe: true, ciel: ['nuit', 'pluie'], dest: ['casse', 'zone', 'garage'], nom: 'Carambolage de nuit', niv: 2, base: 24500, but: 48, rep: 44, texte: (v, b) => `${b} : ${v} et deux voitures se sont percutés, de nuit, sous la pluie. Balise, puis ramène les trois LIEU. Il faut un panier et un plateau : à plusieurs, ça va vite.`,
     fait() {
@@ -88,7 +92,7 @@ const ciel = niv => { const l = CIEUX.map(c => [...c.slice(0, 2), c[0] === 'jour
 
 /* Un nouvel appel, à la portée de la flotte et de la réputation */
 export function appel(E, flotte, force, nous = 1) {
-  const gros = flotte.some(d => d.geo.panier && d.f.capPan(.4) > 11), peut = t => TYPES[t].equipe && nous < 2 ? false : TYPES[t].place ? true : TYPES[t].engins ? flotte.some(d => d.sellette && !d.voiture || porteLourd(d)) : t === 'carambolage' ? flotte.some(d => d.geo.panier && !d.plateau) && flotte.some(d => d.voiture || d.plateau && !d.porteEngins) : TYPES[t].plateau ? flotte.some(d => d.voiture || d.plateau && !d.porteEngins) : flotte.some(d => d.geo.panier && !d.plateau || t === 'charge' && d.geo.bras?.max > 10);
+  const gros = flotte.some(d => d.geo.panier && d.f.capPan(.4) > 11), peut = t => TYPES[t].equipe && nous < 2 ? false : TYPES[t].place ? true : TYPES[t].engins ? flotte.some(d => d.sellette && !d.voiture || porteLourd(d)) : t === 'citerne' ? flotte.some(d => d.f.assistance) && flotte.some(d => d.geo.panier && !d.plateau) && flotte.some(d => d.sellette && !d.voiture || d.plateau && d.f.charge > 7.2) : t === 'carambolage' ? flotte.some(d => d.geo.panier && !d.plateau) && flotte.some(d => d.voiture || d.plateau && !d.porteEngins) : TYPES[t].plateau ? flotte.some(d => d.voiture || d.plateau && !d.porteEngins) : flotte.some(d => d.geo.panier && !d.plateau || t === 'charge' && d.geo.bras?.max > 10);
   const niv = etoiles(E.rep), deja = new Set(E.offres.map(o => o.type)); let l = Object.keys(TYPES).filter(t => TYPES[t].niv <= niv && peut(t)); if (force) l = [force]; else { const n = l.filter(t => !deja.has(t)); if (n.length) l = n; } /* à plusieurs, les gros chantiers tombent plus souvent */ const gr = nous > 1 && !force && Math.random() < .35 ? l.filter(t => TYPES[t].equipe) : []; const type = pick(gr.length ? gr : l), T = TYPES[type]; if (!T) return null; const f = T.fait(niv, gros); if (!f) return null;
   const [heure, temps] = T.ciel || (E.faites ? ciel(niv) : ['jour', 'sec']), contrat = E.objets.some(o => o.id === 'siege') && Math.random() < .35, boite = contrat ? pick(CONTRATS) : pick(T.plateau || T.place && f.corps[0].t in { ...Object.fromEntries(AUTOS.map(a => [a, 1])) } ? PARTI : BOITES), a = id => E.objets.some(o => o.id === id), dest = T.dest ? pick(a('fourriere') && T.dest.includes('depot') ? [...T.dest, 'depot', 'depot'] : T.dest) : 'depot', L = LIEUX_M[dest], za = [(L.zone.x0 + L.zone.x1) / 2, (L.zone.z0 + L.zone.z1) / 2], dist = 1.25 * (Math.hypot(f.x, f.z - 10) + (dest === 'depot' ? 0 : Math.hypot(f.x - za[0], f.z - za[1]) * .8)), id = 'm' + E.num++; f.corps.forEach((c, i) => { c.cle = id + '-' + i; if (c.lie !== undefined) c.lie = id + '-' + c.lie; });
   const paie = Math.round((T.base * (1 + .07 * niv) * MH[heure] * MT[temps] * ent(.93, 1.1) + dist * (T.place ? .45 : 2.6)) * (contrat ? 1.25 : 1) * (T.place && a('pieces') ? 1.3 : 1) / (T.place ? 10 : 50)) * (T.place ? 10 : 50);
