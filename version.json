@@ -1,10 +1,11 @@
 {
- "numero": 50,
- "version": "1.16.0",
+ "numero": 51,
+ "version": "1.17.0",
  "date": "2027-01-01",
  "notes": [
-  "Éditeur de carte, dans le menu Échap : enlève, déplace, tourne ou ajoute des cônes, des blocs en béton, des camions d'essai et des remorques",
-  "Tout enlever d'un coup, ou tout remettre comme au début"
+  "Éditeur de carte : on déplace aussi les bâtiments déjà posés, avec leurs racks, et les véhicules de la société",
+  "Conteneurs, piles de pneus et lampadaires : on les déplace ou on les enlève ; les conteneurs s'empilent",
+  "Les piles de pneus ont de vrais pneus"
  ],
  "web": [
   {
@@ -109,8 +110,8 @@
   },
   {
    "nom": "decor.js",
-   "sha256": "f2878e44ae34ee62c51041969a135bc7c356f0561d0c7c5e8f8dcdeea0dc92eb",
-   "taille": 47240
+   "sha256": "f399c70be6908e8bb4d77e91a848065e730f92f55e4f4e0476b70fe492eeb7d2",
+   "taille": 48831
   },
   {
    "nom": "depannes.js",
@@ -124,13 +125,13 @@
   },
   {
    "nom": "depot.js",
-   "sha256": "4163145aca83c5a05d898b8d45d5e6ca768ebb8c02e58be4d851fff1dc4a7f2c",
-   "taille": 38184
+   "sha256": "8ce352214cb35d8035487322a2e75eeb1fe988d52e229806909ed23b8213db97",
+   "taille": 38383
   },
   {
    "nom": "editeur.js",
-   "sha256": "40c487ac9cd8365df87987064256298ead39380e075a2cf563676e63c78f4fbe",
-   "taille": 12557
+   "sha256": "c3f59cf6ca7fcb0dd4a4abd4201f2e925ce678ee8a682fe5eacf0e5aee71af41",
+   "taille": 20828
   },
   {
    "nom": "engins.js",
@@ -144,8 +145,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "be2ab15fc739fda875c74c15b34a38271b6c4a572555c643bf5d29c9183c4fea",
-   "taille": 35159
+   "sha256": "3a322254ac11cdd306103631dc4b3824dabf5a48b1d6178d5e5642baa11e1c05",
+   "taille": 35184
   },
   {
    "nom": "equipement.js",
@@ -194,8 +195,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "8f4ef568c5da11dacb4675d8c552cb998862cecb9c521e61a3d409949d40e643",
-   "taille": 207641
+   "sha256": "726333a175df23a9bb68a9eaed0af4f63b719074c1e090d708abe00bfa0a4e3e",
+   "taille": 208279
   },
   {
    "nom": "lanceur.html",
@@ -1909,8 +1910,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "3ecb583531cdc8a4bfc9f1ac7b6acceb53cb79e556df5b0e144c058748281c6a",
-   "taille": 34173
+   "sha256": "c0ece48ac4a82139a1f5100b66bd02e3aa176cb4ded6ab159e822b32c8553e42",
+   "taille": 34291
   },
   {
    "nom": "modeles.js",
@@ -1919,8 +1920,8 @@
   },
   {
    "nom": "monde.js",
-   "sha256": "609f2c0366b3888a26c04b01fc75cbafef7262d65f4dc99d4cb18b24e7728f95",
-   "taille": 19578
+   "sha256": "e4f50b0708be771e91cda23f310d84bcb72f0536d9ffbd154ccbfc03b925468e",
+   "taille": 20160
   },
   {
    "nom": "ombre.js",

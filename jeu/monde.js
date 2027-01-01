@@ -96,11 +96,13 @@ export function creer(lieux) {
   for (let k = 0; k < 2600 && S.arbres.length < 420; k++) { const x = (R() - .5) * 460, z = (R() - .5) * 460, d = Math.abs(distRoute(x, z)); if (d < 12 || horsDalles(x, z) < 9 || bruit(x / 46 + 9, z / 46) < .5 && R() > .12) continue; if (z > 40 && z < 66 && Math.abs(x) < 150) continue; plante(x, z, d); }
   for (let k = 0, n = S.arbres.length; k < 9000 && S.arbres.length < n + 760; k++) { const i = 1 + (R() * 3 | 0), l = ROUTES[i].l, r = l[R() * l.length | 0], o = (R() < .5 ? -1 : 1) * (11 + R() * R() * 52), x = r.x - r.tz * o, z = r.z + r.tx * o, d = Math.abs(distRoute(x, z)); if (d < 10.5 || Math.max(Math.abs(x), Math.abs(z)) > 585 || horsDalles(x, z) < 9 || (bruit(x / 46 + 9, z / 46) < .5 && R() > .16) || S.libre?.(x, z)) continue; plante(x, z, d); }
   // mâts d'éclairage du dépôt
-  S.mats = [[-36, 22], [36, 22], [-36, -20], [36, -20]]; for (const [x, z] of S.mats) B(.18, 4.5, .18, x, 4.5, z);
+  /* ce que l'éditeur peut déplacer : lampadaires, conteneurs, pneus. [sorte, x, y, z, angle, couleur] */
+  S.fixes = []; S.fixe = ([k, x, y, z, a, c]) => { const b = W.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(x, y, z).setRotation({ x: 0, y: Math.sin(a / 2), z: 0, w: Math.cos(a / 2) })), [hx, hy, hz] = { ct: [3.03, 1.3, 1.22], pn: [1.08, .76, 1.08], mt: [.18, 4.5, .18] }[k]; W.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(0, hy, 0).setFriction(.6).setCollisionGroups(S.groupes('decor')), b); const f = { k, c, rb: b }; S.fixes.push(f); return f; };
+  S.fixesDepart = [['mt', -36, 0, 22, Math.PI, 0], ['mt', 36, 0, 22, 0, 0], ['mt', -36, 0, -20, Math.PI, 0], ['mt', 36, 0, -20, 0, 0], ['ct', -31, 0, -34, 0, 0x2d5f7a], ['ct', -31, 0, -30.8, 0, 0x8c3b22], ['ct', -31, 2.6, -33.9, .03, 0x5d6b38], ['pn', 32.6, 0, -37.4, 0, 0]]; for (const e of S.fixesDepart) S.fixe(e);
   // l'ensemble garé sous la neige : ses volumes ne comptent que par ce temps
   S.neige = [B(3.2, 1.5, 1.2, NEIGE.x + 4.6, 1.6, NEIGE.z), B(5.15, 2, 1.35, NEIGE.x - 2.9, 2.05, NEIGE.z)]; S.neige.forEach(c => c.setEnabled(false));
-  // conteneurs et pile de pneus contre le hangar
-  S.boites = [[-31, 0, -34, 0, 0x2d5f7a], [-31, 0, -30.8, 0, 0x8c3b22], [-31, 2.6, -33.9, .03, 0x5d6b38]]; for (const [x, y, z, a] of S.boites) B(3.03, 1.3, 1.22, x, y + 1.3, z, a); B(1.2, .8, 1.2, 32.6, .8, -37.4); B(1.3, 1.05, .3, -13.2, 1.05, z0 + .55); B(.85, .6, .35, -10.85, .6, z0 + .6);
+  // l'atelier de peinture, au fond du hangar
+  B(1.3, 1.05, .3, -13.2, 1.05, z0 + .55); B(.85, .6, .35, -10.85, .6, z0 + .6);
   // cônes, légers, qu'on peut renverser
   S.cones = []; const cone = S.cone = (x, z) => { const b = W.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(x, hauteur(x, z) + .02, z).setLinearDamping(.3).setAngularDamping(.6)); W.createCollider(RAPIER.ColliderDesc.cylinder(.03, .2).setTranslation(0, .03, 0).setMass(4).setFriction(.8).setCollisionGroups(S.groupes('charge')), b); W.createCollider(RAPIER.ColliderDesc.cone(.34, .14).setTranslation(0, .4, 0).setMass(1.2).setFriction(.5).setCollisionGroups(S.groupes('charge')), b); S.cones.push(b); return b; };
   S.conesDepart = [...Array.from({ length: 6 }, (_, i) => [-20 + i * 8, 14]), [62, 47.2], [66, 48.4], [70, 49.8], [74, 51.4], [104, 47], [104, 50], [104, 53]]; for (const [x, z] of S.conesDepart) cone(x, z);
