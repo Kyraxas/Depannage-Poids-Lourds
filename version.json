@@ -1,12 +1,10 @@
 {
- "numero": 63,
- "version": "1.19.5",
+ "numero": 64,
+ "version": "1.19.6",
  "date": "2027-01-01",
  "notes": [
-  "Touche I : coupe ou remet l'ABS et l'antipatinage, sur tous les véhicules",
-  "Différentiels bloqués : l'antipatinage se coupe tout seul, les roues tournent à fond pour sortir d'un fossé",
-  "Torpédo 6x6 : le dessous glisse mieux sur un talus",
-  "Alarme de renversement : elle se tait moteur éteint ou quand tu descends"
+  "Éditeur de carte : un véhicule couché ou sur le toit se remet sur ses roues dès qu'on le prend",
+  "Éditeur de carte : la touche R redresse aussi les camions d'essai"
  ],
  "web": [
   {
@@ -136,8 +134,8 @@
   },
   {
    "nom": "editeur.js",
-   "sha256": "a1dd0d842135945c3cc359cd67d4a047bcca370b43344d5cae7e83d846ce950d",
-   "taille": 22132
+   "sha256": "f119420a5aca9460f8b26461d81941fe4e473ebe4a7b839c9927ceda438a159b",
+   "taille": 23331
   },
   {
    "nom": "engins.js",
