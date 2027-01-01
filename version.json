@@ -1,10 +1,11 @@
 {
- "numero": 44,
- "version": "1.15.1",
+ "numero": 45,
+ "version": "1.15.2",
  "date": "2027-01-01",
  "notes": [
-  "Nouveaux sons de moteur : de vrais enregistrements de camion et de diesel, qui suivent le régime et la charge",
-  "Vrai démarreur, air du frein de parc et turbo qui monte en régime"
+  "Golf et SUV V8 : plus de barre qui flotte sur le côté, et les pare-soleil sont revenus à l'intérieur",
+  "Fourgons garés moteur éteint : les portes s'ouvrent tout de suite, sans remonter dedans",
+  "Fourgon pneus : plus de vieux pneu ni de machine affichés portes fermées"
  ],
  "web": [
   {
@@ -29,8 +30,8 @@
   },
   {
    "nom": "autosvue.js",
-   "sha256": "7ee4c91c9df2a9dd0c7ca952d71e28571c7439f7a225f0bae85ecfc65cf9fc0d",
-   "taille": 30287
+   "sha256": "8b0e398d388d5cf15bb921d6ae2646adb33b61bf621c8d7f70164f95de63cf75",
+   "taille": 30909
   },
   {
    "nom": "balises.js",
@@ -184,8 +185,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "53f5a12892552a281aa87fdc8fe289a199b9f20158162ce25735f53f6696c5ad",
-   "taille": 203174
+   "sha256": "1aeafb75897785f9b8eb96fd64edcd299f1040f24aac080ab542b578fb0181ab",
+   "taille": 203706
   },
   {
    "nom": "lanceur.html",
