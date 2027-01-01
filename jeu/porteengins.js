@@ -66,5 +66,5 @@ export class Tracteur extends Camion {
   bouts(v) { const s = this.semi; let a = [99, 0], b = [-99, 0]; for (const q of v.s.boites) for (const e of [q[5] - q[2], q[5] + q[2]]) { const l = s.local(v.point([0, q[4] - q[1], e])); if (l[2] < a[0]) a = [l[2], l[1], l[0]]; if (l[2] > b[0]) b = [l[2], l[1], l[0]]; } return [a, b]; }
   /* une roue ou le nez du véhicule arrive contre le col : le treuil s'arrête */
   butee(v) { const s = this.semi, g = s.geo, [a] = this.bouts(v); if (Math.abs(a[2]) > 2 || a[0] > g.z0 + 2) return false; if (v.roues.some(r => { const l = s.local(r.P); return l[2] < g.z0 + r.R + .08; })) return true; return a[0] < g.z0 && a[1] < g.y + (g.z0 - a[0]) * (g.yc - g.y) / (g.z0 - g.c1) + .06; }
-  avant(dt) { this.piloter(dt); const s = this.semi; if (s) { s.frein = this.frein * clamp(this.air / 6, 0, 1); s.serre = (this.parc || this.air < 4.5 || !s.air) && !this.libre; s.boue = this.boue; } this.equipement(dt); }
+  avant(dt) { this.piloter(dt); const s = this.semi; if (s) { s.frein = this.tire ? this.fr_ : this.frein * clamp(this.air / 6, 0, 1); s.serre = ((this.tire ? this.parc && !this.airOK : this.parc || this.air < 4.5) || !s.air) && !this.libre; s.boue = this.boue; } this.equipement(dt); }
 }

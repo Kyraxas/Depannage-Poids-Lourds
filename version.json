@@ -1,11 +1,10 @@
 {
- "numero": 46,
- "version": "1.15.3",
+ "numero": 47,
+ "version": "1.15.4",
  "date": "2027-01-01",
  "notes": [
-  "Fourgons : vrais feux arrière, freins bien plus forts, gyrophares et projecteurs posés sur le toit, cuve et raccords rentrés",
-  "Fourgon pneus : le vieux pneu et la machine n'apparaissent plus quand il est garé",
-  "Torpédo : feux arrière. Porte-engins : on marche sur la montée, et le treuil s'accroche à tous nos véhicules, camions compris"
+  "Le panier prend aussi nos camions : torpédo, tracteurs, dépanneuses, même avec le porte-engins attelé derrière",
+  "L'air se branche comme pour un client, et un remorquage en cours est gardé dans la sauvegarde"
  ],
  "web": [
   {
@@ -25,8 +24,8 @@
   },
   {
    "nom": "autos.js",
-   "sha256": "570c8a68cac2c3d887e42b0711a432214fbae20718dc0f79619d4a4839684520",
-   "taille": 7535
+   "sha256": "f688ce21605527d895247741b33f17caaab1adbba78ef848f84b3e7c29c65987",
+   "taille": 7555
   },
   {
    "nom": "autosvue.js",
@@ -120,8 +119,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "711f2e6b093a37d5bd8fe9327df2c54db841924ae7a1ac980c3291809f0e2e03",
-   "taille": 35919
+   "sha256": "34e53b199b6f060ff99e3831dcabb5f4b05652701e30d400bd1a71ac13f5a30e",
+   "taille": 36559
   },
   {
    "nom": "depot.js",
@@ -190,8 +189,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "d40918bd152ecd1f1ee3329a673b306877327b3c55b9b904372eb3f7cdbc4d69",
-   "taille": 203980
+   "sha256": "9b59b8c5b30172690f12ddd5024c8998f002de986a35aaae6e5a099e75edabf0",
+   "taille": 204472
   },
   {
    "nom": "lanceur.html",
@@ -1985,8 +1984,8 @@
   },
   {
    "nom": "porteengins.js",
-   "sha256": "d9f6467ce9e26d3bbf4b95ff770113dd1582b49c45130e23fcbd33eac3460d85",
-   "taille": 11409
+   "sha256": "e9bfeee14e15c2d694603c0f41e1a1b5aabd904b2fd018517ec12ed0611c8ee7",
+   "taille": 11473
   },
   {
    "nom": "porteenginsvue.js",
@@ -2040,8 +2039,8 @@
   },
   {
    "nom": "sauve.js",
-   "sha256": "0a0a8ff07183160bee6097c26e5c90c73a212a14127121cd60f3b54b449aff61",
-   "taille": 8370
+   "sha256": "97d644c51600d98d7794c566394474ed149a83d428c713c216a30d36bae045f5",
+   "taille": 8811
   },
   {
    "nom": "sites.js",
