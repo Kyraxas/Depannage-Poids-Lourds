@@ -1,9 +1,10 @@
 {
- "numero": 59,
- "version": "1.19.1",
+ "numero": 60,
+ "version": "1.19.2",
  "date": "2027-01-01",
  "notes": [
-  "Petits plateaux : la marche arrière part tout de suite, sans bégayer"
+  "Petits plateaux : vraie boîte de fourgon, 6 rapports et une marche arrière, au lieu de celle d'un poids lourd",
+  "Petits plateaux : moteur diesel léger, avec son bruit et son régime"
  ],
  "web": [
   {
@@ -63,8 +64,8 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "989fb345bca0d100ed3e02d58e964427dac9f0a16ec8f27199498174ef996e3f",
-   "taille": 40932
+   "sha256": "f32e2fd9a92f4c45182bcd421ff9e419ea35ccd7e20ee9ba2f13932d8f9480a7",
+   "taille": 40994
   },
   {
    "nom": "carriere.js",
@@ -123,8 +124,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "11c9d41139cc87d5364567ebea38916e47d42919dacec285b17a94ffad4e7ebc",
-   "taille": 37648
+   "sha256": "2cafde0ad3681e0185c5514c40c2a2f2c059a32e47967150a0d30f3a43572673",
+   "taille": 37986
   },
   {
    "nom": "depot.js",
@@ -198,8 +199,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "216a51291331dc9b20cffd4b6638782e9676d1882bf4f41ae12cb271a58e45c7",
-   "taille": 213079
+   "sha256": "0270a9193c0a1f572da930bb41e124d4149a83454017862313e05a0a3da4229c",
+   "taille": 213228
   },
   {
    "nom": "lanceur.html",
@@ -2058,8 +2059,8 @@
   },
   {
    "nom": "son.js",
-   "sha256": "02470b7d3066aa125f7f48620a334edc077f083006bc359335c17aba1ffb55ac",
-   "taille": 12295
+   "sha256": "0d4367c4172cc578e8df7aed34091a0c3175cb1d62bae77b1d3b5b3654cd4472",
+   "taille": 12363
   },
   {
    "nom": "stock.js",
@@ -2093,8 +2094,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "22895f99fcc60de99bbf9f35375276ec55b203cf51f69b11942f499ca798fff3",
-   "taille": 30191
+   "sha256": "fda4dce1737f18987c79dcba59dbad19af51e6ae94c93983c5c1240fc6ba617d",
+   "taille": 30347
   },
   {
    "nom": "voitures.js",
