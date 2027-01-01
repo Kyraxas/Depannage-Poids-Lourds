@@ -1,10 +1,11 @@
 {
- "numero": 69,
- "version": "1.21.2",
- "date": "2027-01-01",
+ "numero": 70,
+ "version": "1.21.3",
+ "date": "2027-01-02",
  "notes": [
-  "À plusieurs : la grue, les stabilisateurs et le panier bougent vraiment chez ton ami, même sur un véhicule qui était garé",
-  "Ton ami peut accrocher ton crochet à tous les véhicules du dépôt, pas seulement à ceux en panne"
+  "Points d'accroche sur les flancs de tous les véhicules du dépôt, pour relever un camion couché",
+  "Les anneaux s'affichent sur tous les véhicules proches, plus seulement sur les premiers",
+  "Mes véhicules : bouton pour remettre le tien sur ses roues quand il est retourné"
  ],
  "web": [
   {
@@ -24,8 +25,8 @@
   },
   {
    "nom": "autos.js",
-   "sha256": "129deb5b0bff10330581dc87a49feddcc0ce482b81f62413142969919eb02039",
-   "taille": 7723
+   "sha256": "88b4c8b356e709f3201302998ed701eabe2e23f99dac0afc1e68b934908ddf37",
+   "taille": 7833
   },
   {
    "nom": "autosvue.js",
@@ -124,8 +125,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "2342f4c3251895913d8b58c109c3b4d0db3fcf45d7342430dc922b5c2c638903",
-   "taille": 39051
+   "sha256": "280d8f2170588cca75d39e21cdb87cb0ee65fc3420d4269f6838005242a07800",
+   "taille": 39312
   },
   {
    "nom": "depot.js",
@@ -199,8 +200,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "a1b4f62624f4a455841eae9e6c0448c99c0eb4c42352002f0ee207b4f2aa8f30",
-   "taille": 231385
+   "sha256": "13518ad6e2b468a99ba0690c68cd56d2fd4d6588872daccc78228ad90cfb00e0",
+   "taille": 232398
   },
   {
    "nom": "lanceur.html",
@@ -1914,8 +1915,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "a469da58b04d2ee564927df15f2ff58889c406023968881e80a910e3ef6dbd73",
-   "taille": 35907
+   "sha256": "e5e211baf6389ebd30402c26f45f8916f8290e21d858eaf9703234528c8cb808",
+   "taille": 36080
   },
   {
    "nom": "modeles.js",
@@ -2024,7 +2025,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "e11d434c3d6e3f87784e4db9dd6f62ea421b0913752268242cfcc301d1335e1b",
+   "sha256": "65b7437460dc688f4bab673d18ca96bd8de3d2566bbad7a61ca89fcbc30b695f",
    "taille": 6894
   },
   {
