@@ -63,13 +63,16 @@ On peut aussi partir dans le même camion. À pied, près de la porte passager, 
 
 - **Les gros chantiers :** semi entière couchée à relever puis à dételer, citerne à vider avant de la lever, camion au fond d'un ravin à remonter avec 60 m de câble, camion embourbé, camion accidenté à prendre par l'arrière. À partir de deux joueurs en ligne arrivent aussi ceux qui demandent plusieurs dépanneuses : la semi couchée et le carambolage de nuit.
 - **Comme un vrai dépanneur :** cônes et triangle dans le coffre, et les voitures ralentissent et passent à tour de rôle. Avant de rouler, on démonte l'arbre de transmission, on branche l'air et on pose la rampe de feux derrière le camion tiré.
-- **L'entretien :** pneus, freins et vidange s'usent avec les kilomètres et se refont à l'atelier.
+- **L'entretien :** pneus, freins et vidange s'usent avec les kilomètres et se refont à l'atelier, avec ce qu'il y a dans les racks.
+- **Le stock :** pneus, huile, freins, jerricans, liquide et réservoirs se commandent, puis un camion les livre. Le chauffeur descend les palettes au hayon et les amène à la zone de livraison. On range tout à la main dans des racks posés dans le hangar ou dans un entrepôt, et on recharge de là le coffre et les fourgons.
 
-- **Le fourgon d'assistance :** pour vider une citerne couchée. On ouvre les portes arrière, on sort le réservoir pliable, on le déplie au sol et on branche les deux tuyaux : rouge de la citerne à la pompe du fourgon, bleu de la pompe au réservoir. Une fois plein, il pèse 7 t : la grue le pose sur un plateau, où deux sangles le tiennent. Un réservoir neuf s'achète au magasin.
+![L'entrepôt et ses racks](images/entrepot.jpg)
+
+- **Le fourgon d'assistance :** pour vider une citerne couchée. On ouvre les portes arrière, on sort le réservoir pliable, on le déplie au sol et on branche les deux tuyaux : rouge de la citerne à la pompe du fourgon, bleu de la pompe au réservoir. Une fois plein, il pèse 7 t : la grue le pose sur un plateau, où deux sangles le tiennent. Un réservoir neuf se prend au rack du dépôt.
 
 ![Une citerne couchée, vidée par le fourgon d'assistance](images/citerne.jpg)
 
-- **Le fourgon pneus :** pour les pneus de camion éclatés. On lève le camion au cric, on dévisse la roue, on la roule jusqu'au fourgon. La machine à pneus bascule dehors par la porte latérale : mandrin à quatre mors, galet qui décolle le vieux pneu, montage du neuf et gonflage. Puis on remonte la roue et on serre. Quatre pneus à bord, à racheter au magasin.
+- **Le fourgon pneus :** pour les pneus de camion éclatés. On lève le camion au cric, on dévisse la roue, on la roule jusqu'au fourgon. La machine à pneus bascule dehors par la porte latérale : mandrin à quatre mors, galet qui décolle le vieux pneu, montage du neuf et gonflage. Puis on remonte la roue et on serre. Quatre pneus à bord, à reprendre au rack du dépôt.
 - **Sous le camion :** à pied, on peut s'accroupir (C) ou se coucher (X) et ramper. L'arbre de transmission se démonte par-dessous.
 
 ![La pompe dans le fourgon](images/fourgon.jpg)
@@ -109,7 +112,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Ave
 - `jeu/phys.js` : le moteur physique. `jeu/depanneuse.js` : la dépanneuse et les camions à dépanner. `jeu/monde.js` : le terrain.
 - `jeu/vehicules.js` : la fiche de chaque camion. `jeu/camion.js`, `jeu/bras.js`, `jeu/flechefixe.js`, `jeu/equipement.js`, `jeu/modeles.js` : les camions, les stabilisateurs, les vérins et le panier. `jeu/homme.js`, `jeu/telecommande.js` : l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
 - `jeu/depot.js`, `jeu/batiments.js`, `jeu/props.js` : le dépôt et ses constructions. `jeu/carriere.js`, `jeu/gestion.js`, `jeu/parc.js` : l'argent, les interventions, la fourrière et les employés.
-- `jeu/interventions.js`, `jeu/attirail.js`, `jeu/balises.js`, `jeu/citerne.js`, `jeu/assistance.js`, `jeu/pompage.js`, `jeu/reservoir.js`, `jeu/pneus.js`, `jeu/machinepneus.js`, `jeu/changepneu.js`, `jeu/ensemble.js`, `jeu/accident.js`, `jeu/sites.js` : le déroulé des missions, la préparation du remorquage, le balisage, la citerne, le fourgon, sa pompe et le réservoir pliable, les semis attelées, les camions enfoncés et les chantiers.
+- `jeu/interventions.js`, `jeu/attirail.js`, `jeu/balises.js`, `jeu/citerne.js`, `jeu/assistance.js`, `jeu/pompage.js`, `jeu/reservoir.js`, `jeu/pneus.js`, `jeu/machinepneus.js`, `jeu/changepneu.js`, `jeu/stock.js`, `jeu/tarifs.js`, `jeu/ensemble.js`, `jeu/accident.js`, `jeu/sites.js` : le déroulé des missions, la préparation du remorquage, le balisage, la citerne, le fourgon, sa pompe et le réservoir pliable, les semis attelées, les camions enfoncés et les chantiers.
 - `lanceur.go` et `fenetre_windows.go` : le launcher Windows et ses mises à jour.
 - `python3 outils/publier.py 0.4 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.
 

@@ -1,24 +1,25 @@
 // Dépannage Poids Lourds : l'entreprise. Argent, réputation, appels des clients, factures et achats. Aucune image ici.
 import { ROUTES, LIEUX_M, hauteur, distRoute, horsDalles, ENTREE, rect, BOUES, RAVIN } from './monde.js';
 import { derriere } from './ensemble.js';
-import { PRIXPNEU, PLACESP } from './tarifs.js'; export { PRIXPNEU, PLACESP };
+import { PRIXPNEU, PLACESP, MAXBORD, PORT, PLACEZ, ARTICLES, IDS, COFFRE, STOCK, BORD, enRack, libreZ, stockSain, mouvement, loge, palettes } from './tarifs.js'; export { PRIXPNEU, PLACESP, MAXBORD, PORT, PLACEZ, ARTICLES, IDS, COFFRE, enRack, libreZ, stockSain, mouvement, loge, palettes };
 const PI = Math.PI, cl = (x, a, b) => Math.max(a, Math.min(b, x)), pick = l => l[Math.random() * l.length | 0], ent = (a, b) => a + Math.random() * (b - a);
 export const euros = v => Math.round(v).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' €';
 /* points de réputation pour chaque étoile */
 export const PALIERS = [0, 40, 110, 220, 380, 600], etoiles = p => { let n = 0; while (n < 5 && p >= PALIERS[n + 1]) n++; return n; };
 export const GASOIL = 1.72, REPRISE = .6;
-export const PEINTURE = 450, PRIXSAC = 1900;
+export const PEINTURE = 450;
 /* améliorations d'un camion, à l'atelier */
 export const AMELIO = [['moteur', 'Moteur reprogrammé', '+ 9 % de couple à chaque étape', 3, 6500], ['pneus', 'Pneus neige et chantier', '+ 7 % d\'adhérence à chaque étape', 2, 4200], ['treuil', 'Treuils renforcés', '+ 12 % de force à chaque étape', 2, 7800], ['cuve', 'Grand réservoir', '+ 200 litres', 1, 1900]];
 /* l'entretien : ce qui s'use, en combien de mètres, à partir de quand ça se sent, ce que ça coûte sur un camion (par roue pour les pneus) et sur une voiture */
 export const ENTRETIEN = { pneus: ['Pneus', 'Usés, ils glissent et le camion s\'arrête plus tard.', 62000, .55, .28, 390, 105], freins: ['Plaquettes et disques', 'Usés, il faut freiner bien plus tôt.', 5200, .60, .42, 1480, 320], vidange: ['Vidange et filtres', 'Sans vidange, le moteur perd de la force et boit plus.', 42000, .75, .18, 560, 140] };
-export const prixEntretien = (k, d) => { const q = ENTRETIEN[k]; return d.voiture ? q[6] * (k === 'pneus' ? 4 : 1) : q[5] * (k === 'pneus' ? d.roues.reduce((a, r) => a + (r.dbl ? 2 : 1), 0) : 1); };
+/* ce qu'il faut sortir des racks pour un entretien complet */
+export const besoin = (k, d) => k === 'pneus' ? { id: d.voiture ? 'pneuV' : 'pneu', n: d.roues.reduce((a, r) => a + (r.dbl ? 2 : 1), 0) } : k === 'freins' ? { id: 'frein', n: d.voiture ? 1 : Math.ceil(d.roues.length / 2) } : { id: 'huile', n: d.voiture ? 1 : 3 };
 export const neufs = () => ({ pneus: 0, freins: 0, vidange: 0 });
 /* ce qu'il reste de force quand c'est usé */
 export const reste = (us, k) => { const [, , , de, perte] = ENTRETIEN[k]; return 1 - perte * cl((us[k] - de) / (1 - de), 0, 1); };
 export const etatMot = u => u < .4 ? 'bon' : u < .7 ? 'correct' : u < .92 ? 'à prévoir' : 'urgent';
 /* la fourrière, l'équipe, le terrain et les travaux */
-export const NEUF = () => ({ garde: [], equipe: {}, sortie: null, terrain: false, portail: false, jours: 0, tj: 0, bilan: null, sacs: 0, pneus: 0 });
+export const NEUF = () => ({ garde: [], equipe: {}, sortie: null, terrain: false, portail: false, jours: 0, tj: 0, bilan: null, sacs: 0, pneus: 0, stock: STOCK(), bord: BORD() });
 export const neuve = (nom = '') => ({ mode: 'carriere', nom, argent: 20000, rep: 0, possede: ['court'], amelio: {}, gasoil: {}, objets: [], offres: [], mission: null, faites: 0, factures: [], num: 1, attend: 4, agrandi: false, ...NEUF() });
 export const libre = () => ({ mode: 'libre', nom: '', argent: 0, rep: 0, possede: null, amelio: {}, gasoil: {}, objets: [], offres: [], mission: null, faites: 0, factures: [], num: 1, attend: 0, agrandi: false, ...NEUF() });
 

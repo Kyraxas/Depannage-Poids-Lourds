@@ -1,12 +1,11 @@
 {
- "numero": 42,
- "version": "1.14.1",
+ "numero": 43,
+ "version": "1.15.0",
  "date": "2027-01-01",
  "notes": [
-  "Pneu éclaté : ce peut être n'importe laquelle des quatre roues, avant ou arrière, gauche ou droite",
-  "À l'arrière, les roues sont jumelées : on sort celle du dehors, celle du dedans reste en place",
-  "L'appel dit quelle roue est crevée",
-  "En ligne, tout le monde doit avoir cette version"
+  "Stock en vrai : pneus, huile, freins, jerricans, liquide et réservoirs se commandent, un camion les livre et tu les ranges à la main",
+  "Nouveau : rack de stockage à poser dans le hangar, et entrepôt pour six racks avec sa zone de livraison",
+  "Les fourgons et le coffre se rechargent depuis les racks, et l'entretien prend les pièces qui y sont"
  ],
  "web": [
   {
@@ -51,8 +50,8 @@
   },
   {
    "nom": "batiments.js",
-   "sha256": "8e92c52c78e129f26dc65d9bb4769386ee126eac8759badeef555e8e21c418bb",
-   "taille": 35391
+   "sha256": "4158af09103105fe913090566294ecf89ac14c5b74a66a53ab8bbc6132b9f628",
+   "taille": 39247
   },
   {
    "nom": "bras.js",
@@ -66,13 +65,13 @@
   },
   {
    "nom": "carriere.js",
-   "sha256": "c047842ea6ee16494c1ea7b1c14a10bf25d5139b59e26c8fe1291a2156a331d7",
-   "taille": 23435
+   "sha256": "7b7e89219620e6205c49afa228ad1d92bbf51b8533b1da73337a1c0a73322c9f",
+   "taille": 23790
   },
   {
    "nom": "changepneu.js",
-   "sha256": "af40014b4ef5d43997d66d73e28f75d53da2b6ccbac5a18521703ad8811c3231",
-   "taille": 12818
+   "sha256": "5923e6cb170c3ff487d15bb06baec3f370e1ddc12eb3642231ebe8bc3190753d",
+   "taille": 12828
   },
   {
    "nom": "citerne.js",
@@ -126,8 +125,8 @@
   },
   {
    "nom": "depot.js",
-   "sha256": "e69698b99a9164ac690e97387a84434c05b4821a34c25443cd110195b0ec91c9",
-   "taille": 36488
+   "sha256": "4163145aca83c5a05d898b8d45d5e6ca768ebb8c02e58be4d851fff1dc4a7f2c",
+   "taille": 38184
   },
   {
    "nom": "engins.js",
@@ -141,8 +140,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "ce9370a871543d8f8478dc85fd5b30a3e067fe9789aa66804aa48f44b56eb1a4",
-   "taille": 34921
+   "sha256": "8ae14ed8cd1d072156b57c62ef213d90b7ea795d003886b07b0c5973a69f3c05",
+   "taille": 35134
   },
   {
    "nom": "equipement.js",
@@ -176,18 +175,18 @@
   },
   {
    "nom": "index.html",
-   "sha256": "e360938c97589250ca3c5eab8b9c31e0e147a38bcb6673cb00f68c006bd38e9a",
-   "taille": 21033
+   "sha256": "8b3117789f5ce5046fdf3f392f6ae9655a68edcff13cf87755889e86eadeb445",
+   "taille": 21116
   },
   {
    "nom": "interventions.js",
-   "sha256": "8265bbcce7d5e59a8244aca2513ec93375a222fc1ef4c5e10052cc29ff5870b3",
-   "taille": 17263
+   "sha256": "f1ad48c43c215a23ea6418cef0cdb0f3d45f9c497b02073ea68af50830695ba9",
+   "taille": 17575
   },
   {
    "nom": "jeu.js",
-   "sha256": "d33fe57531902c07cf0103ca4fd9cc4e15555ff2142aed6608dbbb415a28c693",
-   "taille": 195438
+   "sha256": "53f5a12892552a281aa87fdc8fe289a199b9f20158162ce25735f53f6696c5ad",
+   "taille": 203174
   },
   {
    "nom": "lanceur.html",
@@ -1806,8 +1805,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "f50c9709972ebafb653a51ad9de1a5a69db8d443ecae771764fcb9f456b07d4b",
-   "taille": 31243
+   "sha256": "df4afc024953660d24b6598ab29bd006220e1aebaa058c092f2050a0456eddfc",
+   "taille": 33015
   },
   {
    "nom": "modeles.js",
@@ -1916,7 +1915,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "983e87fb68a8751c3e4044ac5e9e371774cf309e5a2e3918c9a790d050ec62b1",
+   "sha256": "8aca1edf1b02e932474ec3bcc72bda21ff4f0fd94ff94e3de42be985b5ac2724",
    "taille": 6894
   },
   {
@@ -1955,9 +1954,14 @@
    "taille": 11777
   },
   {
+   "nom": "stock.js",
+   "sha256": "240658fcd4d6f60049f5f9dfdf9ec1c38d260b70d074ae6113afde859e214969",
+   "taille": 19001
+  },
+  {
    "nom": "tarifs.js",
-   "sha256": "a73c5cfa8bec4cde51f5c79b1dc603712e67d78c952a14a95cf11f0305257652",
-   "taille": 124
+   "sha256": "1830fe0d4154688a2ab8fbb563523366ce3fdebbf6682556bb04a405e2b8e656",
+   "taille": 4880
   },
   {
    "nom": "telecommande.js",

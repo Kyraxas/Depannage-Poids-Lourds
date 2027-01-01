@@ -112,7 +112,7 @@ export function creerEquipe(j) {
   function proches() { const m = j.moi(), d = j.dep(); for (const v of j.cibles) { if (v.maitre === Eq.num || !v.ido) continue; if (tient(d, v)) { if (!occupe(v, Eq.num)) Eq.prendre(v, true); continue; } const e = Math.min(hd(m.p, v.p), hd(d.p, v.p)); if (e > 24) continue; const q = J.get(v.maitre), a = q?.d ? Math.min(hd(q.d.p, v.p), q.mode && q.h ? hd(q.h, v.p) : 1e9) : 1e9; if (a > e + 8 && !occupe(v, Eq.num)) Eq.prendre(v, true); } }
 
   /* ---------- Le monde partagé ---------- */
-  const entP = () => { const E = j.ent(); return { mode: E.mode, nom: E.nom, mission: E.mission, offres: E.offres, objets: E.objets, agrandi: !!E.agrandi, terrain: !!E.terrain, portail: !!E.portail, garde: E.garde || [], equipe: E.equipe || {}, heure: j.O.heure, temps: j.O.temps }; }, resume = e => JSON.stringify([e.mode, e.mission?.id, e.mission?.etape, e.mission?.cl, e.offres.map(o => o.id), e.objets, e.agrandi, e.terrain, e.portail, e.garde.map(g => [g.id, g.et, g.pas, g.sl]), e.equipe, e.heure, e.temps]);
+  const entP = () => { const E = j.ent(); return { mode: E.mode, nom: E.nom, mission: E.mission, offres: E.offres, objets: E.objets, agrandi: !!E.agrandi, terrain: !!E.terrain, portail: !!E.portail, garde: E.garde || [], equipe: E.equipe || {}, stock: E.stock, heure: j.O.heure, temps: j.O.temps }; }, resume = e => JSON.stringify([e.mode, e.mission?.id, e.mission?.etape, e.mission?.cl, e.offres.map(o => o.id), e.objets, e.agrandi, e.terrain, e.portail, e.garde.map(g => [g.id, g.et, g.pas, g.sl]), e.equipe, e.heure, e.temps, e.stock.z, e.stock.r, e.stock.c.map(c => [c.l.length, c.e])]);
   function partage(force) { const e = entP(), c = resume(e); if (c === clef && !force) return; clef = c; R.dit({ k: 'ent', e }); }
   Eq.ajoute = v => { if (!Eq.on || !Eq.hote) return; v.ido = ++ido; v.maitre = 0; v.def.ido = v.ido; R.dit({ k: 'aj', d: defi(v) }); };
   Eq.retire = v => { if (Eq.on && Eq.hote && v.ido) R.dit({ k: 're', i: v.ido }); for (const q of J.values()) if (q.r?.d.porte === v) q.r.d.porte = null; for (const q of J.values()) if (q.d) { if (q.d.remorque === v) q.d.remorque = q.d.rotule = null; if (q.d.porte === v) q.d.porte = null; for (const h of q.d.crochets) if (h.cible?.v === v) { h.etat = 'range'; h.cible = null; } } };
@@ -125,7 +125,7 @@ export function creerEquipe(j) {
   Eq.facture = f => { if (Eq.on && Eq.hote) R.dit({ k: 'fac', f }); };
   Eq.degats = v => { if (Eq.invite) R.dit({ k: 'deg', v, h: 1 }); };
   Eq.client = s => R.dit({ k: 'cli', s, h: 1 });
-  Eq.repare = v => { avR += v; if (avR > .04) { R.dit({ k: 'rep', v: avR, h: 1 }); avR = 0; } }; let avR = 0;
+  Eq.stock = o => R.dit({ k: 'stk', o, h: 1 }); Eq.repare = v => { avR += v; if (avR > .04) { R.dit({ k: 'rep', v: avR, h: 1 }); avR = 0; } }; let avR = 0;
   Eq.accepter = i => R.dit({ k: 'acc', i, h: 1 });
   Eq.parle = t => { t = String(t).trim().slice(0, 160); if (!t || !Eq.on) return; R.dit({ k: 'dit', t }); j.salon(Eq.nom, t, TEINTES[Eq.num]); };
   Eq.camion = () => { if (Eq.on) R.dit({ k: 'cam', c: j.carte() }); };
@@ -154,6 +154,7 @@ export function creerEquipe(j) {
       case 'et': { const v = par(m.i); if (v?.roues && m.e === 'pn' && Number.isInteger(m.x) && m.x >= 0 && m.x < 13) v.pn = m.x; else if (v?.roues && Object.hasOwn(ETATS, m.e) && m.e !== 'arr') v[m.e] = !!m.x; break; } case 'bal': if (q) j.balisesRecues(num, m.l); break;
       case 'po': j.porteRecue(String(m.c), m.b ? 1 : 0); break; case 'fac': if (deHote && Eq.invite) j.factureRecue(m.f); break; case 'deg': if (Eq.hote && m.v > 0 && m.v < 1e5) j.degatsRecus(m.v); break;
       case 'cli': if (Eq.hote) j.clientRecu(num, m.s); break;
+      case 'stk': if (Eq.hote && m.o && typeof m.o === 'object') j.stockRecu(m.o); break;
       case 'rep': if (Eq.hote && m.v > 0 && m.v < .5) j.repareRecu(m.v); break;
       case 'acc': if (Eq.hote) { const r = j.accepter(m.i); if (r) fil.dit(0, { k: 'mot', t: r }); } break; case 'mot': if (deHote) j.dire(String(m.t), 3.5, 'non'); break;
       case 'or': if (q && m.n === Eq.num && Array.isArray(m.a)) j.ordre(q, m.a.filter(x => typeof x === 'string').slice(0, 8), +m.p || 0); break; case 'ge': if (q && m.n === Eq.num) j.geste(q, String(m.t)); break; case 'ac': if (q && m.n === Eq.num) j.accroche(q, +m.v, m.a | 0); break; case 'rt': if (q && m.n === Eq.num) j.dire(String(m.t).slice(0, 160), clamp(+m.d || 2, .5, 6), m.c === 'non' || m.c === 'bien' ? m.c : ''); break;

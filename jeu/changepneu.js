@@ -7,7 +7,7 @@ import { touche } from './commandes.js';
 const PI = Math.PI, C = Math.cos, N = Math.sin;
 /* l'avancement d'une roue, de 0 à 12 : 0 crevée ; 1 levée ; 2 écrous enlevés ; 3 roue en main ; 4 sur le mandrin ; 5 vieux pneu enlevé ; 6 pneu neuf monté ; 7 gonflé ;
    8 roue en main ; 9 sur les goujons ; 10 serrée ; 11 cric en main ; 12 fini. 3, 8 et 11 : quelqu'un la porte. */
-export const PORTE = { cric: 1, cle: 1, roue: 1, neuf: 1, roueN: 1, cricR: 1 };
+export const PORTE = { cric: 1, cle: 1, roue: 1, neuf: 1, roueN: 1, cricR: 1, colis: 1 };
 /* rien ne reste en main après un chargement ou un départ */
 export const repose = n => n === 3 ? 2 : n === 8 ? 7 : n;
 /* où travailler, autour du fourgon et de la roue */
