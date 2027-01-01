@@ -14,7 +14,7 @@ export function ouAttend(m) {
   const c = m.corps[0], [x, , z] = c.p, o = c.q || { x: 0, y: 0, z: 0, w: 1 }, q = Array.isArray(o) ? o : [o.x, o.y, o.z, o.w], f = [-2 * (q[0] * q[2] + q[3] * q[1]), -(1 - 2 * (q[0] * q[0] + q[1] * q[1]))], n = Math.hypot(...f) || 1, a = [f[0] / n, f[1] / n], d = [-a[1], a[0]];
   /* véhicule au fossé : il est remonté sur l'accotement, côté fossé */
   if (Math.hypot(m.x - x, m.z - z) > 2) { let b = null, k = 1e9; for (let i = 0; i <= 30; i++) { const t = i / 30, X = x + (m.x - x) * t + 2.6, Z = z + (m.z - z) * t, e = Math.abs(Math.abs(distRoute(X, Z)) - LROUTE - 1.0); if (e < k) { k = e; b = [X, Z]; } } return [b[0], hauteur(...b), b[1], Math.atan2(b[0] - x, b[1] - z)]; }
-  const l = (m.type === 'couche' ? 3.3 : /tracteur|porteur|bus|benne|pompiers|chargeuse/.test(c.t) ? 2.5 : 2.05), p = [-1, 1].map(s => [x + d[0] * l * s + a[0] * .9, z + d[1] * l * s + a[1] * .9]), s = Math.abs(distRoute(...p[1])) >= Math.abs(distRoute(...p[0])) ? 1 : 0; return [p[s][0], hauteur(...p[s]), p[s][1], Math.atan2(p[s][0] - x, p[s][1] - z)];
+  const l = (m.type === 'couche' || m.type === 'ensemble' ? 3.3 : /tracteur|porteur|bus|benne|pompiers|chargeuse/.test(c.t) ? 2.5 : 2.05), p = [-1, 1].map(s => [x + d[0] * l * s + a[0] * .9, z + d[1] * l * s + a[1] * .9]), s = Math.abs(distRoute(...p[1])) >= Math.abs(distRoute(...p[0])) ? 1 : 0; return [p[s][0], hauteur(...p[s]), p[s][1], Math.atan2(p[s][0] - x, p[s][1] - z)];
 }
 const large = d => d.voiture ? 1.0 : 1.32;
 export class Depanne {

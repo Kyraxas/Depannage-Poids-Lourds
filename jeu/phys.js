@@ -79,7 +79,7 @@ export class Vehicule extends Corps {
       let h = up[1] > .25 ? M.rayon(o, dn, H + r.f + .02) : null, pl = null;
       for (const p of M.plans) if (p.A !== this && p.on) { const t = p.coupe(o, dn, h ? h.d : H + r.f + .02); if (t !== null) { h = { d: t, n: { x: p.Y[0], y: p.Y[1], z: p.Y[2] }, fixe: true }; pl = p; } }
       if (pl !== r.plan) { r.plan = pl; a.a = a.b = 0; } r.A = pl && !pl.A.hors ? pl.A : null;
-      if (!h || H - h.d + r.f <= 0) { r.plan = r.A = null; a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, this.tire && this.essieu && Math.abs(r.z - this.essieu[2]) < .3 ? r.R : r.R - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
+      if (!h || H - h.d + r.f <= 0) { r.plan = r.A = null; a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, this.tire && this.essieu && Math.abs(r.z - (this.arr ? this.essieuAr : this.essieu)[2]) < .3 ? r.R : r.R - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
       const yg = H - h.d, x = r.comp = yg + r.f; r.y = yg + r.R; a.touche = true; const n = r.N; n[0] = h.n.x; n[1] = h.n.y; n[2] = h.n.z;
       o[0] += dn.x * h.d; o[1] += dn.y * h.d; o[2] += dn.z * h.d; r.sol = pl ? pl.sol : M.matiere(o[0], o[2], h.fixe); const Q = r.A;
       r.vv = pl ? pl.vit(o, n) : 0; const vn = this.vit(o, n) - (Q ? Q.vit(o, n) : 0) - r.vv, but = .24, k = x > but ? (r.k * x + r.k * 9 * (x - but)) / x : r.k, c = r.am * (vn > 0 ? 1.5 : .8) * (x > but ? 3 : 1);
@@ -158,13 +158,14 @@ export class Cable {
   prepare(dt) {
     if (!this.actif) { this.lam = 0; return; }
     const { A, B, u } = this, p = A.point(this.a, this.pa), q = B.point(this.b, this.pb); u[0] = q[0] - p[0]; u[1] = q[1] - p[1]; u[2] = q[2] - p[2]; const d = this.d = vlen(u) || 1e-6; u[0] /= d; u[1] /= d; u[2] /= d;
-    const C = d - this.L, ke = 1 / (Math.max(this.L, 2) / 2.5e7 + 1 / 2.4e6), Kab = A.K(p, u) + B.K(q, u);
+    /* à plusieurs : la charge est calculée chez un autre joueur, on ne fait que subir la tension qu'il mesure */ if (this.subi !== undefined) { this.lam = Math.max(0, this.subi) * dt; if (this.lam) A.pousse(p, u, this.lam); return; }
+    const fx = this.fixe, C = d - this.L, ke = 1 / (Math.max(this.L, 2) / 2.5e7 + 1 / (fx ? 7e5 : 2.4e6)), Kab = (fx ? 0 : A.K(p, u)) + B.K(q, u);
     if (C > 0) { const c = .55 * Math.sqrt(ke / Kab); this.g = mou(ke, c, dt); this.bi = dt * ke * this.g * C; } else { this.g = 0; this.bi = C / dt; }
-    this.K = 1 / (Kab + this.g); if (C < -.05) this.lam = 0; if (this.lam) { A.pousse(p, u, this.lam); B.pousse(q, u, -this.lam); }
+    this.K = 1 / (Kab + this.g); if (C < -.05) this.lam = 0; if (this.lam) { if (!fx) A.pousse(p, u, this.lam); B.pousse(q, u, -this.lam); }
   }
   resous() {
-    if (!this.actif) return; const { A, B, u, pa, pb } = this, l = Math.max(0, this.lam + (B.vit(pb, u) - A.vit(pa, u) + this.bi - this.g * this.lam) * this.K), d = l - this.lam;
-    if (d) { this.lam = l; A.pousse(pa, u, d); B.pousse(pb, u, -d); }
+    if (!this.actif || this.subi !== undefined) return; const { A, B, u, pa, pb, fixe } = this, l = Math.max(0, this.lam + (B.vit(pb, u) - (fixe ? 0 : A.vit(pa, u)) + this.bi - this.g * this.lam) * this.K), d = l - this.lam;
+    if (d) { this.lam = l; if (!fixe) A.pousse(pa, u, d); B.pousse(pb, u, -d); }
   }
   apres(dt) { const T = this.actif ? this.lam / dt : 0; this.T += (T - this.T) * .06; }
 }
@@ -180,7 +181,7 @@ export class Rotule {
       const n = [AX, UP, AZ][i], C = clamp(q[i] - p[i], -.25, .25), K = A.K(p, n) + B.K(q, n), k = this.k * (.05 + .95 * this.doux), c = 1.6 * Math.sqrt(k / K), g = mou(k, c, dt); A.pousse(p, n, this.l[i]); B.pousse(q, n, -this.l[i]); return { n, g, b: dt * k * g * C, K: 1 / (K + g) };
     });
     /* les deux fourches retiennent le roulis : un couple autour de l'axe long du camion pris, limité par la charge */
-    const a = A.R, b = B.R, f = this.ax ||= [0, 0, 0], u = [a[1], a[4], a[7]], v = [b[1], b[4], b[7]]; f[0] = b[2]; f[1] = b[5]; f[2] = b[8]; const C = (u[1] * v[2] - u[2] * v[1]) * f[0] + (u[2] * v[0] - u[0] * v[2]) * f[1] + (u[0] * v[1] - u[1] * v[0]) * f[2], Kr = tourne(A, f) + tourne(B, f), kr = 3.5e5 * this.doux + 1, cr = 1.2 * Math.sqrt(kr / Kr); this.gr = mou(kr, cr, dt); this.br = dt * kr * this.gr * C; this.Kr = 1 / (Kr + this.gr); this.mr = .47 * Math.max(0, -this.l[1]) * 1.1; this.lr = clamp((this.lr || 0), -this.mr, this.mr); vrille(A, f, this.lr); vrille(B, f, -this.lr);
+    const a = A.R, b = B.R, f = this.ax ||= [0, 0, 0], u = [a[1], a[4], a[7]], v = [b[1], b[4], b[7]]; f[0] = b[2]; f[1] = b[5]; f[2] = b[8]; const C = (u[1] * v[2] - u[2] * v[1]) * f[0] + (u[2] * v[0] - u[0] * v[2]) * f[1] + (u[0] * v[1] - u[1] * v[0]) * f[2], Kr = tourne(A, f) + tourne(B, f), kr = (this.kr0 || 3.5e5) * this.doux + 1, cr = 1.2 * Math.sqrt(kr / Kr); this.gr = mou(kr, cr, dt); this.br = dt * kr * this.gr * C; this.Kr = 1 / (Kr + this.gr); this.mr = (this.bras || .517) * Math.max(0, -this.l[1]) + (this.sangle || 0) * dt; this.lr = clamp((this.lr || 0), -this.mr, this.mr); vrille(A, f, this.lr); vrille(B, f, -this.lr);
   }
   resous() { const { A, B, pa, pb, r, l } = this; for (let i = 0; i < 3; i++) { const o = r[i], d = (B.vit(pb, o.n) - A.vit(pa, o.n) + o.b - o.g * l[i]) * o.K; l[i] += d; A.pousse(pa, o.n, d); B.pousse(pb, o.n, -d); }
     const f = this.ax, w = (B.w[0] - A.w[0]) * f[0] + (B.w[1] - A.w[1]) * f[1] + (B.w[2] - A.w[2]) * f[2], n = clamp(this.lr + (w + this.br - this.gr * this.lr) * this.Kr, -this.mr, this.mr), d = n - this.lr; this.lr = n; if (d) { vrille(A, f, d); vrille(B, f, -d); } }
