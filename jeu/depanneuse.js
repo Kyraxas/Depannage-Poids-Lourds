@@ -23,12 +23,12 @@ export class Crochet extends Corps {
 }
 
 /* ---------- Tout camion que l'on conduit : moteur, boîte, freins à air, direction, prise de force, stabilisateurs, panier ---------- */
-/* le volant au clavier : la butée dépend de la vitesse, et on met le même temps pour y aller. Un petit appui corrige à peine, un appui tenu tourne franchement.
-   plein : secondes pour aller en butée ; rend : pour revenir droit. À la manette, le manche donne la position, plus douce au centre */
-export function braquage(d, cmd, lim, av, dt, plein, rend) {
-  const u = clamp(d.volant / lim, -1, 1), net = Math.abs(cmd) > .98, but = net ? cmd : Math.sign(cmd) * Math.abs(cmd) ** 1.5, vite = clamp((av - 4) / 12, 0, 1), sens = Math.sign(but), va = but && Math.abs(but) >= Math.abs(u) - 1e-4 && sens * u >= -1e-4;
-  d.tenu = va ? d.tenuS === sens ? (d.tenu || 0) + dt : 0 : 0; d.tenuS = va ? sens : 0; /* en vitesse, le début de l'appui est plus doux */ const r = va ? (net ? 1 - vite * .45 * (1 - Math.min(1, d.tenu / .4)) : 1.5) / (plein * (1 + .15 * vite)) : 1 / (rend * (1 - .2 * vite));
-  return vers(u, but, dt * r) * lim;
+/* le volant : la butée dépend de la vitesse (ce que les pneus tiennent), et on y va vite. plein : secondes pour aller en butée ; rend : pour revenir droit.
+   Réglage du joueur dans les options : douce, normale ou vive. À la manette, le manche donne la position, plus douce au centre */
+export const DIRECTION = { douce: [.72, 1.7], normale: [1, 1], vive: [1.25, .6] }, volantR = { mode: 'normale' };
+export function braquage(d, cmd, a, maxi, L, av, dt, plein, rend) {
+  const [kl, kt] = DIRECTION[volantR.mode] || DIRECTION.normale, lim = d.butee = Math.min(maxi, Math.atan(L * a * kl / Math.max(av * av, 1))), u = clamp(d.volant / lim, -1, 1), net = Math.abs(cmd) > .98, but = net ? cmd : Math.sign(cmd) * Math.abs(cmd) ** 1.4, va = but && Math.abs(but) >= Math.abs(u) - 1e-4 && Math.sign(but) * u >= -1e-4, lent = 1 - clamp((av - 3) / 9, 0, 1);
+  return vers(u, but, dt / ((va ? plein * (1 + lent * 1.6) : rend * (1 + lent * 1.6)) * kt)) * lim;
 }
 export class Camion extends Vehicule {
   constructor(monde, f, pos, cap = 0) {
@@ -77,8 +77,7 @@ export class Camion extends Vehicule {
     const c = this.cmd, v = this.vz = this.vitesse(), av = Math.abs(v), R = this.roues, mot = this.mot, nm = mot.length, F = this.f;
     if (this.demarre) { this.demarre = Math.max(0, this.demarre - dt); this.regime = vers(this.regime, 190, dt * 900); if (!this.demarre) { this.marche = true; this.regime = 750; } }
     // direction : quatre roues directrices, chacune à son angle
-    const Lw = F.piv - F.e1, lim = Math.min(41 * DEG, Math.atan(Lw * (3.1 - .7 * clamp((av - 11) / 13, 0, 1)) / Math.max(v * v, 1)));
-    this.volant = braquage(this, c.volant, lim, av, dt, 1.0, .75); const k = Math.tan(this.volant) / Lw;
+    const Lw = F.piv - F.e1; this.volant = braquage(this, c.volant, this.remorque || this.semi ? 3.6 : 4.8, 41 * DEG, Lw, av, dt, .42, .30); const k = Math.tan(this.volant) / Lw;
     for (const r of R) if (r.dir) r.br = Math.abs(k) < 1e-5 ? 0 : Math.atan((F.piv - r.z) / (1 / k + r.x));
     // pédales : à l'arrêt, la pédale opposée change de sens
     let gaz = c.gaz, fr = c.frein; const pris = this.pdf || this.parc; if (av < .35 && !pris) { if (this.sens > 0 && c.frein > .1 && !c.gaz) this.arret = (this.arret || 0) + dt; else if (this.sens < 0 && c.gaz > .1 && !c.frein) this.arret = (this.arret || 0) + dt; else this.arret = 0; if (this.arret > .3) { this.sens *= -1; this.arret = 0; this.rapport = this.sens > 0 && !F.leger ? 3 : 0; } }

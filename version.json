@@ -1,13 +1,10 @@
 {
- "numero": 67,
- "version": "1.21.0",
+ "numero": 68,
+ "version": "1.21.1",
  "date": "2027-01-01",
  "notes": [
-  "Direction progressive en vitesse : un petit appui corrige à peine, un appui tenu tourne franchement. Les voitures n'oscillent plus",
-  "Grande carte : touche H, molette pour agrandir, avec les véhicules, les amis et l'intervention",
-  "À plusieurs : stabilisateurs, portail d'entrée, outils en main, machine à pneus, tuyaux, colis et karcher se voient chez tout le monde",
-  "L'arbre de transmission se remonte une fois le camion reposé, et la direction se débloque",
-  "Un fourgon garé reste utilisable par tous"
+  "Direction : les véhicules tournent nettement plus en vitesse, et plus vite",
+  "Options : réglage Direction, Douce, Normale ou Vive"
  ],
  "web": [
   {
@@ -27,8 +24,8 @@
   },
   {
    "nom": "autos.js",
-   "sha256": "2b28d95fb5965a35e10df3cc324e0c1c6b930d5582dce5046ac4c9b273b41be7",
-   "taille": 7788
+   "sha256": "129deb5b0bff10330581dc87a49feddcc0ce482b81f62413142969919eb02039",
+   "taille": 7723
   },
   {
    "nom": "autosvue.js",
@@ -127,8 +124,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "4e86defe3dd512c60bfc5e403ea748fedf5f51778dde6c066b38789fcd99d34d",
-   "taille": 39091
+   "sha256": "2342f4c3251895913d8b58c109c3b4d0db3fcf45d7342430dc922b5c2c638903",
+   "taille": 39051
   },
   {
    "nom": "depot.js",
@@ -202,8 +199,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "58cacb34aab3ee45670d0db36e647b5ccbb18028ac8075f33e30b9acaed8caab",
-   "taille": 230885
+   "sha256": "66cdb519de6b6e6bab5249672055d39ed692c46b1c4c6b24e9ab21108bb99e59",
+   "taille": 230976
   },
   {
    "nom": "lanceur.html",
@@ -1917,8 +1914,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "e853cb1d683b0cfbbc04eb9ef07b67c6b467469f7b1876d60e45c54cfa6e83bc",
-   "taille": 35695
+   "sha256": "a469da58b04d2ee564927df15f2ff58889c406023968881e80a910e3ef6dbd73",
+   "taille": 35907
   },
   {
    "nom": "modeles.js",
