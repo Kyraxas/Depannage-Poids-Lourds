@@ -36,6 +36,6 @@ export class Pompage {
     for (const [v, e] of this.l) if (!citernes.includes(v)) { e.asp.cache(); e.ref.cache(); } return d;
   }
   /* le tuyau qu'on tire à la main */
-  tire(k, f, p, yaw) { for (const q of ['asp', 'ref']) if (q !== k) this.main[q]?.cache(); if (!k || !f) { if (k) this.main[k]?.cache(); return; } const t = this.main[k] ||= new Tuyau(this.scene, k), c = Math.cos(yaw), s = Math.sin(yaw), b = [p[0] + c * .26 - s * .42, p[1] + .12, p[2] - s * .26 - c * .42]; t.pose(f.point(BOUCHES[k]), this.sens(f), b, [s, -.35, c], k === 'asp' ? -1 : 1, true); }
+  tire(k, f, p, yaw, m = this.main) { for (const q of ['asp', 'ref']) if (q !== k) m[q]?.cache(); if (!k || !f) { if (k) m[k]?.cache(); return; } const t = m[k] ||= new Tuyau(this.scene, k), c = Math.cos(yaw), s = Math.sin(yaw), b = [p[0] + c * .26 - s * .42, p[1] + .12, p[2] - s * .26 - c * .42]; t.pose(f.point(BOUCHES[k]), this.sens(f), b, [s, -.35, c], k === 'asp' ? -1 : 1, true); }
 }
 export const trop = (f, k, p) => d3(f.point(BOUCHES[k]), p) > LONG;

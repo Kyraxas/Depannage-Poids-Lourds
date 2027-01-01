@@ -23,6 +23,13 @@ export class Crochet extends Corps {
 }
 
 /* ---------- Tout camion que l'on conduit : moteur, boîte, freins à air, direction, prise de force, stabilisateurs, panier ---------- */
+/* le volant au clavier : la butée dépend de la vitesse, et on met le même temps pour y aller. Un petit appui corrige à peine, un appui tenu tourne franchement.
+   plein : secondes pour aller en butée ; rend : pour revenir droit. À la manette, le manche donne la position, plus douce au centre */
+export function braquage(d, cmd, lim, av, dt, plein, rend) {
+  const u = clamp(d.volant / lim, -1, 1), net = Math.abs(cmd) > .98, but = net ? cmd : Math.sign(cmd) * Math.abs(cmd) ** 1.5, vite = clamp((av - 4) / 12, 0, 1), sens = Math.sign(but), va = but && Math.abs(but) >= Math.abs(u) - 1e-4 && sens * u >= -1e-4;
+  d.tenu = va ? d.tenuS === sens ? (d.tenu || 0) + dt : 0 : 0; d.tenuS = va ? sens : 0; /* en vitesse, le début de l'appui est plus doux */ const r = va ? (net ? 1 - vite * .45 * (1 - Math.min(1, d.tenu / .4)) : 1.5) / (plein * (1 + .15 * vite)) : 1 / (rend * (1 - .2 * vite));
+  return vers(u, but, dt * r) * lim;
+}
 export class Camion extends Vehicule {
   constructor(monde, f, pos, cap = 0) {
     super(monde, f.spec, pos, { x: 0, y: Math.sin(cap / 2), z: 0, w: Math.cos(cap / 2) }); this.f = f; this.geo = f.geo; this.nom = f.nom; this.mot = this.roues.filter(r => r.mot); { /* de quoi le tirer au treuil à son tour */ const l = f.spec.boites, a = Math.min(...l.map(b => b[5] - b[2])), z = Math.max(...l.map(b => b[5] + b[2])); this.ancres = [{ nom: 'anneau avant', p: [0, .55, a - .04] }, { nom: 'anneau arrière', p: [0, .62, z + .04] }]; const q = this.roues[0]; this.essieu = [0, q.R * .73, Math.min(...this.roues.map(r => r.z))]; } /* pris au panier : un confrère nous remorque */ this.tire = this.airOK = this.arr = false; this.fr_ = 0;
@@ -70,8 +77,8 @@ export class Camion extends Vehicule {
     const c = this.cmd, v = this.vz = this.vitesse(), av = Math.abs(v), R = this.roues, mot = this.mot, nm = mot.length, F = this.f;
     if (this.demarre) { this.demarre = Math.max(0, this.demarre - dt); this.regime = vers(this.regime, 190, dt * 900); if (!this.demarre) { this.marche = true; this.regime = 750; } }
     // direction : quatre roues directrices, chacune à son angle
-    const Lw = F.piv - F.e1, lim = Math.min(41 * DEG, Math.atan(Lw * 3.1 / Math.max(v * v, 1))), but = c.volant * lim, d0 = this.volant;
-    this.volant = vers(d0, but, dt * (Math.abs(but) < Math.abs(d0) ? 48 : 34) * DEG); const k = Math.tan(this.volant) / Lw;
+    const Lw = F.piv - F.e1, lim = Math.min(41 * DEG, Math.atan(Lw * (3.1 - .7 * clamp((av - 11) / 13, 0, 1)) / Math.max(v * v, 1)));
+    this.volant = braquage(this, c.volant, lim, av, dt, 1.0, .75); const k = Math.tan(this.volant) / Lw;
     for (const r of R) if (r.dir) r.br = Math.abs(k) < 1e-5 ? 0 : Math.atan((F.piv - r.z) / (1 / k + r.x));
     // pédales : à l'arrêt, la pédale opposée change de sens
     let gaz = c.gaz, fr = c.frein; const pris = this.pdf || this.parc; if (av < .35 && !pris) { if (this.sens > 0 && c.frein > .1 && !c.gaz) this.arret = (this.arret || 0) + dt; else if (this.sens < 0 && c.gaz > .1 && !c.frein) this.arret = (this.arret || 0) + dt; else this.arret = 0; if (this.arret > .3) { this.sens *= -1; this.arret = 0; this.rapport = this.sens > 0 && !F.leger ? 3 : 0; } }

@@ -17,6 +17,8 @@ export const OU = { asp: v => v.point([-.46, 1.16, 4.95]), arbre: (v, c) => v.po
 export const basse = v => v.bas_ ??= Math.min(...v.s.boites.map(b => b[4] - b[1])) < .58;
 export const GESTES = {
   arbre: { s: 7, r: 1.25, t: 'démonter l\'arbre de transmission', fait: 'Arbre de transmission démonté et attaché au châssis : la boîte ne tournera pas.' },
+  'arbre-': { s: 7, r: 1.25, t: 'remonter l\'arbre de transmission', fait: 'Arbre de transmission remonté et serré : il peut repartir par ses propres moyens.' },
+  'dirB-': { s: 2, r: 1.7, t: 'débloquer la direction', fait: 'Sangle retirée : la direction est libre.' },
   dirB: { s: 3, r: 1.7, t: 'bloquer la direction', fait: 'Direction bloquée avec une sangle : les roues avant resteront droites.' },
   delie: { s: 5, r: 2.1, t: 'baisser les béquilles et tirer le verrou de sellette', fait: 'Semi dételée, posée sur ses béquilles. Le tracteur et la semi repartent chacun de leur côté.' },
   rampe: { s: 2.5, r: 2.1, t: 'poser la rampe de feux', fait: 'Rampe de feux posée et branchée : ceux de derrière te voient freiner.' },
@@ -27,7 +29,7 @@ export const pret = v => !aFaire(v).length;
 /* ce qu'on peut faire à pied, autour d'un véhicule immobile : ajoute(point, rayon, texte, geste ou rien, secondes) */
 export function gestes(v, ajoute) {
   if (v.leger || v.R[4] < .9 || vl(v.v) > .35) return; const c = camionV(v); if (v.avec) for (const s of [-1, 1]) ajoute(OU.delie(v, s), GESTES.delie.r, 'delie');
-  if (c && !v.arr && !v.arbre) { if (basse(v)) for (const s of [-1, 1]) ajoute(OU.arbre(v, s), 1.1, 'arbre'); else ajoute(OU.dessous(v), GESTES.arbre.r, 'arbre'); } if (c && v.arr && !v.dirB) ajoute(OU.dirB(v), GESTES.dirB.r, 'dirB'); if (!v.derriere) ajoute(OU.rampe(v), GESTES.rampe.r, v.rampe ? '' : 'rampe');
+  /* démonter avant de tirer ; remonter une fois reposé au sol */ const a = v.arbre ? v.tire ? '' : 'arbre-' : v.arr ? '' : 'arbre'; if (c && a) { if (basse(v)) for (const s of [-1, 1]) ajoute(OU.arbre(v, s), 1.1, a); else ajoute(OU.dessous(v), GESTES.arbre.r, a); } if (c && v.dirB && !v.tire) ajoute(OU.dirB(v), GESTES.dirB.r, 'dirB-'); if (c && v.arr && !v.dirB) ajoute(OU.dirB(v), GESTES.dirB.r, 'dirB'); if (!v.derriere) ajoute(OU.rampe(v), GESTES.rampe.r, v.rampe ? '' : 'rampe');
 }
 
 /* ---------- Ce qui se voit ---------- */

@@ -76,3 +76,17 @@ export class Plan {
   }
 }
 Plan.avant = []; Plan.apres = [];
+/* la grande carte : toute la région, le nord en haut. pts : [{p, c, r, t}], t s'écrit à côté ; zoom 1 montre tout, au-delà on suit le joueur */
+export class Carte {
+  constructor(cv, plan) { this.c = cv; this.plan = plan; this.zoom = 1; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; const v = (x, z) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }; for (const R of ROUTES) for (const r of R.l) v(r.x, r.z); for (const q of DALLES) { v(q.x0, q.z0); v(q.x1, q.z1); } this.b = [x0 - 25, x1 + 25, z0 - 25, z1 + 25]; }
+  maj(p, y, but, pts) {
+    const c = this.c, k = Math.min(2, devicePixelRatio || 1), W = Math.round(c.clientWidth * k), H = Math.round(c.clientHeight * k); if (!W || !H) return; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } if (!this.plan.fond) this.plan.peint();
+    const g = c.getContext('2d'), [x0, x1, z0, z1] = this.b, m = 46 * k, z = Math.min((W - 2 * m) / (x1 - x0), (H - 2 * m) / (z1 - z0)) * this.zoom, f = Math.min(1, (this.zoom - 1) / .6), cx = (x0 + x1) / 2 * (1 - f) + p[0] * f, cz = (z0 + z1) / 2 * (1 - f) + p[2] * f, E = (x, w) => [W / 2 + (x - cx) * z, H / 2 + (w - cz) * z], D = N / 2;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-cx, -cz); g.drawImage(this.plan.fond, -D, -D, N, N); g.restore(); g.textBaseline = 'middle'; g.lineJoin = 'round';
+    const mot = (t, x, w, s, co, al = 'center') => { g.font = `700 ${s * k}px Condense,sans-serif`; g.textAlign = al; g.lineWidth = 4 * k; g.strokeStyle = '#14181a'; g.strokeText(t, x, w); g.fillStyle = co; g.fillText(t, x, w); }, rond = (x, w, r, co) => { g.beginPath(); g.arc(x, w, r * k, 0, 7); g.fillStyle = co; g.fill(); g.lineWidth = 2 * k; g.strokeStyle = '#14181a'; g.stroke(); };
+    for (const l of Object.values(LIEUX_M)) { const d = l.dalles?.[0], a = d ? [(d.x0 + d.x1) / 2, d.z0] : [0, -30], [u, w] = E(...a); mot(l.nom[0].toUpperCase() + l.nom.slice(1), u, w - 15 * k, 19, '#fff'); }
+    for (const q of pts) { const [u, w] = E(q.p[0], q.p[2]); rond(u, w, q.r || 5, q.c); if (q.t) mot(q.t, u + 11 * k, w, 16, q.c, 'left'); }
+    if (but) { const [u, w] = E(but[0], but[2]), [a, b] = E(p[0], p[2]); g.setLineDash([7 * k, 7 * k]); g.lineWidth = 2.5 * k; g.strokeStyle = '#ffc400'; g.beginPath(); g.moveTo(a, b); g.lineTo(u, w); g.stroke(); g.setLineDash([]); rond(u, w, 9, '#ffc400'); mot('Intervention', u + 16 * k, w, 19, '#ffc400', 'left'); }
+    { const [u, w] = E(p[0], p[2]); g.save(); g.translate(u, w); g.rotate(-y); g.scale(k, k); g.beginPath(); g.moveTo(0, -15); g.lineTo(11, 12); g.lineTo(0, 6); g.lineTo(-11, 12); g.closePath(); g.fillStyle = '#d11f25'; g.fill(); g.lineWidth = 2.6; g.strokeStyle = '#fff'; g.stroke(); g.restore(); mot('Toi', u, w + 24 * k, 16, '#fff'); }
+  }
+}
