@@ -23,15 +23,20 @@ export class Corps {
     this.rb.setAdditionalMassProperties(m, { x: com[0], y: com[1], z: com[2] }, { x: I[0], y: I[1], z: I[2] }, { x: 0, y: 0, z: 0, w: 1 }, true);
   }
   charge(dt) {
-    const t = this.rb.translation(), q = this.rb.rotation(), v = this.rb.linvel(), w = this.rb.angvel(), R = this.R, J = this.J, I = this.I;
-    const { x, y, z, w: s } = q; this.q = q; this.p[0] = t.x; this.p[1] = t.y; this.p[2] = t.z;
-    R[0] = 1 - 2 * (y * y + z * z); R[1] = 2 * (x * y - z * s); R[2] = 2 * (x * z + y * s);
-    R[3] = 2 * (x * y + z * s); R[4] = 1 - 2 * (x * x + z * z); R[5] = 2 * (y * z - x * s);
-    R[6] = 2 * (x * z - y * s); R[7] = 2 * (y * z + x * s); R[8] = 1 - 2 * (x * x + y * y);
+    const t = this.rb.translation(), q = this.rb.rotation(), v = this.rb.linvel(), w = this.rb.angvel(), R = this.R, J = this.J, I = this.I; this.q = q; this.lisse = false; this.p[0] = t.x; this.p[1] = t.y; this.p[2] = t.z; this.repere();
     const a = 1 / I[0], b = 1 / I[1], c = 1 / I[2];
     for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) J[i * 3 + j] = R[i * 3] * a * R[j * 3] + R[i * 3 + 1] * b * R[j * 3 + 1] + R[i * 3 + 2] * c * R[j * 3 + 2];
     this.point(this.com, this.c); this.v[0] = v.x; this.v[1] = v.y - G * dt; this.v[2] = v.z; this.w[0] = w.x; this.w[1] = w.y; this.w[2] = w.z;
   }
+  repere() {
+    const { x, y, z, w: s } = this.q, R = this.R;
+    R[0] = 1 - 2 * (y * y + z * z); R[1] = 2 * (x * y - z * s); R[2] = 2 * (x * z + y * s);
+    R[3] = 2 * (x * y + z * s); R[4] = 1 - 2 * (x * x + z * z); R[5] = 2 * (y * z - x * s);
+    R[6] = 2 * (x * z - y * s); R[7] = 2 * (y * z + x * s); R[8] = 1 - 2 * (x * x + y * y);
+  }
+  /* L'image tombe entre deux pas de calcul : on montre le corps entre sa position d'avant et celle d'après, sinon il avance par à-coups. */
+  memo() { const a = this.av ||= new Float64Array(7), { p, q } = this; a[0] = p[0]; a[1] = p[1]; a[2] = p[2]; a[3] = q.x; a[4] = q.y; a[5] = q.z; a[6] = q.w; }
+  entre(k) { const a = this.av, { p, q } = this; if (!a || Math.abs(p[0] - a[0]) + Math.abs(p[1] - a[1]) + Math.abs(p[2] - a[2]) > .7) return; const e = 1 - k, s = a[3] * q.x + a[4] * q.y + a[5] * q.z + a[6] * q.w < 0 ? -e : e, x = a[3] * s + q.x * k, y = a[4] * s + q.y * k, z = a[5] * s + q.z * k, w = a[6] * s + q.w * k, l = 1 / Math.hypot(x, y, z, w); for (let i = 0; i < 3; i++) p[i] = a[i] * e + p[i] * k; this.q = { x: x * l, y: y * l, z: z * l, w: w * l }; this.repere(); this.lisse = true; }
   rend() { const { v, w } = this; this.rb.setLinvel({ x: v[0], y: v[1], z: v[2] }, true); this.rb.setAngvel({ x: w[0], y: w[1], z: w[2] }, true); }
   /* repère du véhicule vers le monde */
   point(l, o = [0, 0, 0]) { const R = this.R, p = this.p, [x, y, z] = l; o[0] = R[0] * x + R[1] * y + R[2] * z + p[0]; o[1] = R[3] * x + R[4] * y + R[5] * z + p[1]; o[2] = R[6] * x + R[7] * y + R[8] * z + p[2]; return o; }
@@ -202,11 +207,13 @@ export class Simulation {
   }
   matiere() { return { mu: .78, crr: .006, mou: false }; }
   pas(avant) {
-    const dt = PAS, L = this.corps.filter(c => !c.hors); for (const c of L) c.charge(dt); avant?.(dt); for (const p of this.plans) p.calc();
+    const dt = PAS, L = this.corps.filter(c => !c.hors); for (const c of L) { c.charge(dt); c.memo(); } avant?.(dt); for (const p of this.plans) p.calc();
     for (const c of L) if (!c.hors) c.prepare?.(dt); for (const l of this.liens) l.prepare(dt);
     for (let i = 0; i < 12; i++) { for (const l of this.liens) l.resous(); for (const c of L) if (!c.hors) c.resous?.(); }
     for (const c of L) if (!c.hors) { c.apres?.(dt); c.rend(); } for (const l of this.liens) l.apres?.(dt);
     this.w.step(); this.temps += dt;
   }
+  /* pour l'image, puis retour aux vraies positions avant le calcul suivant */ montre() { const k = this.reste / PAS; for (const c of this.corps) if (!c.hors) c.entre(k); }
+  exact() { for (const c of this.corps) if (c.lisse) c.charge(0); }
   avance(t, avant) { this.reste = Math.min(this.reste + t, 5 * PAS); while (this.reste >= PAS) { this.pas(avant); this.reste -= PAS; } }
 }

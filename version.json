@@ -1,10 +1,10 @@
 {
- "numero": 48,
- "version": "1.15.5",
+ "numero": 49,
+ "version": "1.15.6",
  "date": "2027-01-01",
  "notes": [
-  "Bureaux à étage : la rambarde de l'escalier est solide",
-  "Bureau modulaire : on consulte les appels à sa porte, comme à l'accueil du siège"
+  "Conduite : plus de micro-saccades en roulant, sur tous les véhicules",
+  "Fourgons : les feux arrière refaits, lisses et bien en place"
  ],
  "web": [
   {
@@ -29,8 +29,8 @@
   },
   {
    "nom": "autosvue.js",
-   "sha256": "7dfcf650c1bd826657badd6d2547336ba651fe458d4b9e62650d52cd4e32e5e1",
-   "taille": 31381
+   "sha256": "80bacc3096293d6a76cfe2522bf981b945ab8d28839e14217d60ee6ea28c5046",
+   "taille": 31423
   },
   {
    "nom": "balises.js",
@@ -149,8 +149,8 @@
   },
   {
    "nom": "feuxar.js",
-   "sha256": "b489641d948963c15097e23d5901566c4948d5cdbabb466fbc7bed9e35249919",
-   "taille": 6343
+   "sha256": "0e5bde8528b08c808f88ec9bb898f0a17ee9b0726e1583146e14d942ef3f5e54",
+   "taille": 8599
   },
   {
    "nom": "fige.js",
@@ -189,8 +189,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "b1d499eda243beb125243db907396725cd3e49a9dd24d9f45e69155c0032e34e",
-   "taille": 204547
+   "sha256": "94e04b784c73820b86b62f1e0bee59ec6c3ed14ee4fd3c78b301642b7f45e8d5",
+   "taille": 204639
   },
   {
    "nom": "lanceur.html",
@@ -1939,8 +1939,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "d2aff89e90a38f37acb57ff200cd1b392a18bfaea5dc4787b3e1bcd2cdfa64ee",
-   "taille": 21395
+   "sha256": "88d2b4a26af1e5e93a98ac7d79af4e486bd165be2f1fd0fb0ae73490758166ec",
+   "taille": 22523
   },
   {
    "nom": "plateau.js",
