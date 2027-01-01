@@ -1,0 +1,62 @@
+// Dépannage Poids Lourds : changer un pneu de camion sur la route. Le cric, la clé, la roue qu'on roule, la machine du fourgon pneus.
+import * as THREE from './three.module.min.js';
+import { Atelier, std, salir } from './modeles.js';
+import { matRoues, roueNue } from './roues.js';
+import { AXE, OUVERT, TRAVAIL, YM, ZB } from './reperes.js';
+import { touche } from './commandes.js';
+const PI = Math.PI, C = Math.cos, N = Math.sin;
+/* l'avancement d'une roue, de 0 à 12 : 0 crevée ; 1 levée ; 2 écrous enlevés ; 3 roue en main ; 4 sur le mandrin ; 5 vieux pneu enlevé ; 6 pneu neuf monté ; 7 gonflé ;
+   8 roue en main ; 9 sur les goujons ; 10 serrée ; 11 cric en main ; 12 fini. 3, 8 et 11 : quelqu'un la porte. */
+export const PORTE = { cric: 1, cle: 1, roue: 1, neuf: 1, roueN: 1, cricR: 1 };
+/* rien ne reste en main après un chargement ou un départ */
+export const repose = n => n === 3 ? 2 : n === 8 ? 7 : n;
+/* où travailler, autour du fourgon et de la roue */
+const M1 = [AXE[0] + C(OUVERT) * TRAVAIL - N(OUVERT) * YM, 1, ZB + .30];
+export const OUP = { mandrin: d => d.point([M1[0] + .05, 1, M1[2] + .95]), pupitre: d => d.point([AXE[0] + 1.50, 1, 1.72]), arriere: (d, x = 0) => d.point([x, 1, 4.40]), lat: d => d.point([1.45, 1, .15]), poignee: d => d.point([1.40, 1, 1.95]), coteArr: (d, s) => d.point([s * 1.10, 1, 4.45]), moyeu: (c, r) => c.point([r.x + Math.sign(r.x) * .62, .5, r.z]), sous: (c, r) => c.point([r.x + Math.sign(r.x) * .10, .4, r.z + .62]) };
+/* ce qu'il faut faire maintenant, et où */
+export function conseil(c, r, d, k, pst) {
+  const n = c.pn || 0, ag = touche('agir'), dehors = d && d.mach, z = (t, ou) => ({ t, ou }), arr = t => !d ? z('Amène le fourgon pneus à côté du camion.', c.p) : !d.portes ? z(`À pied, derrière le fourgon : ${ag} pour ouvrir les portes.`, OUP.arriere(d)) : z(t, OUP.arriere(d)), mach = t => !d ? z('Rapproche le fourgon pneus.', c.p) : !d.latP ? z(`Ouvre la porte latérale du fourgon avec ${ag}.`, OUP.lat(d)) : !dehors ? z(`Devant la porte latérale : tiens ${ag} pour sortir la machine.`, OUP.lat(d)) : d.machO < .98 ? z('La machine sort, écarte-toi.', OUP.pupitre(d)) : t;
+  if (k === 'cric') return z(pst ? `Tiens ${ag} pour lever, juste derrière la roue crevée.` : `Roule le cric derrière la roue crevée et accroupis-toi avec ${touche('accroupir')}.`, OUP.sous(c, r)); if (k === 'cle') return z(`Devant la roue : tiens ${ag} pour ${n < 2 ? 'dévisser' : 'serrer'}.`, OUP.moyeu(c, r)); if (k === 'roue') return mach(z(`Roule la roue jusqu'au mandrin, puis tiens ${ag}.`, d ? OUP.mandrin(d) : c.p)); if (k === 'neuf') return mach(z(`Amène le pneu neuf au mandrin, puis tiens ${ag}.`, d ? OUP.mandrin(d) : c.p)); if (k === 'roueN') return z(`Ramène la roue au camion, puis tiens ${ag} devant les goujons.`, OUP.moyeu(c, r)); if (k === 'cricR') return arr(`Range le cric à l'arrière du fourgon avec ${ag}.`);
+  switch (n) {
+    case 0: return arr(`Prends le cric, à gauche dans le fourgon, avec ${ag}.`); case 1: return arr(`Prends la clé à choc, à droite dans le fourgon, avec ${ag}.`); case 2: return z(`Devant la roue : tiens ${ag} pour la sortir.`, OUP.moyeu(c, r)); case 3: return z('La roue est sortie : roule-la jusqu\'au fourgon.', OUP.moyeu(c, r));
+    case 4: return mach(z(`Au pupitre : tiens ${ag}. Le galet décolle le vieux pneu.`, d ? OUP.pupitre(d) : c.p)); case 5: return arr(d?.nbP ? `Prends un pneu neuf à l'arrière avec ${ag}.` : 'Plus de pneu dans le fourgon : rachètes-en au magasin.'); case 6: return mach(z(`Au mandrin : tiens ${ag} pour gonfler.`, d ? OUP.mandrin(d) : c.p)); case 7: case 8: return mach(z(`Au mandrin : tiens ${ag} pour reprendre la roue.`, d ? OUP.mandrin(d) : c.p));
+    case 9: return z(`Devant la roue : tiens ${ag} pour serrer au couple.`, OUP.moyeu(c, r)); case 10: case 11: return z(pst ? `Tiens ${ag} pour redescendre et retirer le cric.` : `Accroupis-toi près du cric avec ${touche('accroupir')}.`, OUP.sous(c, r)); default: return !d ? z('', c.p) : d.mach ? z(`Au pupitre : tiens ${ag} pour rentrer la machine.`, OUP.pupitre(d)) : d.latP ? z(d.machO > .02 ? 'La machine rentre.' : `Ferme la porte latérale avec ${ag}.`, OUP.poignee(d)) : d.portes ? z(`Ferme les portes arrière avec ${ag}.`, OUP.coteArr(d, 1)) : z('', c.p);
+  }
+}
+/* ---------- Ce qui se voit ---------- */
+let M = null; const mats = () => M ||= { rouge: salir(std(0xb5151a, .36, .12), .2), jaune: salir(std(0xe9ab12, .45), .25), noir: std(0x17191b, .7), fer: salir(std(0x8b9196, .42, .8), .4), acier: std(0xc3c8cb, .28, .95), fonte: salir(std(0x3b3532, .72, .45), .6), disque: std(0x8d9296, .32, .9), gomme: std(0x121213, .95), corde: std(0x6e6a5f, .9), orange: std(0xd8481c, .5) };
+let MR = null; export const matPneu = () => MR ||= matRoues({});
+/* les lambeaux d'un pneu éclaté, à plat au bas de la roue ; axe en x */
+export function lambeaux() { const A = new Atelier(), R = .536; for (let i = 0; i < 9; i++) { const a = -PI / 2 + (i - 4) * .17 + (i % 2) * .05, x = ((i * 37) % 9 - 4) * .028, L = .10 + (i * 53 % 7) * .022, p = [0, .45, 1].map(t => [x + (i % 3 - 1) * .05 * t * t, N(a + t * .10 * (i % 2 ? 1 : -1)) * (R - .02 + L * t * .8), C(a + t * .10 * (i % 2 ? 1 : -1)) * (R - .02 + L * t * .8)]); A.t('gomme', p, .016 + (i % 3) * .006, 5, 10); } for (let i = 0; i < 12; i++) { const a = -PI / 2 + (i - 5.5) * .11; A.t('corde', [[.10 - i * .018, N(a) * .50, C(a) * .50], [.11 - i * .018, N(a) * .56, C(a) * .56], [.13 - i * .019, N(a + .05) * .60, C(a + .05) * .60]], .0025, 4, 8); } A.geo('gomme', new THREE.BoxGeometry(.24, .012, .20), 0, -R + .01, .06, .25, 0, .1); return A.fin(mats()); }
+/* le moyeu nu : tambour, flasque, dix goujons ; la face visible vers +x */
+function moyeu() { const A = new Atelier(); A.c('fonte', .205, .20, 'x', -.06, 0, 0, 44); A.c('fonte', .212, .02, 'x', -.15, 0, 0, 44); for (let i = 0; i < 16; i++) { const a = i * PI / 8; A.b('fonte', .16, .014, .030, -.06, C(a) * .207, N(a) * .207, .002, a, 0, 0); } A.c('disque', .182, .022, 'x', .052, 0, 0, 44); A.c('fonte', .135, .05, 'x', .085, 0, 0, 40, .125); A.c('acier', .090, .07, 'x', .14, 0, 0, 34, .080); A.c('fer', .070, .012, 'x', .18, 0, 0, 30); for (let i = 0; i < 10; i++) { const a = i * PI / 5; A.c('acier', .0105, .075, 'x', .098, C(a) * .1675, N(a) * .1675, 12); } for (let i = 0; i < 8; i++) { const a = i * PI / 4; A.c('acier', .007, .012, 'x', .190, C(a) * .055, N(a) * .055, 6); } return A.fin(mats()); }
+/* le cric rouleur 20 t : châssis, roulettes, tête qui monte, timon. Long de z, le timon vers +z ; h : hauteur de la tête */
+export function modeleCric() {
+  const G = new THREE.Group(), A = new Atelier(), T = new Atelier(), tete = new THREE.Group(), tige = new Atelier(), ti = new THREE.Group(), timon = new THREE.Group(), K = new Atelier();
+  for (const e of [-1, 1]) { A.b('jaune', .022, .075, .66, e * .095, .085, .02, .004); A.b('jaune', .05, .016, .10, e * .115, .060, -.27, .003); for (const q of [-.27, .28]) { A.c('noir', .045, .030, 'x', e * .130, .045, q, 26); A.c('acier', .014, .036, 'x', e * .130, .045, q, 12); } } A.b('jaune', .20, .055, .16, 0, .080, -.24, .008); A.b('jaune', .20, .050, .07, 0, .085, .31, .006); A.c('rouge', .068, .17, 'y', 0, .165, -.24, 34); A.c('fonte', .074, .020, 'y', 0, .255, -.24, 34); A.c('rouge', .040, .36, 'z', 0, .11, .02, 26); A.c('fonte', .050, .04, 'z', 0, .11, .20, 26); A.b('noir', .06, .06, .09, .05, .15, .24, .006); A.c('acier', .010, .06, 'y', .05, .20, .24, 12); A.t('noir', [[.0, .15, .10], [.03, .19, .0], [.04, .20, -.12], [.03, .18, -.19]], .009, 8, 20); G.add(A.fin(mats()));
+  tige.c('acier', .046, .40, 'y', 0, -.20, 0, 30); ti.add(tige.fin(mats())); ti.position.set(0, .26, -.24); T.c('fonte', .058, .022, 'y', 0, .011, 0, 30); for (let i = 0; i < 4; i++) T.b('fonte', .022, .014, .09, 0, .026, 0, .002, 0, i * PI / 4, 0); tete.add(T.fin(mats())); G.add(ti, tete);
+  K.t('jaune', [[0, 0, 0], [0, .30, .10], [0, .78, .20]], .016, 14, 30); K.b('noir', .26, .030, .030, 0, .79, .20, .01); K.b('noir', .02, .09, .02, .06, .72, .205, .004); timon.add(K.fin(mats())); timon.position.set(0, .11, .33); G.add(timon);
+  return { G, maj(h, bas) { const y = Math.max(.27, h); ti.position.y = y; tete.position.set(0, y, -.24); ti.scale.y = Math.max(.1, (y - .24) / .40); timon.rotation.x = bas ? 1.15 : .05; } };
+}
+/* la clé à choc un pouce, son flexible ; le canon vers −z */
+export function modeleCle() { const G = new THREE.Group(), A = new Atelier(); A.c('fer', .062, .20, 'z', 0, 0, .04, 32); A.c('fonte', .068, .05, 'z', 0, 0, .165, 32, .050); A.c('orange', .066, .03, 'z', 0, 0, -.05, 32); A.c('fer', .050, .10, 'z', 0, 0, -.11, 30, .060); A.c('acier', .020, .07, 'z', 0, 0, -.19, 20); A.c('fonte', .033, .085, 'z', 0, 0, -.235, 28); A.b('noir', .042, .15, .060, 0, -.115, .10, .014, .18); A.b('acier', .010, .035, .016, 0, -.085, .060, .003); A.c('acier', .012, .04, 'y', 0, -.205, .115, 12); A.t('noir', [[-.05, .02, -.02], [-.16, .05, -.03], [-.18, -.02, .0], [-.06, -.03, .02]], .012, 10, 24); G.add(A.fin(mats())); return G; }
+export const roueOu = (crevee, tout = true) => { const G = new THREE.Group(); G.add(roueNue(matPneu(), tout)); if (crevee) G.add(lambeaux()); return G; };
+
+/* tout ce qui se voit pendant l'intervention, hors du fourgon : la roue du camion, le cric, ce qu'on a en main */
+export class ChangePneu {
+  constructor(scene) { this.scene = scene; this.main = {}; this.ang = 0; this.cric = null; this.leve = -.055; }
+  /* la roue r du camion c ; op : avancement du geste en cours */
+  camion(c, r, dt, k, id) {
+    if (c !== this.c) { this.c = c; const n = c?.pn || 0; this.leve = n === 0 ? -.055 : n < 11 ? .09 : 0; }
+    const n = c ? c.pn || 0 : 0, v = c?.vue, R = v?.roues?.[r?.i]; if (this.vu && this.vu !== R) { this.vu.spin.visible = true; if (this.vu.nu) this.vu.nu.visible = false; if (this.vu.lam) this.vu.lam.visible = false; this.vu = null; } if (!R) { if (this.cric) this.cric.G.visible = false; if (this.cle) this.cle.visible = false; return; }
+    this.vu = R; if (!R.nu) { R.nu = moyeu(); if (r.x < 0) R.nu.rotation.y = PI; R.g.add(R.nu); R.lam = lambeaux(); R.spin.add(R.lam); } const ote = n >= 3 && n <= 8; R.spin.visible = !ote; R.nu.visible = ote; R.lam.visible = n < 3;
+    /* crevée, il penche ; au cric, il monte */ const but = n === 0 ? -.055 + (id === 'cric' ? k * .145 : 0) : n < 10 ? .09 : n === 10 ? .09 * (1 - (id === 'bas' ? k : 0)) : 0; if (!c.hors) { r.f0 ??= r.f; this.leve += Math.max(-dt * .12, Math.min(dt * .12, but - this.leve)); const f = r.f0 + this.leve; if (Math.abs(f - r.f) > 1e-4) { r.f = f; r.k = c.s.roues[r.i].N0 / r.f0; if (c.dort) c.dormir(false); } }
+    const s = Math.sign(r.x), pose = n >= 1 && n <= 10 || n === 0 && id === 'cric'; this.cric ||= (q => { this.scene.add(q.G); return q; })(modeleCric()); this.cric.G.visible = pose; if (pose) { const p = c.point([r.x - s * .30, 0, r.z + .42]); this.cric.G.position.set(p[0], this.sol(p), p[2]); this.cric.G.rotation.y = Math.atan2(c.R[2], c.R[8]) + s * PI / 2; this.cric.maj(Math.min(.62, c.point([r.x - s * .54, .56, r.z + .42])[1] - this.sol(p)), false); }
+    this.cle ||= (q => { this.scene.add(q); return q; })(modeleCle()); const po = n >= 2 && n <= 9 && this.enMain !== 'cle'; this.cle.visible = po; if (po) { const p = c.point([r.x + s * .75, 0, r.z - .75]); this.cle.position.set(p[0], this.sol(p) + .07, p[2]); this.cle.rotation.set(0, Math.atan2(c.R[2], c.R[8]) + .6, PI / 2); }
+  }
+  /* ce qu'on roule ou qu'on tient : p : les pieds, yaw : le regard, av : la distance parcourue, oeil : hauteur des yeux */
+  tient(k, p, yaw, av, oeil) {
+    this.enMain = k; const T = { cric: modeleCric, cricR: modeleCric, cle: modeleCle, roue: () => roueOu(true), roueN: () => roueOu(false), neuf: () => roueOu(false, false) }; for (const q in this.main) if (q !== k) (this.main[q].G || this.main[q]).visible = false; if (!k) return; const o = this.main[k] ||= (q => { this.scene.add(q.G || q); return q; })(T[k]()), G = o.G || o, sn = N(yaw), cs = C(yaw), a = k.startsWith('cric') ? .95 : 1.15, x = p[0] - sn * a, z = p[2] - cs * a; G.visible = true; this.ang -= av / .536;
+    if (k === 'cle') { G.position.set(p[0] - sn * .52 + cs * .24, oeil - .30, p[2] - cs * .52 - sn * .24); G.rotation.set(-.08, yaw + .06, 0, 'YXZ'); } else if (k.startsWith('cric')) { G.position.set(x, this.sol([x, 0, z]), z); G.rotation.set(0, yaw, 0); o.maj(0, true); } else { G.position.set(x, this.sol([x, 0, z]) + .536, z); G.rotation.set(this.ang, yaw, .03, 'YXZ'); }
+  }
+}

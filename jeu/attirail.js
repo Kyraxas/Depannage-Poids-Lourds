@@ -5,16 +5,18 @@ const PI = Math.PI, vl = v => Math.hypot(...v);
 /* l'état d'un véhicule pris en charge tient dans un nombre : pour la sauvegarde et les autres joueurs */
 export const ETATS = { arbre: 1, rampe: 2, dirB: 4, arr: 8, delie: 16, pompe: 32, vide: 64, asp: 128, ref: 256 };
 /* pour une citerne, ce qui est déjà parti tient dans quatre bits de plus */
-export const code = v => { let n = 0; for (const k in ETATS) if (v[k]) n |= ETATS[k]; if (v.type === 'citerne') n |= Math.round((1 - (v.niveau ?? 1)) * 15) << 9; return n; };
-export const decode = (v, n) => { for (const k in ETATS) v[k] = !!(n & ETATS[k]); if (v.type === 'citerne') { const k = 1 - (n >> 9 & 15) / 15; if (Math.abs(k - (v.niveau ?? 1)) > .07) v.niveau = k; } };
+export const code = v => { let n = 0; for (const k in ETATS) if (v[k]) n |= ETATS[k]; if (v.type === 'citerne') n |= Math.round((1 - (v.niveau ?? 1)) * 15) << 9; else n |= (v.pn || 0) << 9; return n; };
+export const decode = (v, n) => { for (const k in ETATS) v[k] = !!(n & ETATS[k]); if (v.type === 'citerne') { const k = 1 - (n >> 9 & 15) / 15; if (Math.abs(k - (v.niveau ?? 1)) > .07) v.niveau = k; } else v.pn = n >> 9 & 15; };
 /* un camion, avec un pont moteur : ni voiture, ni engin, ni remorque */
 export const camionV = v => !!v.roues && !v.leger && v.type !== 'semi' && v.type !== 'bachee';
 const bouts = v => v.bouts_ ||= [Math.min(...v.s.boites.map(b => b[5] - b[2])), Math.max(...v.s.boites.map(b => b[5] + b[2]))];
 /* où l'on travaille : l'arbre sur les côtés, entre les roues ; la rampe derrière ; la direction à la portière */
 const zArbre = v => { const r = v.roues, a = r[0].z, b = Math.min(...r.filter(q => q.mot).map(q => q.z)); return a + (b - a) * .55; };
-export const OU = { asp: v => v.point([-.46, 1.16, 4.95]), arbre: (v, c) => v.point([1.45 * c, .4, zArbre(v)]), dirB: (v, c) => v.point([-1.5, .4, bouts(v)[0] + 1.25]), delie: (v, c) => v.point([1.35 * c, .5, -4.7]), rampe: v => v.point([0, .8, (v.arr ? bouts(v)[0] - .45 : bouts(v)[1] + .45)]) };
+export const OU = { asp: v => v.point([-.46, 1.16, 4.95]), arbre: (v, c) => v.point([1.45 * c, .4, zArbre(v)]), dessous: v => v.point([0, .4, zArbre(v)]), dirB: (v, c) => v.point([-1.5, .4, bouts(v)[0] + 1.25]), delie: (v, c) => v.point([1.35 * c, .5, -4.7]), rampe: v => v.point([0, .8, (v.arr ? bouts(v)[0] - .45 : bouts(v)[1] + .45)]) };
+/* trop bas pour se glisser dessous : on passe les bras par le côté, couché contre lui */
+export const basse = v => v.bas_ ??= Math.min(...v.s.boites.map(b => b[4] - b[1])) < .58;
 export const GESTES = {
-  arbre: { s: 7, r: 1.9, t: 'démonter l\'arbre de transmission', fait: 'Arbre de transmission démonté et attaché au châssis : la boîte ne tournera pas.' },
+  arbre: { s: 7, r: 1.25, t: 'démonter l\'arbre de transmission', fait: 'Arbre de transmission démonté et attaché au châssis : la boîte ne tournera pas.' },
   dirB: { s: 3, r: 1.7, t: 'bloquer la direction', fait: 'Direction bloquée avec une sangle : les roues avant resteront droites.' },
   delie: { s: 5, r: 2.1, t: 'baisser les béquilles et tirer le verrou de sellette', fait: 'Semi dételée, posée sur ses béquilles. Le tracteur et la semi repartent chacun de leur côté.' },
   rampe: { s: 2.5, r: 2.1, t: 'poser la rampe de feux', fait: 'Rampe de feux posée et branchée : ceux de derrière te voient freiner.' },
@@ -25,7 +27,7 @@ export const pret = v => !aFaire(v).length;
 /* ce qu'on peut faire à pied, autour d'un véhicule immobile : ajoute(point, rayon, texte, geste ou rien, secondes) */
 export function gestes(v, ajoute) {
   if (v.leger || v.R[4] < .9 || vl(v.v) > .35) return; const c = camionV(v); if (v.avec) for (const s of [-1, 1]) ajoute(OU.delie(v, s), GESTES.delie.r, 'delie');
-  if (c && !v.arr && !v.arbre) for (const s of [-1, 1]) ajoute(OU.arbre(v, s), GESTES.arbre.r, 'arbre'); if (c && v.arr && !v.dirB) ajoute(OU.dirB(v), GESTES.dirB.r, 'dirB'); if (!v.derriere) ajoute(OU.rampe(v), GESTES.rampe.r, v.rampe ? '' : 'rampe');
+  if (c && !v.arr && !v.arbre) { if (basse(v)) for (const s of [-1, 1]) ajoute(OU.arbre(v, s), 1.1, 'arbre'); else ajoute(OU.dessous(v), GESTES.arbre.r, 'arbre'); } if (c && v.arr && !v.dirB) ajoute(OU.dirB(v), GESTES.dirB.r, 'dirB'); if (!v.derriere) ajoute(OU.rampe(v), GESTES.rampe.r, v.rampe ? '' : 'rampe');
 }
 
 /* ---------- Ce qui se voit ---------- */

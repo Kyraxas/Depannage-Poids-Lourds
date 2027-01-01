@@ -2,7 +2,8 @@
 import { ROUTES, DALLES, LIEUX_M, HANGAR, N, rect, distRoute, hauteur, dansBoue } from './monde.js';
 import * as Ca from './carriere.js';
 import { touche } from './commandes.js';
-import { aFaire, camionV, OU } from './attirail.js';
+import { aFaire, camionV, OU, basse } from './attirail.js';
+import { conseil } from './changepneu.js';
 export const ZONE = LIEUX_M.depot.zone, lieuDe = m => LIEUX_M[m.dest] || LIEUX_M.depot;
 const vl = v => Math.hypot(...v), hd = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]), centre = r => [(r.x0 + r.x1) / 2, 0, (r.z0 + r.z1) / 2];
 /* Le bloc est-il posé sur le plateau de la semi, sans crochet et sans bouger ? */
@@ -12,12 +13,13 @@ const livre = (m, v, j) => !v.tire && !v.arrime && !v.rampe && !v.avec?.tire && 
 /* le réservoir plein : livré quand il est dans la zone, sangles enlevées, même encore sur le plateau */
 const sacLivre = (m, s, j) => !s.arrime && rect(lieuDe(m).zone, s.p[0], s.p[2]) < 4 && s.R[4] > .9 && vl(s.v) < .25 && !j.accroche(s), sacEtat = (m, s, j) => sacLivre(m, s, j) ? 'livré' : s.arrime ? rect(lieuDe(m).zone, s.p[0], s.p[2]) < 4 ? 'enlève les sangles' : 'en route' : j.accroche(s) ? 'pose-le à plat sur le plateau, puis sangle-le (au-dessus du plancher, la corde le met droit)' : 'à lever à la grue et à poser sur un plateau';
 const arrive = (m, c) => rect(lieuDe(m).zone, c.p[0], c.p[2]) < 1.5;
+const avisP = (m, c, j) => { const d = j.vanP(c); return !d && !j.aVanP() ? { t: 'Il te faut le fourgon pneus : il est au magasin.', ou: c.p } : conseil(c, c.roues[m.roue || 1], d, j.porteM(), j.pst()); }, etapeP = (t, n) => ({ t, a: (m, c, j) => avisP(m, c, j).t, ou: (m, c, j) => avisP(m, c, j).ou, ok: (m, c) => (c.pn || 0) >= n });
 /* Chaque étape : ce qu'il faut faire, le conseil, la cible et le test. c : le véhicule du client, j : le jeu, m : la mission */
 export const ETAPES = {
   aller: { t: 'Va sur place', a: () => 'Suis la flèche du plan.', ou: (m, c) => c.p, ok: (m, c, j) => j.tous().some(p => hd(p, c.p) < 30 || hd(p, [m.x, 0, m.z]) < 20) },
   prendre: { t: (m, c) => c?.avCasse ? 'Prends-le au panier par l\'arrière' : 'Prends-le au panier par l\'essieu avant', a: (m, c) => `${c?.avCasse ? 'L\'avant est enfoncé : recule dos à lui' : 'Recule face à lui'}, télécommande (${touche('tele')}), panneau 3, puis ${touche('verrou')} pour verrouiller. Avec une grue rotative, lève-la d'abord.`, ou: (m, c) => c.p, ok: (m, c) => c.tire },
   /* l'arbre, la direction et la rampe peuvent se faire dans n'importe quel ordre ; arrivé à destination, c'est trop tard */
-  arbre: { t: (m, c) => c?.arr ? 'Bloque sa direction' : 'Démonte l\'arbre de transmission', a: (m, c) => c?.arr ? `À pied, à la portière du conducteur : tiens ${touche('agir')}.` : `À pied, sur le côté, entre les roues : tiens ${touche('agir')}. Sinon la boîte casse en roulant.`, ou: (m, c) => c.arr ? OU.dirB(c) : OU.arbre(c, 1), ok: (m, c) => !camionV(c) || !aFaire(c).some(k => k !== 'rampe') || arrive(m, c), retour: (m, c) => !c.tire && 'prendre' },
+  arbre: { t: (m, c) => c?.arr ? 'Bloque sa direction' : 'Démonte l\'arbre de transmission', a: (m, c) => c?.arr ? `À pied, à la portière du conducteur : tiens ${touche('agir')}.` : `À pied, sur le côté entre les roues : couche-toi avec ${touche('coucher')}, ${basse(c) ? 'contre lui,' : 'glisse-toi dessous'} et tiens ${touche('agir')}. Sinon la boîte casse en roulant.`, ou: (m, c) => c.arr ? OU.dirB(c) : OU.dessous(c), ok: (m, c) => !camionV(c) || !aFaire(c).some(k => k !== 'rampe') || arrive(m, c), retour: (m, c) => !c.tire && 'prendre' },
   rampe: { t: 'Pose la rampe de feux à l\'arrière', a: () => `À pied, derrière lui : tiens ${touche('agir')}. Lève ensuite le panier pour rouler.`, ou: (m, c) => OU.rampe(c), ok: (m, c) => c.rampe || arrive(m, c), retour: (m, c) => !c.tire && 'prendre' },
   air: { t: 'Branche l\'air', a: () => `À pied près du panier : ${touche('agir')}.`, ou: (m, c) => c.p, ok: (m, c) => c.airOK, retour: (m, c) => !c.tire && 'prendre' },
   sortir: { t: 'Sors-le du fossé jusqu\'à la route', a: () => `Accroche un crochet au châssis et treuille doucement.`, ou: (m, c) => c.p, ok: (m, c) => c.tire || Math.abs(distRoute(c.p[0], c.p[2])) < 5.8 && c.R[4] > .97 },
@@ -26,6 +28,9 @@ export const ETAPES = {
   /* vider la citerne : le fourgon, le réservoir, les deux tuyaux, la pompe ; chaque conseil suit ce qui manque */
   pomper: { t: 'Vide la citerne avec le fourgon', a: (m, c, j) => { const d = j.van(c), s = j.sac(m), k = j.porteM(), ag = touche('agir'); if (c.vide) return `C'est vide. Au pupitre du fourgon : tiens ${ag} pour enrouler les tuyaux.`; if (c.pompe) return `La pompe tourne : ${Math.round((1 - (c.niveau ?? 1)) * 100)} % de vidé.`; if (!d) return j.aVan() ? 'Amène le fourgon d\'assistance, l\'arrière vers la citerne, à moins de 15 m.' : 'Il te faut le fourgon d\'assistance : il est au magasin.'; if (!s?.deplie) return k === 'sac' ? `Choisis un endroit plat, que la grue pourra atteindre, puis tiens ${ag} pour déplier.` : !d.portes ? `À pied, derrière le fourgon : ${ag} pour ouvrir les portes.` : d.sac ? `À droite dans le fourgon : tiens ${ag} pour sortir le réservoir pliable.` : 'Le fourgon n\'a plus de réservoir pliable : rachètes-en un au magasin.'; if (!c.asp) return k === 'asp' ? `Tire le tuyau rouge jusqu'à la vanne, derrière la citerne, puis tiens ${ag}.` : `À gauche dans le fourgon : ${ag} pour prendre le tuyau rouge.`; if (!c.ref) return k === 'ref' ? `Tire le tuyau bleu jusqu'à la vanne du réservoir, puis tiens ${ag}.` : `Prends maintenant le tuyau bleu, au fourgon.`; return `Tout est branché : tiens ${ag} au pupitre pour démarrer la pompe.`; },
     ou: (m, c, j) => { const d = j.van(c), s = j.sac(m), k = j.porteM(); return k === 'asp' ? OU.asp(c) : k === 'ref' && s?.deplie ? s.p : d ? d.point([0, 0, 3.2]) : c.p; }, ok: (m, c, j) => c.vide && !c.asp && !c.ref || c.R[4] > .965 && vl(c.v) < .15 && !j.accroche(c) },
+  /* le pneu éclaté : un seul fil, du cric à la machine et retour ; le conseil suit l'avancement de la roue */
+  demonter: etapeP('Lève le camion et démonte la roue', 3), changer: etapeP('Change le pneu sur la machine', 8), reposer: etapeP('Remonte la roue et redescends le camion', 12),
+  plier: { ...etapeP('Range la machine et ferme le fourgon', 99), ok: (m, c, j) => { const d = j.vanP(c); return !d || !d.mach && !d.latP && !d.portes && !(d.machO > .02); } },
   baliser: { t: 'Balise l\'accident', a: () => 'Coffre arrière du camion, à pied : le triangle loin devant, puis au moins quatre cônes autour. La nuit, personne ne voit rien.', ou: (m, c) => c.p, ok: (m, c, j) => m.balise || j.balise(c.p) || tousV(m, j).some(v => v.tire || v.arrime) },
   relever: { t: 'Remets-le sur ses roues', a: () => 'Accroche les élingues du haut, sors les bêches ou les pieds, puis lève en douceur.', ou: (m, c) => c.p, ok: (m, c, j) => c.R[4] > .965 && vl(c.v) < .15 && !j.accroche(c) },
   /* un ensemble articulé, ou plusieurs véhicules : chacun suit son chemin */

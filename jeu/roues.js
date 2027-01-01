@@ -26,7 +26,7 @@ export function finition(M, c) {
 }
 const pose = (n, M, k) => { const G = new THREE.Group(); for (const m in P[n]) { const o = new THREE.Mesh(P[n][m], M[m]); o.castShadow = m !== 'moyeu'; o.receiveShadow = true; G.add(o); } G.scale.setScalar(k); return G; };
 /* un pneu de camion tout nu, ou une roue complète, hors d'un véhicule ; axe en x */
-export const roueNue = (M, tout) => { const G = new THREE.Group(); for (const m in P.pl_av) if (tout || m === 'pneu') { const o = new THREE.Mesh(P.pl_av[m], M[m]); o.castShadow = o.receiveShadow = true; G.add(o); } return G; };
+export const roueNue = (M, tout) => { const G = new THREE.Group(); for (const m in P.pl_av) if (tout === 'jante' ? m !== 'pneu' : tout || m === 'pneu') { const o = new THREE.Mesh(P.pl_av[m], M[m]); o.castShadow = o.receiveShadow = true; G.add(o); } return G; };
 /* Une roue par essieu et par côté, face visible dehors. De loin, un modèle plus simple prend le relais. */
 export function roues(S, M, petite) {
   const t = petite ? 'ul' : 'pl', R = petite ? .354 : .536;

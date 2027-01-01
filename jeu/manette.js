@@ -2,7 +2,7 @@
 import { manette } from './commandes.js';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), POSTES = {
   volant: { 0: 'agir', 1: 'parc', 2: 'moteur', 3: 'vue', 4: 'ralenti', 5: 'trompe', 8: 'tele', 10: 'blocage', 11: 'pdf', 12: 'gyro', 13: 'feux', 14: 'detresse', 15: 'projecteurs' },
-  pied: { 0: 'agir', 1: 'sauter', 2: 'porteP', 3: 'appelsP', 8: 'tele', 10: 'vite', 11: 'pdf', 12: 'gyroP', 15: 'projecteursP' },
+  pied: { 0: 'agir', 1: 'sauter', 2: 'porteP', 3: 'appelsP', 8: 'tele', 10: 'vite', 11: 'pdf', 12: 'gyroP', 13: 'accroupir', 14: 'coucher', 15: 'projecteursP' },
   passager: { 0: 'agir', 3: 'vue', 8: 'tele', 11: 'pdf' },
   1: { 0: 'vite', 1: 'sangler', 2: 'ranger', 3: 'vue', 8: 'tele', 11: 'pdf', 12: 't2h', 13: 't2b', 14: 't3b', 15: 't3h' },
   2: { 1: 'decaler', 2: 'caler', 3: 'vue', 8: 'tele', 11: 'pdf', 12: 'plaques', 14: 'poutreR', 15: 'poutreS' },
@@ -49,6 +49,6 @@ export function creerManette(j) {
 /* pour la page Commandes */
 export const TABLEAU = [
   ['Manette : au volant', [['Tourner', 'Stick gauche'], ['Regarder autour', 'Stick droit'], ['Accélérer, freiner', 'RT, LT'], ['Descendre', 'A'], ['Frein de parc', 'B'], ['Moteur', 'X'], ['Changer de vue', 'Y'], ['Ralentisseur', 'LB'], ['Trompe', 'RB'], ['Télécommande', 'Vue'], ['Gyrophares, feux', 'Croix haut, bas'], ['Détresse, projecteurs', 'Croix gauche, droite'], ['Différentiels, prise de force', 'Clic stick gauche, droit']]],
-  ['Manette : à pied', [['Marcher, courir', 'Stick gauche, le cliquer'], ['Agir', 'A'], ['Sauter', 'B'], ['Portes du hangar', 'X'], ['Appels', 'Y'], ['Construction : tourner, poser, annuler', 'LB et RB, A, B']]],
+  ['Manette : à pied', [['Marcher, courir', 'Stick gauche, le cliquer'], ['Agir', 'A'], ['Sauter', 'B'], ['S\'accroupir, se coucher', 'Croix bas, croix gauche'], ['Portes du hangar', 'X'], ['Appels', 'Y'], ['Construction : tourner, poser, annuler', 'LB et RB, A, B']]],
   ['Manette : télécommande', [['Changer de panneau', 'LB, RB'], ['Tourner et lever la flèche', 'Stick gauche'], ['Sortir la flèche, treuil 1', 'Stick droit'], ['Treuil 2, les deux treuils', 'Croix haut et bas, gauche et droite'], ['Treuils rapides', 'A'], ['Ranger, caler ou verrouiller', 'X'], ['Sangler, tout rentrer', 'B'], ['Regarder autour', 'LT tenue et stick droit']]],
 ];

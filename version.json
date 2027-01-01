@@ -1,12 +1,13 @@
 {
- "numero": 40,
- "version": "1.13.0",
+ "numero": 41,
+ "version": "1.14.0",
  "date": "2027-01-01",
  "notes": [
-  "Nouveau : le fourgon d'assistance, avec sa pompe, ses tuyaux, son établi et sa rampe orange",
-  "La citerne se vide par le fourgon : on ouvre l'arrière, on déplie le réservoir, on branche les deux tuyaux",
-  "Le réservoir plein pèse 7 t : il se lève à la grue, se pose et se sangle sur un plateau",
-  "Réservoir pliable neuf au magasin, 1 900 €, pour regarnir le fourgon",
+  "Nouveau : le fourgon pneus, avec sa machine qui bascule dehors par la porte latérale",
+  "Mission pneu éclaté : cric, clé à choc, roue à rouler, vieux pneu décollé, pneu neuf monté et gonflé",
+  "Pneus de camion au magasin, 460 €, quatre à bord",
+  "À pied : C pour s'accroupir, X pour se coucher et ramper sous les camions",
+  "L'arbre de transmission se démonte maintenant couché sous le camion",
   "En ligne, tout le monde doit avoir cette version"
  ],
  "web": [
@@ -17,13 +18,13 @@
   },
   {
    "nom": "assistance.js",
-   "sha256": "3b0d5a9c1f905d74ed38304e90c9d5acd0fd2edcb9169b43fe18b0a81736af05",
-   "taille": 12997
+   "sha256": "dc45cdfaf2850f25c86adf6b653aa3317701f6d911708806c66eaa02b43983d3",
+   "taille": 13036
   },
   {
    "nom": "attirail.js",
-   "sha256": "c483a74dafbf5f7fb65f152a5576d6706afae8361dba9fffdb699fb472d9b498",
-   "taille": 7331
+   "sha256": "5a135d974307fa65e270f58f5a55ce0f27dc530d227327798a5246d2d39186b1",
+   "taille": 7671
   },
   {
    "nom": "autos.js",
@@ -32,8 +33,8 @@
   },
   {
    "nom": "autosvue.js",
-   "sha256": "6761feaadf6e3961baaec2de1a14c8f5e211cbb86a7e12684119f6c4ba79d824",
-   "taille": 30199
+   "sha256": "7ee4c91c9df2a9dd0c7ca952d71e28571c7439f7a225f0bae85ecfc65cf9fc0d",
+   "taille": 30287
   },
   {
    "nom": "balises.js",
@@ -62,13 +63,18 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "933cf4c4f8a1b2de299b971dd15801f3ff29f4a5f58ad45fba0eeb3d53e7792b",
-   "taille": 40887
+   "sha256": "63861a03d9452947005309402e6ec6ff0bf10850260c802f2e5bf4ef6eb86537",
+   "taille": 40897
   },
   {
    "nom": "carriere.js",
-   "sha256": "f53b6740b12ff1e05b296f388e39a1a216dafd82e0009ffad08974cf4bf2de45",
-   "taille": 22721
+   "sha256": "0cf97eb1ff9ea4f7e265ff543c4c75d147561fa10771d3348056e77ee49a4e5b",
+   "taille": 23320
+  },
+  {
+   "nom": "changepneu.js",
+   "sha256": "19e32ed7d6abbde333118060aeb02286e808341c4f1844f909f2d09bf7eb40fa",
+   "taille": 12487
   },
   {
    "nom": "citerne.js",
@@ -87,8 +93,8 @@
   },
   {
    "nom": "commandes.js",
-   "sha256": "13a0e1425781c7ff3dc90df3e9742bbb4274d3cac9d100ac133cdc322f43a7ce",
-   "taille": 6271
+   "sha256": "72b55e2109d8ec16e337b33961f594729ddad74682e103eff1af3d7f505c9090",
+   "taille": 6351
   },
   {
    "nom": "cond6.woff2",
@@ -112,8 +118,8 @@
   },
   {
    "nom": "depannes.js",
-   "sha256": "9937d4cf20fdfbedf971ea9c59aa0dfc09c3f664cc6fd623b08a89c8faa47c09",
-   "taille": 7206
+   "sha256": "3f55921e54ee665eee37538957fe63a6f4fcd9dc1adc69e4ae3cad2311535cad",
+   "taille": 7242
   },
   {
    "nom": "depanneuse.js",
@@ -137,8 +143,8 @@
   },
   {
    "nom": "equipe.js",
-   "sha256": "f492c6a532d3eac3f4c54b53effc830e730f3433181dbd79bcb2d8d7fa2052b5",
-   "taille": 34492
+   "sha256": "ce9370a871543d8f8478dc85fd5b30a3e067fe9789aa66804aa48f44b56eb1a4",
+   "taille": 34921
   },
   {
    "nom": "equipement.js",
@@ -162,28 +168,28 @@
   },
   {
    "nom": "gestion.js",
-   "sha256": "716dffe3d50da0669afbca996820621604178c0fde0703a30f5d5219c9562eaa",
-   "taille": 8628
+   "sha256": "26cddb5abfa02a78c6d9d12be0782b2c8632aa0864454cf49d0e5197f67fb382",
+   "taille": 8650
   },
   {
    "nom": "homme.js",
-   "sha256": "d4d1474272ae01a64c8b7569e96482def2c371607dc021a370b61b8370946526",
-   "taille": 19514
+   "sha256": "3815e387871944138a729e8693f566fb8b62600f7dbe0e623fff8c1f93f95bed",
+   "taille": 19746
   },
   {
    "nom": "index.html",
-   "sha256": "ef0c63616d8f38981b6700a3c0906a8242946354a1035a666cbed44fc8d6c318",
-   "taille": 20962
+   "sha256": "e360938c97589250ca3c5eab8b9c31e0e147a38bcb6673cb00f68c006bd38e9a",
+   "taille": 21033
   },
   {
    "nom": "interventions.js",
-   "sha256": "645ce3fb00f26a50fcf698de1ea27c162510618ce2371e24ce486e8caaa2f8c4",
-   "taille": 16317
+   "sha256": "cbe5bf088aba4b3a690db48207ea71347d6c65c90e8967455501caf83bf923b5",
+   "taille": 17263
   },
   {
    "nom": "jeu.js",
-   "sha256": "c34765686f6690b46f36b7c048bfa4d3254bb65424d34304de9bc01d1fd5ab81",
-   "taille": 185476
+   "sha256": "6227783acfd4dfc3e29a153cf051f425a29703ca9d14054689058fb9ae87f752",
+   "taille": 195438
   },
   {
    "nom": "lanceur.html",
@@ -202,12 +208,12 @@
   },
   {
    "nom": "m/a_assistance.bin",
-   "sha256": "54c3d1637104efdd79daa673c831adc68eb0763700db9f85f16e01df39950552",
-   "taille": 2896600
+   "sha256": "014414cb13b679ed1875e6c4b5ae7570034266f2e8661e0c145ca60ef4a820c1",
+   "taille": 2906224
   },
   {
    "nom": "m/a_assistance.json",
-   "sha256": "ceb63de8b191c37a10bac2363a7fb87581de829cf0f9f265214b8f2c4c2045f8",
+   "sha256": "296b4e8df7f95416f6c42d1bcb8b50446e307863704fd3813151760f7d19dbd5",
    "taille": 3235
   },
   {
@@ -499,6 +505,121 @@
    "nom": "m/a_pickup_volant.webp",
    "sha256": "ad96e5c74bda060325e63f62bcb8f6fbc01e1aa4cca02a9beb2c0cf7339280a1",
    "taille": 17104
+  },
+  {
+   "nom": "m/a_pneus.bin",
+   "sha256": "bb333cf0f4c930e62110973a9477276a3579a89e67297ed07d390fb66e86ab86",
+   "taille": 1609084
+  },
+  {
+   "nom": "m/a_pneus.json",
+   "sha256": "e02c1ebdbc152790d115fbc464efc7f7dbcc5db59d0a26a7a0f006ca1bbf6451",
+   "taille": 2680
+  },
+  {
+   "nom": "m/a_pneus_pneuT.webp",
+   "sha256": "1cecc911aca54b9f038a063a534c2ebfdaeb3842f60e79d27196e15d5a42282b",
+   "taille": 120484
+  },
+  {
+   "nom": "m/a_pneus_pneuT_n.webp",
+   "sha256": "5e0f6614364e34c826ce2298ccfd328cd462e588a57ffaf30bb7939217366b40",
+   "taille": 61336
+  },
+  {
+   "nom": "m/a_pneus_tCadre.webp",
+   "sha256": "5e2fe8002c27ac87b08d199c71229c77157abc429f27b54e5e5cc3291fdd0bf8",
+   "taille": 528
+  },
+  {
+   "nom": "m/a_pneus_tCaisse.webp",
+   "sha256": "5f47cce7c212496948b45f7d1dc7277be73b4f544d1a39fe35fad70882649743",
+   "taille": 10990
+  },
+  {
+   "nom": "m/a_pneus_tCaisse_mr.webp",
+   "sha256": "0372205143326b57f315790667fa108b122c085709f48679e524f2ec3861055d",
+   "taille": 552
+  },
+  {
+   "nom": "m/a_pneus_tCaisse_n.webp",
+   "sha256": "7a1f2baeaae8d1467c2e3f924bf1c5346885b07b8d6141e7b13e40a35f58c7e0",
+   "taille": 4008
+  },
+  {
+   "nom": "m/a_pneus_tChass.webp",
+   "sha256": "e621bbfc044778c5c62cd53f1042c6b98e78ad68efbd866bfbf3eb2666a0238d",
+   "taille": 20156
+  },
+  {
+   "nom": "m/a_pneus_tChass_mr.webp",
+   "sha256": "60c372fc7cfa744de436bf69e52bdfc21f88e3254c087644ebea6b5f1a608ec4",
+   "taille": 7082
+  },
+  {
+   "nom": "m/a_pneus_tChass_n.webp",
+   "sha256": "a671096287fa64f996aefddea0e1257ef64e57dee6cd05be350c8cd43138d9dc",
+   "taille": 7618
+  },
+  {
+   "nom": "m/a_pneus_tDivers.webp",
+   "sha256": "54dd5c4cc10735ad5106f4ae12630ecba866049f695919dde2aca7a038daeabd",
+   "taille": 128690
+  },
+  {
+   "nom": "m/a_pneus_tDivers_mr.webp",
+   "sha256": "02e0b472e1d409e760e1a09a3def1f03a6c1f466a591e044e2d98c010032bf5f",
+   "taille": 12576
+  },
+  {
+   "nom": "m/a_pneus_tDivers_n.webp",
+   "sha256": "5b67c3a29b80012272e2e770035a2b00ef56f369bdf63f416c20309ff85925af",
+   "taille": 18568
+  },
+  {
+   "nom": "m/a_pneus_tInt.webp",
+   "sha256": "55cffc962edfca1100f2d2b411149a9646ff27911320756a128791d7e7743111",
+   "taille": 107616
+  },
+  {
+   "nom": "m/a_pneus_tInt_mr.webp",
+   "sha256": "7d7693a4a871319908bd3116653b3524c1300f169b05626052d1cb69edfe89fc",
+   "taille": 15648
+  },
+  {
+   "nom": "m/a_pneus_tInt_n.webp",
+   "sha256": "708abc2ee78568e6a34ba289cd5b4dadd321cb33a76d0e329188e505e35e6f25",
+   "taille": 24846
+  },
+  {
+   "nom": "m/a_pneus_tNez.webp",
+   "sha256": "a2c2c504b7cdbbb77e76570ef79684eb3fda4801a98673b2947bed48c2e5eb39",
+   "taille": 21392
+  },
+  {
+   "nom": "m/a_pneus_tNez_mr.webp",
+   "sha256": "8d28091f703dcd42eeaf47a77b25ff431a70c3439a7090cab5ddd91ba3833c36",
+   "taille": 2818
+  },
+  {
+   "nom": "m/a_pneus_tNez_n.webp",
+   "sha256": "e5e193082aab9ffd323edbb895019d1a583c8f0dc41aba437d6846704e432bb4",
+   "taille": 17316
+  },
+  {
+   "nom": "m/a_pneus_tPhare.webp",
+   "sha256": "32cffeaa714ee4778ceab24a95f00f5463b6493bb70c1c660904789b9074a883",
+   "taille": 9136
+  },
+  {
+   "nom": "m/a_pneus_tPhare_mr.webp",
+   "sha256": "da29fa5abc8584dc6f634feeb1e64a80879ba80139a97215f4ef572c6785865e",
+   "taille": 744
+  },
+  {
+   "nom": "m/a_pneus_tPhare_n.webp",
+   "sha256": "1261f432a3a4faa3bbb1e1845549d6e8955d17dbc37482dc33b927072ab35b24",
+   "taille": 7470
   },
   {
    "nom": "m/a_suv.bin",
@@ -1671,9 +1792,14 @@
    "taille": 2274
   },
   {
+   "nom": "machinepneus.js",
+   "sha256": "f2efd8e7a46d8d727df47de268e6796625c5514b5795abd4c301faa29029563e",
+   "taille": 24005
+  },
+  {
    "nom": "manette.js",
-   "sha256": "688439830f991b8bf69fff92f20871941b51a37aa311c85e6ec70fa1797a7176",
-   "taille": 8196
+   "sha256": "7808d85afd87109ab59ba3a02d8c1da2e7cef11429ae0d016a68b047689a7c8b",
+   "taille": 8285
   },
   {
    "nom": "matieres.js",
@@ -1682,8 +1808,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "8b16770a8c8664c7314f91092771c760c6d02e253fcdecf6b1e3b65f90dd66f8",
-   "taille": 30571
+   "sha256": "f50c9709972ebafb653a51ad9de1a5a69db8d443ecae771764fcb9f456b07d4b",
+   "taille": 31243
   },
   {
    "nom": "modeles.js",
@@ -1741,6 +1867,11 @@
    "taille": 24359
   },
   {
+   "nom": "pneus.js",
+   "sha256": "6cc814468ee2ddef6c81ab5ceb57894379465cd47d348201a41c6dfcb0e8262a",
+   "taille": 13897
+  },
+  {
    "nom": "pompage.js",
    "sha256": "38c91ba57c17a20ff4c68364e85bce6d73c6e78c810c3e0421ddc27ffeb6bbda",
    "taille": 7277
@@ -1781,8 +1912,13 @@
    "taille": 2059590
   },
   {
+   "nom": "reperes.js",
+   "sha256": "3792d0bc312ce03d4014df3acdd48405f383d90d4eae56ce4b5cff8053eafd1f",
+   "taille": 352
+  },
+  {
    "nom": "reseau.js",
-   "sha256": "65ec6fdc0377e92c2ce7a4fa6bbad499260d239b4f1374a865801207d7eac24a",
+   "sha256": "0761cf6a290d0fba6f9ae3b2b2d409b8cff8f333103ef62e1e574b4c01edcd73",
    "taille": 6894
   },
   {
@@ -1792,8 +1928,8 @@
   },
   {
    "nom": "roues.js",
-   "sha256": "cedbf0ad52d38ec2a4e76bada1a48b31ddba119fd5f67cf37872bbcb1bc659a8",
-   "taille": 4679
+   "sha256": "167038d1877929dff8f6a1a0642491224a3b9f4c8b08324d063e2e4dcc449393",
+   "taille": 5028
   },
   {
    "nom": "sangles.js",
@@ -1821,6 +1957,11 @@
    "taille": 11777
   },
   {
+   "nom": "tarifs.js",
+   "sha256": "a73c5cfa8bec4cde51f5c79b1dc603712e67d78c952a14a95cf11f0305257652",
+   "taille": 124
+  },
+  {
    "nom": "telecommande.js",
    "sha256": "f1dc6d49a30023e10322f011e74300586c0f8209e48b7de09a2c83da2796ec7e",
    "taille": 37557
@@ -1842,8 +1983,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "a75bc64c20927df817d86cd9ee460136862827b9e54344e8baea73dcfb5ee6d0",
-   "taille": 27052
+   "sha256": "277c389fffcb8d81779690ab52b10cf30205206e101acacfe619a98554c4d96d",
+   "taille": 28381
   },
   {
    "nom": "voitures.js",

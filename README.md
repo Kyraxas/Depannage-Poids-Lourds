@@ -69,7 +69,12 @@ On peut aussi partir dans le même camion. À pied, près de la porte passager, 
 
 ![Une citerne couchée, vidée par le fourgon d'assistance](images/citerne.jpg)
 
+- **Le fourgon pneus :** pour les pneus de camion éclatés. On lève le camion au cric, on dévisse la roue, on la roule jusqu'au fourgon. La machine à pneus bascule dehors par la porte latérale : mandrin à quatre mors, galet qui décolle le vieux pneu, montage du neuf et gonflage. Puis on remonte la roue et on serre. Quatre pneus à bord, à racheter au magasin.
+- **Sous le camion :** à pied, on peut s'accroupir (C) ou se coucher (X) et ramper. L'arbre de transmission se démonte par-dessous.
+
 ![La pompe dans le fourgon](images/fourgon.jpg)
+
+![La machine du fourgon pneus](images/pneus.jpg)
 
 ![Le réservoir plein levé à la grue](images/reservoir.jpg)
 
@@ -93,6 +98,7 @@ Toutes les touches se changent dans le menu, page Commandes. Voici celles d'orig
 | | G, L, T, V, K | gyrophares, feux, projecteurs, détresse, trompe |
 | | C, E | cabine ou extérieur, descendre |
 | À pied | Z, Q, S, D, Maj | marcher, courir |
+| | C, X | s'accroupir, se coucher et ramper |
 | | E, Tab, P | agir, télécommande, prise de force |
 | Télécommande | 1, 2, 3 | grue, stabilisateurs, panier |
 
@@ -103,7 +109,7 @@ Les touches de chaque commande s'affichent à l'écran (F1 pour les cacher). Ave
 - `jeu/phys.js` : le moteur physique. `jeu/depanneuse.js` : la dépanneuse et les camions à dépanner. `jeu/monde.js` : le terrain.
 - `jeu/vehicules.js` : la fiche de chaque camion. `jeu/camion.js`, `jeu/bras.js`, `jeu/flechefixe.js`, `jeu/equipement.js`, `jeu/modeles.js` : les camions, les stabilisateurs, les vérins et le panier. `jeu/homme.js`, `jeu/telecommande.js` : l'opérateur et sa télécommande. `jeu/decor.js`, `jeu/foret.js`, `jeu/matieres.js`, `jeu/ombre.js` : le paysage, les arbres, les photos et les ombres. `jeu/m/` : textures et modèles. `jeu/jeu.js` : commandes, caméras et affichage. `jeu/son.js` : les sons.
 - `jeu/depot.js`, `jeu/batiments.js`, `jeu/props.js` : le dépôt et ses constructions. `jeu/carriere.js`, `jeu/gestion.js`, `jeu/parc.js` : l'argent, les interventions, la fourrière et les employés.
-- `jeu/interventions.js`, `jeu/attirail.js`, `jeu/balises.js`, `jeu/citerne.js`, `jeu/assistance.js`, `jeu/pompage.js`, `jeu/reservoir.js`, `jeu/ensemble.js`, `jeu/accident.js`, `jeu/sites.js` : le déroulé des missions, la préparation du remorquage, le balisage, la citerne, le fourgon, sa pompe et le réservoir pliable, les semis attelées, les camions enfoncés et les chantiers.
+- `jeu/interventions.js`, `jeu/attirail.js`, `jeu/balises.js`, `jeu/citerne.js`, `jeu/assistance.js`, `jeu/pompage.js`, `jeu/reservoir.js`, `jeu/pneus.js`, `jeu/machinepneus.js`, `jeu/changepneu.js`, `jeu/ensemble.js`, `jeu/accident.js`, `jeu/sites.js` : le déroulé des missions, la préparation du remorquage, le balisage, la citerne, le fourgon, sa pompe et le réservoir pliable, les semis attelées, les camions enfoncés et les chantiers.
 - `lanceur.go` et `fenetre_windows.go` : le launcher Windows et ses mises à jour.
 - `python3 outils/publier.py 0.4 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.
 
