@@ -1,10 +1,10 @@
 {
- "numero": 47,
- "version": "1.15.4",
+ "numero": 48,
+ "version": "1.15.5",
  "date": "2027-01-01",
  "notes": [
-  "Le panier prend aussi nos camions : torpédo, tracteurs, dépanneuses, même avec le porte-engins attelé derrière",
-  "L'air se branche comme pour un client, et un remorquage en cours est gardé dans la sauvegarde"
+  "Bureaux à étage : la rambarde de l'escalier est solide",
+  "Bureau modulaire : on consulte les appels à sa porte, comme à l'accueil du siège"
  ],
  "web": [
   {
@@ -49,8 +49,8 @@
   },
   {
    "nom": "batiments.js",
-   "sha256": "4158af09103105fe913090566294ecf89ac14c5b74a66a53ab8bbc6132b9f628",
-   "taille": 39247
+   "sha256": "922e26dcc87bfc24418b4cd6cf5356ff31b273d03fb9c3b7c10df8c801cd8786",
+   "taille": 39361
   },
   {
    "nom": "bras.js",
@@ -189,8 +189,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "9b59b8c5b30172690f12ddd5024c8998f002de986a35aaae6e5a099e75edabf0",
-   "taille": 204472
+   "sha256": "b1d499eda243beb125243db907396725cd3e49a9dd24d9f45e69155c0032e34e",
+   "taille": 204547
   },
   {
    "nom": "lanceur.html",
