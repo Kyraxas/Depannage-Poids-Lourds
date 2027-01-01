@@ -1,5 +1,5 @@
 // Dépannage Poids Lourds : le déroulé d'une intervention, étape par étape, et le petit plan qui guide jusqu'au client.
-import { ROUTES, DALLES, LIEUX_M, HANGAR, N, rect, distRoute, hauteur } from './monde.js';
+import { ROUTES, DALLES, LIEUX_M, HANGAR, N, rect, distRoute, hauteur, dansBoue } from './monde.js';
 import * as Ca from './carriere.js';
 import { touche } from './commandes.js';
 import { aFaire, camionV, OU } from './attirail.js';
@@ -12,13 +12,17 @@ const livre = (m, v, j) => !v.tire && !v.arrime && !v.rampe && !v.avec?.tire && 
 const arrive = (m, c) => rect(lieuDe(m).zone, c.p[0], c.p[2]) < 1.5;
 /* Chaque étape : ce qu'il faut faire, le conseil, la cible et le test. c : le véhicule du client, j : le jeu, m : la mission */
 export const ETAPES = {
-  aller: { t: 'Va sur place', a: () => 'Suis la flèche du plan.', ou: (m, c) => c.p, ok: (m, c, j) => j.tous().some(p => hd(p, c.p) < 30) },
+  aller: { t: 'Va sur place', a: () => 'Suis la flèche du plan.', ou: (m, c) => c.p, ok: (m, c, j) => j.tous().some(p => hd(p, c.p) < 30 || hd(p, [m.x, 0, m.z]) < 20) },
   prendre: { t: (m, c) => c?.avCasse ? 'Prends-le au panier par l\'arrière' : 'Prends-le au panier par l\'essieu avant', a: (m, c) => `${c?.avCasse ? 'L\'avant est enfoncé : recule dos à lui' : 'Recule face à lui'}, télécommande (${touche('tele')}), panneau 3, puis ${touche('verrou')} pour verrouiller. Avec une grue rotative, lève-la d'abord.`, ou: (m, c) => c.p, ok: (m, c) => c.tire },
   /* l'arbre, la direction et la rampe peuvent se faire dans n'importe quel ordre ; arrivé à destination, c'est trop tard */
   arbre: { t: (m, c) => c?.arr ? 'Bloque sa direction' : 'Démonte l\'arbre de transmission', a: (m, c) => c?.arr ? `À pied, à la portière du conducteur : tiens ${touche('agir')}.` : `À pied, sur le côté, entre les roues : tiens ${touche('agir')}. Sinon la boîte casse en roulant.`, ou: (m, c) => c.arr ? OU.dirB(c) : OU.arbre(c, 1), ok: (m, c) => !camionV(c) || !aFaire(c).some(k => k !== 'rampe') || arrive(m, c), retour: (m, c) => !c.tire && 'prendre' },
   rampe: { t: 'Pose la rampe de feux à l\'arrière', a: () => `À pied, derrière lui : tiens ${touche('agir')}. Lève ensuite le panier pour rouler.`, ou: (m, c) => OU.rampe(c), ok: (m, c) => c.rampe || arrive(m, c), retour: (m, c) => !c.tire && 'prendre' },
   air: { t: 'Branche l\'air', a: () => `À pied près du panier : ${touche('agir')}.`, ou: (m, c) => c.p, ok: (m, c) => c.airOK, retour: (m, c) => !c.tire && 'prendre' },
   sortir: { t: 'Sors-le du fossé jusqu\'à la route', a: () => `Accroche un crochet au châssis et treuille doucement.`, ou: (m, c) => c.p, ok: (m, c) => c.tire || Math.abs(distRoute(c.p[0], c.p[2])) < 5.8 && c.R[4] > .97 },
+  desembourber: { t: 'Sors-le de la boue', a: () => 'Reste sur la route, cale ton camion, accroche le châssis ou l\'anneau côté route et treuille sans à-coups. Décroche quand il est au sec.', ou: (m, c) => c.p, ok: (m, c, j) => c.roues.every(r => dansBoue(...(p => [p[0], p[2]])(c.point([r.x, 0, r.z]))) > 1.04) && Math.abs(distRoute(c.p[0], c.p[2])) < 11 && c.R[4] > .95 && vl(c.v) < .2 && !j.accroche(c) },
+  remonter: { t: 'Remonte-le jusqu\'à la route', a: () => 'Mets-toi en travers du trou, dos au vide, et cale-toi bien. Prends le crochet, descends à pied, accroche le châssis du côté de la route, puis treuille. Tu as 60 m de câble. Une fois en haut, prends-le au panier sans bouger.', ou: (m, c) => c.p, ok: (m, c) => c.tire || Math.abs(distRoute(c.p[0], c.p[2])) < 9 && c.R[4] > .95 && vl(c.v) < .4 },
+  vider: { t: 'Vide la citerne', a: (m, c) => c.pompe ? `La pompe tourne : ${Math.round((1 - (c.niveau ?? 1)) * 100)} % de vidé. Mets tes élingues en attendant.` : `Pleine, elle pèse 18 t. À pied, derrière elle : tiens ${touche('agir')} pour brancher la pompe. Vide, elle n'en fait plus que 9.`, ou: (m, c) => c.vide || c.pompe ? c.p : OU.pompe(c), ok: (m, c, j) => c.vide || c.R[4] > .965 && vl(c.v) < .15 && !j.accroche(c) },
+  baliser: { t: 'Balise l\'accident', a: () => 'Coffre arrière du camion, à pied : le triangle loin devant, puis au moins quatre cônes autour. La nuit, personne ne voit rien.', ou: (m, c) => c.p, ok: (m, c, j) => m.balise || j.balise(c.p) || tousV(m, j).some(v => v.tire || v.arrime) },
   relever: { t: 'Remets-le sur ses roues', a: () => 'Accroche les élingues du haut, sors les bêches ou les pieds, puis lève en douceur.', ou: (m, c) => c.p, ok: (m, c, j) => c.R[4] > .965 && vl(c.v) < .15 && !j.accroche(c) },
   /* un ensemble articulé, ou plusieurs véhicules : chacun suit son chemin */
   redresser: { t: 'Redresse l\'ensemble sur ses roues', a: () => 'Place-toi du côté des roues, accroche les élingues du haut, une devant et une derrière, puis lève en douceur. À deux dépanneuses, c\'est plus sûr.', ou: (m, c, j) => (j.corps(m, 1) || c).p, ok: (m, c, j) => tousV(m, j).every(v => v.R[4] > .965 && vl(v.v) < .15 && !j.accroche(v)) },

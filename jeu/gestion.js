@@ -23,7 +23,7 @@ export const PANNES = {
   cabine: { c: 'pl', acc: 1, nom: 'Cabine et carrosserie', devis: 5400, haut: 0, l: [['nez', 9, 'déposer calandre et pare-chocs'], ['flanc', 9, 'redresser la cabine au vérin'], ['nez', 9, 'poser les pièces neuves'], ['flanc', 5, 'essayer feux et portes']] },
 };
 export const etapesDe = g => PANNES[g.f].l, pieces = (E, g) => Math.round(PANNES[g.f].devis * .35 * (a(E, 'pieces') ? .5 : 1) / 5) * 5;
-const ACCIDENT = { sortie: 1, fosse: 1, couche: 1 }, GARDES = { panne: 1, voiture: 1, sortie: 1, fosse: 1, couche: 1 };
+const ACCIDENT = { sortie: 1, fosse: 1, couche: 1, accident: 1, ravin: 1, citerne: 1 }, GARDES = { panne: 1, voiture: 1, sortie: 1, fosse: 1, couche: 1, accident: 1, ravin: 1, citerne: 1 };
 /* une place libre dans la fourrière, ou -1 */
 export const placeLibre = (E, c) => { if (!a(E, 'fourriere')) return -1; const pris = new Set((E.garde || []).filter(g => cat(g.t) === c).map(g => g.sl)); return PLACES_F[c].findIndex((_, i) => !pris.has(i)); };
 /* un véhicule livré au dépôt entre en fourrière */

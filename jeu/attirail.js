@@ -3,7 +3,7 @@ import * as THREE from './three.module.min.js';
 import { Atelier, std, salir } from './modeles.js';
 const PI = Math.PI, vl = v => Math.hypot(...v);
 /* l'état d'un véhicule pris en charge tient dans un nombre : pour la sauvegarde et les autres joueurs */
-export const ETATS = { arbre: 1, rampe: 2, dirB: 4, arr: 8, delie: 16 };
+export const ETATS = { arbre: 1, rampe: 2, dirB: 4, arr: 8, delie: 16, pompe: 32, vide: 64 };
 export const code = v => { let n = 0; for (const k in ETATS) if (v[k]) n |= ETATS[k]; return n; };
 export const decode = (v, n) => { for (const k in ETATS) v[k] = !!(n & ETATS[k]); };
 /* un camion, avec un pont moteur : ni voiture, ni engin, ni remorque */
@@ -11,8 +11,9 @@ export const camionV = v => !!v.roues && !v.leger && v.type !== 'semi' && v.type
 const bouts = v => v.bouts_ ||= [Math.min(...v.s.boites.map(b => b[5] - b[2])), Math.max(...v.s.boites.map(b => b[5] + b[2]))];
 /* où l'on travaille : l'arbre sur les côtés, entre les roues ; la rampe derrière ; la direction à la portière */
 const zArbre = v => { const r = v.roues, a = r[0].z, b = Math.min(...r.filter(q => q.mot).map(q => q.z)); return a + (b - a) * .55; };
-export const OU = { arbre: (v, c) => v.point([1.45 * c, .4, zArbre(v)]), dirB: (v, c) => v.point([-1.5, .4, bouts(v)[0] + 1.25]), delie: (v, c) => v.point([1.35 * c, .5, -4.7]), rampe: v => v.point([0, .8, (v.arr ? bouts(v)[0] - .45 : bouts(v)[1] + .45)]) };
+export const OU = { pompe: v => v.point([-.2, 1.2, 5.05]), arbre: (v, c) => v.point([1.45 * c, .4, zArbre(v)]), dirB: (v, c) => v.point([-1.5, .4, bouts(v)[0] + 1.25]), delie: (v, c) => v.point([1.35 * c, .5, -4.7]), rampe: v => v.point([0, .8, (v.arr ? bouts(v)[0] - .45 : bouts(v)[1] + .45)]) };
 export const GESTES = {
+  pompe: { s: 6, r: 2.6, t: 'brancher la pompe sur la vanne de la citerne', fait: 'Flexibles branchés, la pompe tourne : la citerne se vide dans la bâche.' },
   arbre: { s: 7, r: 1.9, t: 'démonter l\'arbre de transmission', fait: 'Arbre de transmission démonté et attaché au châssis : la boîte ne tournera pas.' },
   dirB: { s: 3, r: 1.7, t: 'bloquer la direction', fait: 'Direction bloquée avec une sangle : les roues avant resteront droites.' },
   delie: { s: 5, r: 2.1, t: 'baisser les béquilles et tirer le verrou de sellette', fait: 'Semi dételée, posée sur ses béquilles. Le tracteur et la semi repartent chacun de leur côté.' },
@@ -23,6 +24,7 @@ export const aFaire = v => [v.arr ? !v.dirB && 'dirB' : camionV(v) && !v.arbre &
 export const pret = v => !aFaire(v).length;
 /* ce qu'on peut faire à pied, autour d'un véhicule immobile : ajoute(point, rayon, texte, geste ou rien, secondes) */
 export function gestes(v, ajoute) {
+  if (v.type === 'citerne' && !v.pompe && !v.vide && !v.tire && vl(v.v) < .35) ajoute(OU.pompe(v), GESTES.pompe.r, 'pompe');
   if (v.leger || v.R[4] < .9 || vl(v.v) > .35) return; const c = camionV(v); if (v.avec) for (const s of [-1, 1]) ajoute(OU.delie(v, s), GESTES.delie.r, 'delie');
   if (c && !v.arr && !v.arbre) for (const s of [-1, 1]) ajoute(OU.arbre(v, s), GESTES.arbre.r, 'arbre'); if (c && v.arr && !v.dirB) ajoute(OU.dirB(v), GESTES.dirB.r, 'dirB'); if (!v.derriere) ajoute(OU.rampe(v), GESTES.rampe.r, v.rampe ? '' : 'rampe');
 }
@@ -41,7 +43,7 @@ export function modeleRampe() {
 /* l'arbre : un tube, deux cardans. En place sous le châssis, ou attaché le long du longeron */
 function modeleArbre(L) { const G = new THREE.Group(), A = new Atelier(), N = mats(); A.c('gris', .052, L - .34, 'z', 0, 0, 0, 22); A.c('gris', .062, .22, 'z', 0, 0, -L / 2 + .36, 22); for (const s of [-1, 1]) { const z = s * (L / 2 - .09); A.c('fer', .075, .022, 'z', 0, 0, s * (L / 2 - .012), 24); for (const q of [-1, 1]) { A.b('gris', .024, .085, .10, q * .046, 0, z, .008); A.b('gris', .085, .024, .09, 0, q * .046, z - s * .06, .008); } A.c('fer', .019, .12, 'x', 0, 0, z, 12); A.c('fer', .019, .12, 'y', 0, 0, z, 12); } G.add(A.fin(N, { h: .6 })); return G; }
 /* hauteur de la rampe, et où passe l'arbre : [avant, arrière, hauteur avant, hauteur arrière, côté du longeron] ; rien s'il ne se voit pas */
-const HAUT = { tracteur: .93, porteur: 1.02, semi: 1.0, bachee: 1.0 }, ARBRE = { tracteur: [-.62, 1.34, .74, .60, .56], porteur: [-1.55, 1.78, .76, .60, .56] };
+const HAUT = { tracteur: .93, porteur: 1.02, semi: 1.0, bachee: 1.0, citerne: .98 }, ARBRE = { tracteur: [-.62, 1.34, .74, .60, .56], porteur: [-1.55, 1.78, .76, .60, .56], citerne: [-1.55, 1.78, .76, .60, .30] };
 /* chaque image : la rampe suit les feux de celui qui tire (d) */
 export function montre(v, d, t) {
   const g = v.vue?.G; if (!g || v.leger) return; const a = g.userData.attirail ||= {};
