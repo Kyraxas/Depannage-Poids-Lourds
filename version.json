@@ -1,10 +1,9 @@
 {
- "numero": 56,
- "version": "1.18.4",
+ "numero": 57,
+ "version": "1.18.5",
  "date": "2027-01-01",
  "notes": [
-  "Échap : un seul appui suffit pour quitter l'éditeur ou annuler une construction, et on revient directement en jeu",
-  "Retour en jeu après Échap ou alt-tab : la vue suit la souris sans cliquer"
+  "Construction : clic droit ou Échap annule et ramène à la liste des bâtiments, sans rien poser ni payer"
  ],
  "web": [
   {
@@ -199,8 +198,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "fe24e80a015cdfd50d5263e9e96023b5d5e60eca0c83a972e190015778cb8f3d",
-   "taille": 211741
+   "sha256": "7e5d13c33c6980398a400c93f5522aad38c832d3df6c193c05eda323ebcb7365",
+   "taille": 212112
   },
   {
    "nom": "lanceur.html",
@@ -1914,8 +1913,8 @@
   },
   {
    "nom": "menu.js",
-   "sha256": "c0ece48ac4a82139a1f5100b66bd02e3aa176cb4ded6ab159e822b32c8553e42",
-   "taille": 34291
+   "sha256": "23bb1a0eb9992781778e774ec368d2ce19ddb8b50d737632f102bbb14f628139",
+   "taille": 34316
   },
   {
    "nom": "modeles.js",
