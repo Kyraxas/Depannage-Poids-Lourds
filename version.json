@@ -1,10 +1,10 @@
 {
- "numero": 55,
- "version": "1.18.3",
+ "numero": 56,
+ "version": "1.18.4",
  "date": "2027-01-01",
  "notes": [
-  "Au freinage, seuls les vrais feux stop s'allument : plus le panier, les boutons ni les bandes rouges",
-  "Les petits feux rouges du panier s'allument avec les feux du camion"
+  "Échap : un seul appui suffit pour quitter l'éditeur ou annuler une construction, et on revient directement en jeu",
+  "Retour en jeu après Échap ou alt-tab : la vue suit la souris sans cliquer"
  ],
  "web": [
   {
@@ -189,8 +189,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "5925a2e97d0db675b73e79e72c83177d3c08eefa49d6876b1d4748471f320540",
-   "taille": 21886
+   "sha256": "bc6b30ac7c11321c63ae09d8feeb3d9efd348ad7955e03762a4ba6972f9fefac",
+   "taille": 21914
   },
   {
    "nom": "interventions.js",
@@ -199,8 +199,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "044cee7fde2f42d1ec75feb6d7305452194ca41ca169d353191b4a48be9cd390",
-   "taille": 210763
+   "sha256": "fe24e80a015cdfd50d5263e9e96023b5d5e60eca0c83a972e190015778cb8f3d",
+   "taille": 211741
   },
   {
    "nom": "lanceur.html",
