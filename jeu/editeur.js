@@ -50,7 +50,7 @@ export class Editeur {
     { const k = neuf ? null : this.touche, y = t.y = Math.min(k ?? 0, this.p[1] - 1.5); if (neuf) { t.y = this.j.hauteur(s.p[0], s.p[2]); t.dx = t.dz = 0; } else { const g = this.glisse(y); t.dx = s.p[0] - g[0]; t.dz = s.p[2] - g[1]; } }
     this.tient = t; /* nos véhicules : toujours reposés sur leurs roues */ if (o.d && o.d.R[4] < .97) { this.debout(); this.j.dire('Il est remis sur ses roues : clic pour le poser.', 2.6, 'bien'); } this.suivre(); this.texte(); }
   /* remet un véhicule sur ses roues, dans la direction où il pointait */
-  debout() { const t = this.tient, c = t && (t.o.d || t.o.v); if (!c) return; const q = t.s.q, n = Math.hypot(q.y, q.w), x = -2 * (q.x * q.z + q.w * q.y), z = -(1 - 2 * (q.x * q.x + q.y * q.y)); t.q = Math.hypot(x, z) > .15 ? qy(Math.atan2(-x, -z)) : n > .01 ? { x: 0, y: q.y / n, z: 0, w: q.w / n } : qy(0); t.h = c.h ? c.h[1] + .03 : .10; }
+  debout() { const t = this.tient, c = t && (t.o.d || t.o.v); if (!c) return; const q = t.s.q, n = Math.hypot(q.y, q.w), x = -2 * (q.x * q.z + q.w * q.y), z = -(1 - 2 * (q.x * q.x + q.y * q.y)); t.q = Math.hypot(x, z) > .15 ? qy(Math.atan2(-x, -z)) : n > .01 ? { x: 0, y: q.y / n, z: 0, w: q.w / n } : qy(0); t.h = c.h ? c.h[1] + .03 : .10 + (c.leve || 0); }
   /* rend à l'objet son vrai corps */
   vivre(o) { this.rb(o).setEnabled(true); if (o.u?.ami) return; if (o.v) o.v.hors = false; if (o.d) { o.d.dormir(false); o.d.hors = false; if (o.d.semi) { o.d.semi.hors = false; o.d.semi.rb.setEnabled(true); } } }
   /* pose un bâtiment et ses racks */

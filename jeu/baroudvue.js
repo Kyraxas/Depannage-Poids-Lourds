@@ -8,8 +8,8 @@ import { fleche, socle, joues, porte, lisse, feux } from './flechefixe.js';
 import { matTorpedo, cabineTorpedo, feuxT, posteT, COLONNE_T } from './torpedo.js';
 const V3 = THREE.Vector3, PI = Math.PI, LEVE = .26, vis = (A, x, y, z, ax = 'x', r = .012) => A.c('galva', r, .014, ax, x, y, z, 6);
 /* un tube cintré entre des points */
-const tube = (A, m, l, r = .035, n = 0) => A.t(m, l, r, 12, n || l.length * 7);
-const ressort = (r, h, f, n) => { const l = []; for (let i = 0; i <= n * 12; i++) { const a = i / 12 * 2 * PI; l.push(new V3(Math.cos(a) * r, i / (n * 12) * h, Math.sin(a) * r)); } return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l), n * 14, f, 7); };
+export const tube = (A, m, l, r = .035, n = 0) => A.t(m, l, r, 12, n || l.length * 7);
+export const ressort = (r, h, f, n) => { const l = []; for (let i = 0; i <= n * 12; i++) { const a = i / 12 * 2 * PI; l.push(new V3(Math.cos(a) * r, i / (n * 12) * h, Math.sin(a) * r)); } return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l), n * 14, f, 7); };
 /* ---------- Le pneu à crampons : carcasse ronde, pavés en chevrons, épaulements, cercle boulonné ---------- */
 function roueBaroud(M, R) {
   const T = new Atelier(), q = [[.305, -.165], [.33, -.192], [.42, -.214], [.53, -.214], [.592, -.196], [.617, -.165], [.622, -.09], [.622, .09], [.617, .165], [.592, .196], [.53, .214], [.42, .214], [.33, .192], [.305, .165], [.305, -.165]], k = R / .66;
@@ -28,7 +28,7 @@ function pont(M, av) {
   return [T.fin(M), F.fin(M)];
 }
 /* ---------- Pare-chocs d'attaque : poutre biseautée, sabot, treuil et son écubier à rouleaux, pare-buffle, longue portée ---------- */
-function parechocs(A, B, G, e1, plaque) {
+export function parechocs(A, B, G, e1, plaque) {
   const z = e1 - 1.60, y = 1.0; A.b('acierN', 1.30, .34, .20, 0, y, z - .10, .018); for (const s of [-1, 1]) { /* les ailes reviennent vers les roues */ A.b('acierN', .68, .34, .20, s * .945, y, z + .02, .018, 0, -s * .38); A.b('acierN', .16, .30, .46, s * 1.19, y + .02, z + .36, .020); A.b('orange_', .50, .035, .012, s * .983, y + .12, z - .078, .004, 0, -s * .38); A.b('acierN', .10, .30, .62, s * .40, y, z + .32, .012);
     /* manilles rouges */ A.b('acierN', .045, .15, .15, s * .52, y - .03, z - .25, .012); A.geo('stop_', new THREE.TorusGeometry(.055, .017, 10, 22, PI * 1.5), s * .52, y - .06, z - .33, 0, PI / 2, .8); A.c('galva', .016, .12, 'x', s * .52, y - .02, z - .29, 12);
     /* longue portée ronds sur la poutre, cache jaune éteint */ for (const x of [.74, 1.00]) { const dz = (x - .62) * .40; A.c('noir', .125, .10, 'z', s * x, y + .33, z + .02 + dz, 32, .085); A.geo('chrome', new THREE.TorusGeometry(.114, .010, 8, 34), s * x, y + .33, z - .036 + dz); A.c('phare', .106, .012, 'z', s * x, y + .33, z - .034 + dz, 32); for (const q of [-.036, .036]) A.b('noir', .010, .200, .006, s * x + q, y + .33, z - .044 + dz, .002); A.b('acierN', .05, .07, .05, s * x, y + .19, z + .03 + dz, .008); } }
@@ -39,10 +39,10 @@ function parechocs(A, B, G, e1, plaque) {
   A.b('noir', .56, .13, .02, .0, 1.34, z - .175, .006); poser(G, texte(plaque, .52, .11, { c: '#101214', fond: '#f4f5f4', k: .86 }), 0, 1.34, z - .188, PI);
 }
 /* retire de la cabine d'origine le pare-chocs et le bas de caisse avant, remplacés */
-const nu = (G, zc, yc) => { G.traverse(o => { if (!o.isMesh) return; const g = o.geometry, p = g.attributes.position, x = g.index; if (!x) return; const n = []; for (let i = 0; i < x.count; i += 3) { let z = 0, y = 0; for (let j = 0; j < 3; j++) { const e = x.getX(i + j); z += p.getZ(e) / 3; y += p.getY(e) / 3; } if (!(z < zc && y < yc)) n.push(x.getX(i), x.getX(i + 1), x.getX(i + 2)); } if (n.length < x.count) { o.geometry = g.clone(); o.geometry.setIndex(n); } }); return G; };
+export const nu = (G, zc, yc) => { G.traverse(o => { if (!o.isMesh) return; const g = o.geometry, p = g.attributes.position, x = g.index; if (!x) return; const n = []; for (let i = 0; i < x.count; i += 3) { let z = 0, y = 0; for (let j = 0; j < 3; j++) { const e = x.getX(i + j); z += p.getZ(e) / 3; y += p.getY(e) / 3; } if (!(z < zc && y < yc)) n.push(x.getX(i), x.getX(i + 1), x.getX(i + 2)); } if (n.length < x.count) { o.geometry = g.clone(); o.geometry.setIndex(n); } }); return G; };
 
 /* le pare-buffle chromé d'origine et ses huit phares : tout morceau d'un seul tenant qui dépasse devant la calandre */
-const sansBuffle = G => { G.traverse(o => { const g = o.isMesh && o.geometry, x = g && g.index; if (!x) return; if (!g.boundingBox) g.computeBoundingBox(); if (g.boundingBox.min.z > -1.44) return; const p = g.attributes.position, id = new Map(), par = [], f = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; }, k = i => { const c = Math.round(p.getX(i) * 1e4) + ',' + Math.round(p.getY(i) * 1e4) + ',' + Math.round(p.getZ(i) * 1e4); let j = id.get(c); if (j === undefined) { j = par.length; par.push(j); id.set(c, j); } return j; }, T = new Int32Array(x.count / 3), z0 = [], z1 = [], x0 = [], x1 = [], n = [];
+export const sansBuffle = G => { G.traverse(o => { const g = o.isMesh && o.geometry, x = g && g.index; if (!x) return; if (!g.boundingBox) g.computeBoundingBox(); if (g.boundingBox.min.z > -1.44) return; const p = g.attributes.position, id = new Map(), par = [], f = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; }, k = i => { const c = Math.round(p.getX(i) * 1e4) + ',' + Math.round(p.getY(i) * 1e4) + ',' + Math.round(p.getZ(i) * 1e4); let j = id.get(c); if (j === undefined) { j = par.length; par.push(j); id.set(c, j); } return j; }, T = new Int32Array(x.count / 3), z0 = [], z1 = [], x0 = [], x1 = [], n = [];
   for (let t = 0; t < T.length; t++) { const a = k(x.getX(t * 3)), b = k(x.getX(t * 3 + 1)), c = k(x.getX(t * 3 + 2)); par[f(a)] = f(b); par[f(b)] = f(c); T[t] = a; } for (let t = 0; t < T.length; t++) { const r = f(T[t]); for (let j = 0; j < 3; j++) { const z = p.getZ(x.getX(t * 3 + j)); z0[r] = Math.min(z0[r] ?? 9, z); z1[r] = Math.max(z1[r] ?? -9, z); const u = p.getX(x.getX(t * 3 + j)); x0[r] = Math.min(x0[r] ?? 9, u); x1[r] = Math.max(x1[r] ?? -9, u); } }
   for (let t = 0; t < T.length; t++) { const r = f(T[t]); if (z0[r] < -1.462 && z1[r] < -1.30 || /* supports des phares */ z0[r] < -1.44 && z1[r] < -1.38 && x1[r] - x0[r] < .08) continue; n.push(x.getX(t * 3), x.getX(t * 3 + 1), x.getX(t * 3 + 2)); } if (n.length < x.count) { o.geometry = g.clone(); o.geometry.setIndex(n); } }); };
 /* les bas de caisse remontent : plus rien ne traîne sous les portes */

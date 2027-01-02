@@ -206,3 +206,8 @@ export const REMORQUE = {
         boites: [[1.25, .13, 4.1, 0, .72, -1.0], [1.25, .10, 1.95, 0, 1.36, -8.35]] },
 };
 FICHES.titan.spec.boites = [...FICHES.rotator.spec.boites.filter(b => b[5] > -1.5), [1.22, 1.22, 1.08, 0, 2.52, -2.835], [1.16, .62, .86, 0, 1.36, -4.785]];
+/* ---------- Le même sur quatre trains de chenilles : relevé de 34 cm, il flotte sur la boue, mais il ne dépasse pas 55 km/h ---------- */
+{ const t = FICHES.titan, tc = (x, z, za, dir, N) => ({ x, z, za, R: .40, N0: N * G, dir: !!dir, mot: true, dbl: false, f: .12, Iw: 26 }), e1 = t.e1, pv = t.piv;
+  FICHES.chenille = { ...t, id: 'chenille', chen: true, nom: 'Torpédo V8 à chenilles, grue rotative 50 t', court: 'Torpédo chenilles', texte: 'Quatre trains de chenilles à la place des roues : il flotte sur la boue et la neige là où les autres restent plantés. Grue rotative de 50 t, panier de 22,5 t et un treuil de 18 t dans le pare-chocs. Il ne dépasse pas 55 km/h.', prix: 420000, coul: 0xb3121a, grue: 0x1a55c4, essieux: 'chenilles', plaque: 'DP-950-CH', adh: 1.08, treuilAv: 18e3, vmax: 15.0, brMax: 33 * DEG, pont: 3.75, freins: [11500, 11500],
+    geo: { ...t.geo, course: 1.30, avant: [0, .73, e1 - 1.84] }, masses: { ...t.masses, m0: 28600, c0: [0, .96, .17] },
+    spec: { ...t.spec, m: 34600, com: [0, 1.2, .64], I: [2.6e5, 2.68e5, 3.8e4], cram: 2, leve: .34, fr: .12, roues: [...[-.30, .30].flatMap(z => [-1.06, 1.06].map(x => tc(x, e1 + z, e1, 1, 2910))), ...[-.97, -.323, .323, .97].flatMap(z => [-.99, .99].map(x => ({ ...tc(x, pv + z, undefined, 0, 2870), suit: true })))] } }; }

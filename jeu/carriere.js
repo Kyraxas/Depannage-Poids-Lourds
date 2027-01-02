@@ -13,7 +13,7 @@ export const AMELIO = [['moteur', 'Moteur reprogrammé', '+ 9 % de couple à cha
 /* l'entretien : ce qui s'use, en combien de mètres, à partir de quand ça se sent, ce que ça coûte sur un camion (par roue pour les pneus) et sur une voiture */
 export const ENTRETIEN = { pneus: ['Pneus', 'Usés, ils glissent et le camion s\'arrête plus tard.', 62000, .55, .28, 390, 105], freins: ['Plaquettes et disques', 'Usés, il faut freiner bien plus tôt.', 5200, .60, .42, 1480, 320], vidange: ['Vidange et filtres', 'Sans vidange, le moteur perd de la force et boit plus.', 42000, .75, .18, 560, 140] };
 /* ce qu'il faut sortir des racks pour un entretien complet */
-export const besoin = (k, d) => k === 'pneus' ? { id: d.voiture ? 'pneuV' : 'pneu', n: d.roues.reduce((a, r) => a + (r.dbl ? 2 : 1), 0) } : k === 'freins' ? { id: 'frein', n: d.voiture ? 1 : Math.ceil(d.roues.length / 2) } : { id: 'huile', n: d.voiture ? 1 : 3 };
+export const besoin = (k, d) => k === 'pneus' ? { id: d.voiture ? 'pneuV' : 'pneu', n: d.f?.chen ? 8 : d.roues.reduce((a, r) => a + (r.dbl ? 2 : 1), 0) } : k === 'freins' ? { id: 'frein', n: d.voiture ? 1 : Math.ceil(d.roues.length / 2) } : { id: 'huile', n: d.voiture ? 1 : 3 };
 export const neufs = () => ({ pneus: 0, freins: 0, vidange: 0 });
 /* ce qu'il reste de force quand c'est usé */
 export const reste = (us, k) => { const [, , , de, perte] = ENTRETIEN[k]; return 1 - perte * cl((us[k] - de) / (1 - de), 0, 1); };

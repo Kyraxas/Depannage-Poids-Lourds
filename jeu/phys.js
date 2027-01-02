@@ -65,28 +65,28 @@ class Appui {
 
 export class Vehicule extends Corps {
   /* s : masse, centre de gravité, inerties, roues [{x, z, R, N0, dir, mot, dbl}], boîtes de choc [[hx,hy,hz,x,y,z]] */
-  constructor(monde, s, pos, q) {
+  constructor(monde, s, pos, q) { const lv = s.leve || 0; /* leve : toute la caisse est relevée d'autant sur ses trains */
     const rb = monde.w.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(...pos).setRotation(q || quatY(0)).setCanSleep(false).setAdditionalSolverIterations(4));
     super(monde, rb, s.m, s.com, s.I); this.s = s; this.cols = [];
     for (const [hx, hy, hz, x, y, z] of s.boites) this.cols.push(monde.w.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z).setDensity(0).setFriction(s.fr ?? .45).setRestitution(.02).setCollisionGroups(monde.groupes(s.groupe || 'camion')), rb));
     this.roues = s.roues.map((r, i) => {
       const f = r.f ?? .1, k = r.N0 / f;
-      if (r.choc !== false) this.cols.push(monde.w.createCollider(RAPIER.ColliderDesc.cylinder((r.dbl ? .3 : .16), r.R - .13).setTranslation(r.x, r.R, r.z).setRotation({ x: 0, y: 0, z: Math.SQRT1_2, w: Math.SQRT1_2 }).setDensity(0).setFriction(.7).setCollisionGroups(monde.groupes(s.groupe || 'camion')), rb));
-      return { ...r, i, f, k, am: 2 * .36 * Math.sqrt(k * r.N0 / G), Iw: r.Iw ?? (r.dbl ? 34 : 17), A: null, plan: null, va: 0, vb: 0, vv: 0, om: 0, rot: 0, br: 0, comp: 0, y: r.R, ap: new Appui(), frein: 0, couple: 0, gl: 0, sol: null, P: [0, 0, 0], N: [0, 1, 0], F: [0, 0, 0], S: [0, 0, 0] };
+      if (r.choc !== false) this.cols.push(monde.w.createCollider(RAPIER.ColliderDesc.cylinder((r.dbl ? .3 : .16), r.R - .13).setTranslation(r.x, r.R - lv, r.z).setRotation({ x: 0, y: 0, z: Math.SQRT1_2, w: Math.SQRT1_2 }).setDensity(0).setFriction(.7).setCollisionGroups(monde.groupes(s.groupe || 'camion')), rb));
+      return { ...r, i, f, k, am: 2 * .36 * Math.sqrt(k * r.N0 / G), Iw: r.Iw ?? (r.dbl ? 34 : 17), A: null, plan: null, va: 0, vb: 0, vv: 0, om: 0, rot: 0, br: 0, comp: 0, y: r.R - lv, ap: new Appui(), frein: 0, couple: 0, gl: 0, sol: null, P: [0, 0, 0], N: [0, 1, 0], F: [0, 0, 0], S: [0, 0, 0] };
     });
-    this.trainee = s.trainee ?? 6.5; this.vz = 0;
+    this.trainee = s.trainee ?? 6.5; this.vz = 0; this.leve = lv;
   }
   vitesse() { return -(this.v[0] * this.R[2] + this.v[1] * this.R[5] + this.v[2] * this.R[8]); }
   prepare(dt) {
-    const M = this.monde, up = [this.R[1], this.R[4], this.R[7]], dn = { x: -up[0], y: -up[1], z: -up[2] }, H = 1.15; this.vz = this.vitesse();
+    const M = this.monde, up = [this.R[1], this.R[4], this.R[7]], dn = { x: -up[0], y: -up[1], z: -up[2] }, H = 1.15, lv = this.leve; this.vz = this.vitesse();
     for (const r of this.roues) {
       const o = this.point([r.x, H, r.z], r.P), a = r.ap; r.couple ||= 0;
-      let h = up[1] > .25 ? M.rayon(o, dn, H + r.f + .02) : null, pl = null;
-      for (const p of M.plans) if (p.A !== this && p.on && !p.A.ote) { /* ote : rangé hors du dépôt, son plancher n'existe plus */ const t = p.coupe(o, dn, h ? h.d : H + r.f + .02); if (t !== null) { h = { d: t, n: { x: p.Y[0], y: p.Y[1], z: p.Y[2] }, fixe: true }; pl = p; } }
+      let h = up[1] > .25 ? M.rayon(o, dn, H + r.f + lv + .02) : null, pl = null;
+      for (const p of M.plans) if (p.A !== this && p.on && !p.A.ote) { /* ote : rangé hors du dépôt, son plancher n'existe plus */ const t = p.coupe(o, dn, h ? h.d : H + r.f + lv + .02); if (t !== null) { h = { d: t, n: { x: p.Y[0], y: p.Y[1], z: p.Y[2] }, fixe: true }; pl = p; } }
       /* dans la boue, la roue s'enfonce : le sol est plus bas qu'il n'en a l'air */ const so = h && !pl ? this.crampe(M.matiere(o[0] + dn.x * h.d, o[2] + dn.z * h.d, h.fixe)) : null; if (so?.enf) h.d += so.enf * Math.min(1, r.R * 1.6);
       if (pl !== r.plan) { r.plan = pl; a.a = a.b = 0; } r.A = pl && !pl.A.hors ? pl.A : null;
-      if (!h || H - h.d + r.f <= 0) { r.plan = r.A = null; a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, this.tire && this.essieu && Math.abs(r.z - (this.arr ? this.essieuAr : this.essieu)[2]) < .3 ? r.R : r.R - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
-      const yg = H - h.d, x = r.comp = yg + r.f; r.y = yg + r.R; a.touche = true; const n = r.N; n[0] = h.n.x; n[1] = h.n.y; n[2] = h.n.z;
+      if (!h || H - h.d + r.f + lv <= 0) { r.plan = r.A = null; a.touche = false; a.n = a.a = a.b = 0; r.comp = 0; r.y = vers(r.y, this.tire && this.essieu && Math.abs(r.z - (this.arr ? this.essieuAr : this.essieu)[2]) < .3 ? r.R - lv : r.R - lv - r.f, dt * 1.2); r.sol = null; r.gl = 0; continue; }
+      const yg = H - h.d, x = r.comp = yg + r.f + lv; r.y = yg + r.R; a.touche = true; const n = r.N; n[0] = h.n.x; n[1] = h.n.y; n[2] = h.n.z;
       o[0] += dn.x * h.d; o[1] += dn.y * h.d; o[2] += dn.z * h.d; r.sol = pl ? pl.sol : so; const Q = r.A;
       r.vv = pl ? pl.vit(o, n) : 0; const vn = this.vit(o, n) - (Q ? Q.vit(o, n) : 0) - r.vv, but = .24, k = x > but ? (r.k * x + r.k * 9 * (x - but)) / x : r.k, c = r.am * (vn > 0 ? 1.5 : .8) * (x > but ? 3 : 1);
       r.g = mou(k, c, dt); r.b = dt * k * r.g * x; r.Kn = 1 / (this.K(o, n) + (Q ? Q.K(o, n) : 0) + r.g);
@@ -120,7 +120,7 @@ export class Vehicule extends Corps {
   }
   apres(dt) { for (const r of this.roues) r.rot += r.om * dt; }
   /* des pneus à crampons mordent la terre, l'herbe et la neige, et s'enfoncent moins dans la boue */
-  crampe(m) { if (!this.s.cram || !(m.mou || m.enf)) return m; const k = this.cr_ ||= new Map(); if (!k.has(m)) k.set(m, { ...m, mu: Math.min(.88, m.mu * 1.4), crr: m.crr * (m.enf ? .34 : .6), ...(m.enf ? { enf: m.enf * .45 } : null) }); return k.get(m); }
+  crampe(m) { if (!this.s.cram || !(m.mou || m.enf)) return m; const k = this.cr_ ||= new Map(), ch = this.s.cram > 1; /* 2 : des chenilles, la charge s'étale, elles flottent sur la boue */ if (!k.has(m)) k.set(m, { ...m, mu: Math.min(ch ? .98 : .88, m.mu * (ch ? 1.75 : 1.4)), crr: m.crr * (m.enf ? ch ? .16 : .34 : ch ? .5 : .6), ...(m.enf ? { enf: m.enf * (ch ? .14 : .45) } : null) }); return k.get(m); }
   /* charge sur chaque roue, en kg */
   poids(r) { return r.ap.n / PAS / G; }
 }

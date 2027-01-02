@@ -1,10 +1,11 @@
 {
- "numero": 71,
- "version": "1.21.4",
+ "numero": 72,
+ "version": "1.22.0",
  "date": "2027-01-02",
  "notes": [
-  "Éditeur de carte : l'hôte peut déplacer et redresser le véhicule d'un ami, il le retrouve au même endroit chez lui",
-  "Le bouton pour remettre son véhicule sur ses roues cherche une place libre : il ne se recouche plus contre un mur"
+  "Nouveau : le torpédo V8 à chenilles, grue rotative de 50 t, panier et treuil avant. Deux chenilles en triangle devant, deux longues derrière, qui suivent le sol",
+  "Boue et neige : il flotte dessus au lieu de s'enfoncer. 55 km/h maximum",
+  "Tous les camions : l'antipatinage ne coupe plus le moteur dans les virages serrés"
  ],
  "web": [
   {
@@ -49,8 +50,8 @@
   },
   {
    "nom": "baroudvue.js",
-   "sha256": "a56c118915b4787c97d5271e3f44f6793f6980fa97e88c96841433aa5574f526",
-   "taille": 22454
+   "sha256": "580de033633f2d53ded29e3a71aaf6cd219e5c90a5000c9a1b2432855ed5bf44",
+   "taille": 22489
   },
   {
    "nom": "batiments.js",
@@ -64,18 +65,23 @@
   },
   {
    "nom": "camion.js",
-   "sha256": "f32e2fd9a92f4c45182bcd421ff9e419ea35ccd7e20ee9ba2f13932d8f9480a7",
-   "taille": 40994
+   "sha256": "9cfb3c1629014e0016205dc85bbc5060a61aad1e94c03c368ff4fb29bbb713c8",
+   "taille": 41054
   },
   {
    "nom": "carriere.js",
-   "sha256": "7b7e89219620e6205c49afa228ad1d92bbf51b8533b1da73337a1c0a73322c9f",
-   "taille": 23790
+   "sha256": "f7391b8959961e8227d237748b0e92c39efa6b310c376d66f6b101a67b97c6f8",
+   "taille": 23806
   },
   {
    "nom": "changepneu.js",
    "sha256": "a19facaa5eb0e951ffd4ab54607e7afdc45cfb6514ca9db2426127f88f348f13",
    "taille": 12895
+  },
+  {
+   "nom": "chenilles.js",
+   "sha256": "b67c481256574514fc99791bc897df7917aedef1e6054df0a09dd40e1026ddc4",
+   "taille": 14553
   },
   {
    "nom": "citerne.js",
@@ -124,8 +130,8 @@
   },
   {
    "nom": "depanneuse.js",
-   "sha256": "280d8f2170588cca75d39e21cdb87cb0ee65fc3420d4269f6838005242a07800",
-   "taille": 39312
+   "sha256": "989aa531d7b926f749366f174a002c938b70c5db9eb2c0dfc8cb51561a6b35fe",
+   "taille": 39670
   },
   {
    "nom": "depot.js",
@@ -134,8 +140,8 @@
   },
   {
    "nom": "editeur.js",
-   "sha256": "71ccedb4d9bc54e09fc958bd0cfeef6a0c943c237d64cbb0a963c4f0f044066f",
-   "taille": 23637
+   "sha256": "09464b22c04643a1b6a5948c55458429713aa7be417ad447c61981984257c13e",
+   "taille": 23653
   },
   {
    "nom": "engins.js",
@@ -199,8 +205,8 @@
   },
   {
    "nom": "jeu.js",
-   "sha256": "08f70443a5bfb917d784fb665d882f482b33c5c7eaba057f6955246cb92bdf94",
-   "taille": 234162
+   "sha256": "50d452621139196ddf1c233863737ff3b0b78607dd5bf211ad7533b3a127d4cf",
+   "taille": 234305
   },
   {
    "nom": "lanceur.html",
@@ -1949,8 +1955,8 @@
   },
   {
    "nom": "phys.js",
-   "sha256": "094fd5ff6fb8721d3422c9f5b350c659c4e02d90f909751dee09b7cb3e9baa04",
-   "taille": 23157
+   "sha256": "4b139295e48c48cd17618cd4aa5c2240678e639b181af00268649f7a586a0cef",
+   "taille": 23472
   },
   {
    "nom": "plateau.js",
@@ -2024,7 +2030,7 @@
   },
   {
    "nom": "reseau.js",
-   "sha256": "077e97ea316dd5751a066de8aa2178a50f87d8cf78c6adf3aabe598553c628eb",
+   "sha256": "bb46735920c83cf2f49d3615d8eac055875c5c3bba94eaf80c29164c3a6a9d2d",
    "taille": 6894
   },
   {
@@ -2074,8 +2080,8 @@
   },
   {
    "nom": "telecommande.js",
-   "sha256": "b8fbd410520d45c3766a13ff0ac50546acf530264d638fd0f347db4b2de07e12",
-   "taille": 37576
+   "sha256": "2923864a3be8f908bfcf365e926ba710f39079f4ac5585c8b36e5e7387ac53c2",
+   "taille": 37599
   },
   {
    "nom": "three.module.min.js",
@@ -2094,8 +2100,8 @@
   },
   {
    "nom": "vehicules.js",
-   "sha256": "d3b52aac97c68a01a8afa10ad27855dbc9da843b921210db0eac2df8ba80fcca",
-   "taille": 30356
+   "sha256": "5212887d170985f9f924a70e29e19ce5eb1b6b26c2241fd8703a4b5647525219",
+   "taille": 31666
   },
   {
    "nom": "voitures.js",
